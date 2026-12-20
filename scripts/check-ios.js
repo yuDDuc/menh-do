@@ -33,20 +33,28 @@
       () => document.querySelectorAll(".board [data-cell]").length === 12,
     );
     document.querySelector(".board").scrollIntoView({ block: "center" });
-    await sleep(18000);
+    await sleep(25000);
     const cell = document.querySelector(".board [data-cell='5']");
     cell.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     await waitFor(() =>
       document.querySelector('.board [data-cell="5"][aria-pressed="true"]'),
     );
+    await sleep(1200);
+    const zoomTop = document
+      .querySelector(".cellRead svg")
+      .getBoundingClientRect().top;
+    const titleTop = document
+      .querySelector(".context h2")
+      .getBoundingClientRect().top;
+    if (zoomTop < 65 || titleTop < 65)
+      throw Error("Unsafe scroll " + zoomTop + " / " + titleTop);
+    await sleep(22000);
     button("Chuyên sâu").click();
     const trace = await waitFor(() =>
       document.querySelector(".reading details[open] small"),
     );
     if (!trace.textContent.includes("TV.")) throw Error("Rule trace");
-    document.querySelector(".reading").scrollIntoView({ block: "start" });
-    window.scrollBy(0, -80);
-    await sleep(13000);
+    await sleep(500);
     document.querySelector("main .chips button:nth-child(2)").click();
     const preview = await waitFor(() =>
       document.querySelector(".drawer [data-preview]"),
