@@ -54,13 +54,16 @@ try {
   await page.waitForSelector(".board");
   await shot("chart");
   await click("Lưu");
-  for (const name of ["PDF lá số", "Ảnh lá số"]) {
-    let [file] = await Promise.all([
-      page.waitForEvent("download"),
-      click(name),
-    ]);
-    console.log(file.suggestedFilename());
-  }
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await click("Copy hình ảnh");
+  await page.getByText("Đã sao chép ảnh đã ẩn thông tin cá nhân.").waitFor();
+  assert(
+    await page.evaluate(async () =>
+      (await navigator.clipboard.read())[0].types.includes("image/png"),
+    ),
+  );
+  await page.locator(".board [data-cell]").first().click();
+  assert.equal(await page.locator(".date,.cellRead select").count(), 0);
   for (const id of [
     "battu",
     "menh",
@@ -81,7 +84,14 @@ try {
   ]) {
     await page.goto(url + "#" + id);
     await page.waitForTimeout(180);
-    if (id === "dich") await click("Gieo sáu hào bằng ba đồng xu");
+    if (!["privacy", "khampha"].includes(id))
+      assert.equal(await page.getByLabel("Chuyển công cụ").inputValue(), id);
+    if (id === "dich") {
+      assert.equal(await page.locator(".hexList button").count(), 64);
+      await page.locator(".hexList button").nth(1).click();
+      await page.getByText("Luận quẻ", { exact: true }).waitFor();
+      await click("Gieo sáu hào bằng ba đồng xu");
+    }
     if (id === "tarot") await click("Rút 3 lá trong bộ 78 lá");
     if (id === "hop")
       await page

@@ -21,8 +21,7 @@ import {
   GalleryVerticalEnd,
   LayoutGrid,
   Save,
-  Share2,
-  FileDown,
+  Copy,
   X,
   Clock,
   Stars,
@@ -170,14 +169,13 @@ function App() {
     }
   }
   function ai() {
-    const ctx =
-      document.querySelector<HTMLElement>(".context")?.innerText || "";
     H(
-      (personal && d ? facts(d) + "\n" : "") +
-        (page === "tuvi"
-          ? document.querySelector(".context > h2")?.textContent || ""
-          : ctx
-        ).slice(0, 3000),
+      personal && d
+        ? facts(d)
+        : Array.from(
+            document.querySelectorAll(".context [data-summary]"),
+            (el) => el.textContent,
+          ).join("\n"),
     );
   }
   const home = page === "home",
@@ -291,7 +289,32 @@ function App() {
           </section>
         </main>
       ) : (
-        <main className="inside">
+        <main
+          className="inside"
+          onCopy={(e) => {
+            if (
+              !personal ||
+              !d ||
+              e.target instanceof HTMLInputElement ||
+              e.target instanceof HTMLTextAreaElement
+            )
+              return;
+            const selection = window.getSelection();
+            if (!selection?.rangeCount) return;
+            const range = selection.getRangeAt(0);
+            if (
+              Array.from(
+                e.currentTarget.querySelectorAll(
+                  ".sheet>.bar,.board,.cellRead,.context",
+                ),
+              ).some((node) => range.intersectsNode(node))
+            ) {
+              e.preventDefault();
+              e.clipboardData.setData("text/plain", facts(d));
+              T("Đã sao chép tóm tắt lá số đã ẩn thông tin cá nhân.");
+            }
+          }}
+        >
           <div
             className={
               "wrap " +
@@ -313,6 +336,19 @@ function App() {
                     ? "Tất cả công cụ"
                     : "Quyền riêng tư")}
             </h1>
+            {current && (
+              <select
+                aria-label="Chuyển công cụ"
+                value={page}
+                onChange={(e) => go(e.target.value)}
+              >
+                {tools.map(([id, t]) => (
+                  <option key={id} value={id}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            )}
             {catalog ? (
               grid
             ) : page === "privacy" ? (
@@ -420,40 +456,26 @@ function App() {
                         <Save />
                         Lưu
                       </button>
-                      {[false, true].map((pdf) => (
-                        <button
-                          key={String(pdf)}
-                          onClick={() =>
-                            exportChart(d, pdf).catch((e) => {
-                              if (e.name !== "AbortError")
-                                T(
-                                  "Không xuất được lá số. Hãy thử trình duyệt khác.",
-                                );
-                            })
-                          }
-                        >
-                          {pdf ? <FileDown /> : <Share2 />}
-                          {pdf ? "PDF lá số" : "Ảnh lá số"}
-                        </button>
-                      ))}
                       <button onClick={ai}>
                         <Sparkles />
                         Hỏi AI
                       </button>
+                      <button
+                        onClick={() =>
+                          exportChart(d)
+                            .then(T)
+                            .catch((e) => {
+                              if (e.name !== "AbortError")
+                                T("Chưa sao chép được ảnh.");
+                            })
+                        }
+                      >
+                        <Copy />
+                        Copy hình ảnh
+                      </button>
                     </div>
                     <p role="status">{info}</p>
-                    <select
-                      aria-label="Chuyển công cụ"
-                      value={page}
-                      onChange={(e) => go(e.target.value)}
-                    >
-                      {tools.map(([id, t]) => (
-                        <option key={id} value={id}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                    {["han", "so", "tuvi"].includes(page) && (
+                    {["han", "so"].includes(page) && (
                       <DateChoice day={d.day} min={d.p.date} set={D} />
                     )}
                   </>
@@ -474,10 +496,12 @@ function App() {
                     ))
                   )}
                 </div>
-                <button className="ask" onClick={ai}>
-                  <Sparkles />
-                  Hỏi AI về kết quả
-                </button>
+                {!personal && (
+                  <button className="ask" onClick={ai}>
+                    <Sparkles />
+                    Hỏi AI về kết quả
+                  </button>
+                )}
               </>
             )}
           </div>

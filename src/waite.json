@@ -1,0 +1,852 @@
+{
+  "version": "1910.1",
+  "source": "A. E. Waite · The Pictorial Key to the Tarot (1910)",
+  "cards": [
+    {
+      "id": "W0-0",
+      "suit": "Ẩn chính",
+      "rank": 0,
+      "element": null,
+      "up": "bốc đồng",
+      "down": "sơ suất",
+      "symbol": "vách núi",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-1",
+      "suit": "Ẩn chính",
+      "rank": 1,
+      "element": null,
+      "up": "khéo léo",
+      "down": "mất uy tín",
+      "symbol": "bàn dụng cụ",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-2",
+      "suit": "Ẩn chính",
+      "rank": 2,
+      "element": null,
+      "up": "bí mật",
+      "down": "tự phụ",
+      "symbol": "cuộn sách",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-3",
+      "suit": "Ẩn chính",
+      "rank": 3,
+      "element": null,
+      "up": "sáng kiến",
+      "down": "sáng tỏ",
+      "symbol": "đồng lúa",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-4",
+      "suit": "Ẩn chính",
+      "rank": 4,
+      "element": null,
+      "up": "ổn định",
+      "down": "lòng trắc ẩn",
+      "symbol": "ngai đá",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-5",
+      "suit": "Ẩn chính",
+      "rank": 5,
+      "element": null,
+      "up": "liên minh",
+      "down": "đồng thuận",
+      "symbol": "hai chìa khóa",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-6",
+      "suit": "Ẩn chính",
+      "rank": 6,
+      "element": null,
+      "up": "gắn bó",
+      "down": "dự định thiếu vững vàng",
+      "symbol": "thiên thần",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-7",
+      "suit": "Ẩn chính",
+      "rank": 7,
+      "element": null,
+      "up": "chiến thắng",
+      "down": "tranh chấp",
+      "symbol": "đôi nhân sư",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-8",
+      "suit": "Ẩn chính",
+      "rank": 8,
+      "element": null,
+      "up": "can đảm",
+      "down": "lạm quyền",
+      "symbol": "sư tử",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-9",
+      "suit": "Ẩn chính",
+      "rank": 9,
+      "element": null,
+      "up": "thận trọng",
+      "down": "che giấu",
+      "symbol": "đèn lồng",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-10",
+      "suit": "Ẩn chính",
+      "rank": 10,
+      "element": null,
+      "up": "vận may",
+      "down": "dư thừa",
+      "symbol": "bánh xe",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-11",
+      "suit": "Ẩn chính",
+      "rank": 11,
+      "element": null,
+      "up": "công bằng",
+      "down": "rắc rối pháp lý",
+      "symbol": "cán cân",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-12",
+      "suit": "Ẩn chính",
+      "rank": 12,
+      "element": null,
+      "up": "hy sinh",
+      "down": "tư lợi",
+      "symbol": "tư thế treo",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-13",
+      "suit": "Ẩn chính",
+      "rank": 13,
+      "element": null,
+      "up": "kết thúc",
+      "down": "trì trệ",
+      "symbol": "cờ đen",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-14",
+      "suit": "Ẩn chính",
+      "rank": 14,
+      "element": null,
+      "up": "điều độ",
+      "down": "xung đột lợi ích",
+      "symbol": "hai cốc",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-15",
+      "suit": "Ẩn chính",
+      "rank": 15,
+      "element": null,
+      "up": "nỗ lực quá mức",
+      "down": "sự yếu đuối",
+      "symbol": "xiềng xích",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-16",
+      "suit": "Ẩn chính",
+      "rank": 16,
+      "element": null,
+      "up": "nghịch cảnh",
+      "down": "sự giam hãm",
+      "symbol": "tia sét",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-17",
+      "suit": "Ẩn chính",
+      "rank": 17,
+      "element": null,
+      "up": "hy vọng hoặc thiếu thốn",
+      "down": "kiêu ngạo",
+      "symbol": "ngôi sao",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-18",
+      "suit": "Ẩn chính",
+      "rank": 18,
+      "element": null,
+      "up": "điều bị che khuất",
+      "down": "bất ổn",
+      "symbol": "hai tháp",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-19",
+      "suit": "Ẩn chính",
+      "rank": 19,
+      "element": null,
+      "up": "mãn nguyện",
+      "down": "niềm vui giảm bớt",
+      "symbol": "hướng dương",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-20",
+      "suit": "Ẩn chính",
+      "rank": 20,
+      "element": null,
+      "up": "đổi mới",
+      "down": "do dự",
+      "symbol": "tiếng kèn",
+      "section": "III.3"
+    },
+    {
+      "id": "W0-21",
+      "suit": "Ẩn chính",
+      "rank": 21,
+      "element": null,
+      "up": "thành công",
+      "down": "đứng yên",
+      "symbol": "vòng lá",
+      "section": "III.3"
+    },
+    {
+      "id": "W1-0",
+      "suit": "Gậy",
+      "rank": 1,
+      "element": null,
+      "up": "khởi sự",
+      "down": "sa sút",
+      "symbol": "chồi non",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-1",
+      "suit": "Gậy",
+      "rank": 2,
+      "element": null,
+      "up": "sở hữu đi cùng bất an",
+      "down": "bất ngờ",
+      "symbol": "quả địa cầu",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-2",
+      "suit": "Gậy",
+      "rank": 3,
+      "element": null,
+      "up": "mở rộng giao thương",
+      "down": "hết trở ngại",
+      "symbol": "đoàn thuyền",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-3",
+      "suit": "Gậy",
+      "rank": 4,
+      "element": null,
+      "up": "hòa hợp",
+      "down": "hòa hợp",
+      "symbol": "vòng hoa",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-4",
+      "suit": "Gậy",
+      "rank": 5,
+      "element": null,
+      "up": "cạnh tranh",
+      "down": "tranh chấp",
+      "symbol": "gậy giao nhau",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-5",
+      "suit": "Gậy",
+      "rank": 6,
+      "element": null,
+      "up": "thắng lợi",
+      "down": "lo sợ",
+      "symbol": "vòng nguyệt quế",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-6",
+      "suit": "Gậy",
+      "rank": 7,
+      "element": null,
+      "up": "giữ vững lập trường",
+      "down": "lưỡng lự",
+      "symbol": "đồi cao",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-7",
+      "suit": "Gậy",
+      "rank": 8,
+      "element": null,
+      "up": "tiến nhanh",
+      "down": "bất hòa",
+      "symbol": "gậy bay",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-8",
+      "suit": "Gậy",
+      "rank": 9,
+      "element": null,
+      "up": "sức chống đỡ",
+      "down": "trở lực",
+      "symbol": "băng đầu",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-9",
+      "suit": "Gậy",
+      "rank": 10,
+      "element": null,
+      "up": "gánh nặng",
+      "down": "khó khăn",
+      "symbol": "bó gậy",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-10",
+      "suit": "Gậy",
+      "rank": 11,
+      "element": null,
+      "up": "tin tức",
+      "down": "tin bất lợi",
+      "symbol": "gậy dựng",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-11",
+      "suit": "Gậy",
+      "rank": 12,
+      "element": null,
+      "up": "rời đi",
+      "down": "gián đoạn",
+      "symbol": "ngựa chồm",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-12",
+      "suit": "Gậy",
+      "rank": 13,
+      "element": null,
+      "up": "thân thiện",
+      "down": "tiết kiệm",
+      "symbol": "mèo đen",
+      "section": "III.2"
+    },
+    {
+      "id": "W1-13",
+      "suit": "Gậy",
+      "rank": 14,
+      "element": null,
+      "up": "trung thực",
+      "down": "nghiêm khắc",
+      "symbol": "kỳ giông",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-0",
+      "suit": "Cốc",
+      "rank": 1,
+      "element": null,
+      "up": "niềm vui",
+      "down": "thay đổi",
+      "symbol": "nước tràn",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-1",
+      "suit": "Cốc",
+      "rank": 2,
+      "element": null,
+      "up": "đồng điệu",
+      "down": "",
+      "symbol": "hai cốc",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-2",
+      "suit": "Cốc",
+      "rank": 3,
+      "element": null,
+      "up": "hoàn tất vui vẻ",
+      "down": "khẩn trương",
+      "symbol": "ba người",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-3",
+      "suit": "Cốc",
+      "rank": 4,
+      "element": null,
+      "up": "chán chường",
+      "down": "điều mới",
+      "symbol": "cốc được trao",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-4",
+      "suit": "Cốc",
+      "rank": 5,
+      "element": null,
+      "up": "mất mát",
+      "down": "liên kết mới",
+      "symbol": "cốc đổ",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-5",
+      "suit": "Cốc",
+      "rank": 6,
+      "element": null,
+      "up": "ký ức",
+      "down": "đổi mới",
+      "symbol": "hoa trong cốc",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-6",
+      "suit": "Cốc",
+      "rank": 7,
+      "element": null,
+      "up": "ảo ảnh",
+      "down": "quyết tâm",
+      "symbol": "mây",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-7",
+      "suit": "Cốc",
+      "rank": 8,
+      "element": null,
+      "up": "rời bỏ",
+      "down": "niềm vui lớn",
+      "symbol": "đường núi",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-8",
+      "suit": "Cốc",
+      "rank": 9,
+      "element": null,
+      "up": "hài lòng",
+      "down": "trung thành",
+      "symbol": "hàng cốc",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-9",
+      "suit": "Cốc",
+      "rank": 10,
+      "element": null,
+      "up": "yên ấm",
+      "down": "bất hòa",
+      "symbol": "cầu vồng",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-10",
+      "suit": "Cốc",
+      "rank": 11,
+      "element": null,
+      "up": "suy ngẫm",
+      "down": "quyến luyến",
+      "symbol": "con cá",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-11",
+      "suit": "Cốc",
+      "rank": 12,
+      "element": null,
+      "up": "lời mời",
+      "down": "mánh khóe",
+      "symbol": "cốc trên tay",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-12",
+      "suit": "Cốc",
+      "rank": 13,
+      "element": null,
+      "up": "tận tâm",
+      "down": "khó tin cậy",
+      "symbol": "cốc có nắp",
+      "section": "III.2"
+    },
+    {
+      "id": "W2-13",
+      "suit": "Cốc",
+      "rank": 14,
+      "element": null,
+      "up": "trách nhiệm",
+      "down": "hai mặt",
+      "symbol": "ngai giữa biển",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-0",
+      "suit": "Kiếm",
+      "rank": 1,
+      "element": null,
+      "up": "thắng thế",
+      "down": "quá đà",
+      "symbol": "vương miện",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-1",
+      "suit": "Kiếm",
+      "rank": 2,
+      "element": null,
+      "up": "cân bằng",
+      "down": "giả dối",
+      "symbol": "khăn bịt mắt",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-2",
+      "suit": "Kiếm",
+      "rank": 3,
+      "element": null,
+      "up": "chia cách",
+      "down": "rối trí",
+      "symbol": "tim xuyên kiếm",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-3",
+      "suit": "Kiếm",
+      "rank": 4,
+      "element": null,
+      "up": "nghỉ lui",
+      "down": "quản lý thận trọng",
+      "symbol": "tượng nằm",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-4",
+      "suit": "Kiếm",
+      "rank": 5,
+      "element": null,
+      "up": "tổn thất",
+      "down": "tổn thất",
+      "symbol": "kiếm thu lại",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-5",
+      "suit": "Kiếm",
+      "rank": 6,
+      "element": null,
+      "up": "hành trình",
+      "down": "lời thú nhận",
+      "symbol": "thuyền",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-6",
+      "suit": "Kiếm",
+      "rank": 7,
+      "element": null,
+      "up": "kế hoạch",
+      "down": "lời khuyên",
+      "symbol": "lều trại",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-7",
+      "suit": "Kiếm",
+      "rank": 8,
+      "element": null,
+      "up": "bị ràng buộc",
+      "down": "chống đối",
+      "symbol": "dây trói",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-8",
+      "suit": "Kiếm",
+      "rank": 9,
+      "element": null,
+      "up": "thất vọng",
+      "down": "nghi ngờ",
+      "symbol": "giường ngủ",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-9",
+      "suit": "Kiếm",
+      "rank": 10,
+      "element": null,
+      "up": "đau buồn",
+      "down": "lợi thế nhất thời",
+      "symbol": "bình minh",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-10",
+      "suit": "Kiếm",
+      "rank": 11,
+      "element": null,
+      "up": "cảnh giác",
+      "down": "bất ngờ",
+      "symbol": "gió mạnh",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-11",
+      "suit": "Kiếm",
+      "rank": 12,
+      "element": null,
+      "up": "quả cảm",
+      "down": "thiếu thận trọng",
+      "symbol": "ngựa phi",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-12",
+      "suit": "Kiếm",
+      "rank": 13,
+      "element": null,
+      "up": "xa cách",
+      "down": "thành kiến",
+      "symbol": "kiếm dựng",
+      "section": "III.2"
+    },
+    {
+      "id": "W3-13",
+      "suit": "Kiếm",
+      "rank": 14,
+      "element": null,
+      "up": "quyền phán xét",
+      "down": "khắc nghiệt",
+      "symbol": "ngai bướm",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-0",
+      "suit": "Tiền",
+      "rank": 1,
+      "element": null,
+      "up": "sung túc",
+      "down": "mặt trái của của cải",
+      "symbol": "cổng vườn",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-1",
+      "suit": "Tiền",
+      "rank": 2,
+      "element": null,
+      "up": "vui chơi",
+      "down": "gượng vui",
+      "symbol": "vòng vô cực",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-2",
+      "suit": "Tiền",
+      "rank": 3,
+      "element": null,
+      "up": "tay nghề",
+      "down": "làm việc qua loa",
+      "symbol": "mái vòm",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-3",
+      "suit": "Tiền",
+      "rank": 4,
+      "element": null,
+      "up": "giữ của",
+      "down": "trì hoãn",
+      "symbol": "đồng tiền ôm sát",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-4",
+      "suit": "Tiền",
+      "rank": 5,
+      "element": null,
+      "up": "thiếu thốn",
+      "down": "rối ren",
+      "symbol": "cửa kính",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-5",
+      "suit": "Tiền",
+      "rank": 6,
+      "element": null,
+      "up": "quà tặng",
+      "down": "ganh tỵ",
+      "symbol": "cán cân",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-6",
+      "suit": "Tiền",
+      "rank": 7,
+      "element": null,
+      "up": "tiền bạc",
+      "down": "lo về tiền",
+      "symbol": "giàn cây",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-7",
+      "suit": "Tiền",
+      "rank": 8,
+      "element": null,
+      "up": "rèn nghề",
+      "down": "hư danh",
+      "symbol": "bàn thợ",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-8",
+      "suit": "Tiền",
+      "rank": 9,
+      "element": null,
+      "up": "an toàn",
+      "down": "lừa dối",
+      "symbol": "chim ưng",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-9",
+      "suit": "Tiền",
+      "rank": 10,
+      "element": null,
+      "up": "gia sản",
+      "down": "mất mát",
+      "symbol": "cổng thành",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-10",
+      "suit": "Tiền",
+      "rank": 11,
+      "element": null,
+      "up": "học tập",
+      "down": "hoang phí",
+      "symbol": "đồng tiền nâng cao",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-11",
+      "suit": "Tiền",
+      "rank": 12,
+      "element": null,
+      "up": "hữu ích",
+      "down": "ì ạch",
+      "symbol": "ngựa đứng",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-12",
+      "suit": "Tiền",
+      "rank": 13,
+      "element": null,
+      "up": "rộng lượng",
+      "down": "nghi ngờ",
+      "symbol": "thỏ",
+      "section": "III.2"
+    },
+    {
+      "id": "W4-13",
+      "suit": "Tiền",
+      "rank": 14,
+      "element": null,
+      "up": "năng lực kinh doanh",
+      "down": "yếu đuối",
+      "symbol": "ngai đầu bò",
+      "section": "III.2"
+    }
+  ],
+  "repeats": [
+    [
+      "mưu mẹo",
+      "đồng thuận",
+      "bình yên",
+      "mất ngủ",
+      "thức canh",
+      "bực bội",
+      "tin tức",
+      "kiến thức mới",
+      "tiếp nhận",
+      "thay đổi",
+      "lo âu",
+      "thân tình",
+      "bạn chân thành",
+      "lời khuyên"
+    ],
+    [
+      "thành tựu nhỏ",
+      "an toàn",
+      "đoàn kết",
+      "đề tài suy ngẫm",
+      "quyết tâm",
+      "thành công",
+      "yếu sức",
+      "hôn nhân",
+      "thành công",
+      "hoàn cảnh mới",
+      "tranh cãi",
+      "tranh luận sôi nổi",
+      "lừa dối",
+      "hội ý"
+    ],
+    [
+      "đối địch",
+      "ngờ vực",
+      "an toàn",
+      "tranh chấp",
+      "đảo chiều",
+      "sa sút",
+      "",
+      "bất lợi",
+      "lợi nhỏ",
+      "kỳ vọng có cơ sở",
+      "giao thiệp",
+      "nhạy cảm",
+      "công việc",
+      "dự án"
+    ],
+    [
+      "buông thả",
+      "lo ngại",
+      "thanh thản",
+      "bất an",
+      "do dự",
+      "hài lòng",
+      "niềm vui",
+      "cảnh tượng",
+      "thiếu thận trọng",
+      "thất vọng",
+      "nhàn rỗi",
+      "đối mặt",
+      "tham ăn",
+      "giao thương"
+    ]
+  ]
+}

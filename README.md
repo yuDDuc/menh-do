@@ -4,7 +4,7 @@
 
 ## Chức năng
 
-- Tử Vi Đẩu Số với bàn 12 cung thu gọn và mở rộng, 14 chính tinh, phụ tinh, Tuần Triệt, Tứ Hóa và cách cục. Chọn từng cung để xem tam hợp, đối cung và diễn giải. Xuất lá số PNG, PDF.
+- Tử Vi Đẩu Số với bàn 12 cung tương tác, 14 chính tinh, phụ tinh, Tuần Triệt, Tứ Hóa và cách cục. Chọn từng cung để xem tam hợp, đối cung và diễn giải. Sao chép PNG đã ẩn thông tin. Tệp sao lưu hồ sơ mới dùng AES-GCM với mật khẩu riêng, vẫn đọc được JSON cũ.
 - Đại hạn, tiểu hạn, sao lưu, tháng và ngày. Mệnh nạp âm, cung phi, Bát Trạch, hướng, màu sắc và vật phẩm gợi ý.
 - Bát Tự, nhật chủ, tàng can, đại vận, ngũ hành, so sánh hai người, công việc và tài vận.
 - Lịch âm Việt Nam, giờ hoàng đạo, bản đồ sao nhiệt đới, thần số học, gợi ý tên, 64 quẻ và Tarot 78 lá.
@@ -32,3 +32,12 @@ Ngày sinh từ 1901, giờ UTC+7 cố định. Tọa độ dùng cho cung Mọc
 Mã nguồn Mệnh Đồ theo [MIT](LICENSE). Thư viện [Nhật Nguyệt](https://github.com/Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology) 0.4.0 và [Astronomy Engine](https://github.com/cosinekitty/astronomy) dùng MIT. Dữ liệu tham chiếu và phân đoạn cổ văn © [Nhật Nguyệt](https://nhatnguyet.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), được chọn và trình bày lại. Không nhập các bộ readings hoặc knowledge giới hạn phi thương mại. Lora và Be Vietnam Pro theo OFL. Giữ notices.txt sinh khi build cùng bản phân phối. Tranh nền tạo cho Mệnh Đồ bằng OpenAI.
 
 Bảng màu gốc dùng xanh vực sâu #050F24, xanh đại dương #103A68, lam tinh vân #58C9E9, vàng trăng #F3D596 và trắng sương #EEF5FF.
+
+## Luận giải offline 1.2
+
+`src/infer.ts` lọc nguồn, hệ và trạng thái xác minh, duyệt ngược từ đích khi có, rồi suy diễn theo các tiền đề đủ dữ kiện. Các điều kiện loại trừ và ngoại lệ chỉ dùng dữ kiện đầu vào. Chỉ đặt một kết luận vào bộ nhớ khi không có xung đột trong các quy tắc đang thỏa. Không dùng điểm tốt xấu. Mỗi lần sửa kho cần chạy npm test và build lại.
+
+- `src/tuvi.json` và `src/other.json` chứa điều kiện, kết quả và mẫu câu. `src/interpret.ts` tạo dữ kiện, đồ thị cung và sử dụng findPatterns của Nhật Nguyệt. “Xác minh” chỉ nói về đối chiếu phép tính hoặc văn bản, không phải xác thực khoa học. Các liên hệ chủ đề là câu hỏi chiêm nghiệm do Mệnh Đồ biên soạn.
+- `src/waite.json` là từ khóa tiếng Việt rút gọn dựa trên A. E. Waite, [The Pictorial Key to the Tarot](https://theemeraldtablet.com/books/waite-pictorial-key-tarot-1910/) (1910), III.2, III.3 và III.5. Không kèm tranh. Thứ tự lặp theo hạng từ Át tới Vua, lần lượt hai xuôi, ba xuôi, hai ngược, ba ngược. Ô trống nghĩa là không dùng. Không suy diễn nghĩa đảo của Hai Cốc từ nghĩa xuôi, không dùng gán nguyên tố ngoài nguồn, không suy diễn từ khóa trùng nhau. Trải ba vị trí do ứng dụng định nghĩa. Câu hỏi chỉ nhận diện một số chủ đề và khoảng thời gian đơn giản, có thể chọn lại.
+- Các mục khác chủ yếu đối chiếu dữ liệu đã tính. Chưa bao phủ mọi dị bản, phá cách, chủ đề hoặc quy tắc tương tác. Những gợi ý cũ ngoài khối luận là nội dung tham khảo riêng.
+- Ảnh chia sẻ loại bỏ trường nhận dạng trước khi vẽ. Vị trí sao và cung vẫn có thể cho phép suy luận ngược. Không đăng công khai nếu cần bảo mật tuyệt đối. Tệp xuất hồ sơ MD1 dùng PBKDF2 SHA-256 và AES-GCM. Lưu và đồng bộ là hai chức năng riêng, không phải bản chia sẻ đã lược dữ liệu.

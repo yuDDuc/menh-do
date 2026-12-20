@@ -1059,7 +1059,7 @@ button.telex {
 }
 .paper {
   border-radius: 5px;
-  max-height: 82vh;
+
   overflow: auto;
   position: relative;
 }
@@ -1085,6 +1085,7 @@ button.telex {
   stroke-width: 4;
 }
 .cellRead {
+  scroll-margin-top: 96px;
   margin: 16px auto;
   max-width: 410px;
 }
@@ -1095,7 +1096,39 @@ button.telex {
   .cellRead svg {
     display: none;
   }
-  .paper:has(.astroBoard[style="min-width: 0px;"]) {
-    max-height: none;
-  }
+}
+.reading {
+  margin: 1.5rem 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.reading h3 {
+  margin: 1.3em 0 0.35em;
+}
+.reading p {
+  margin: 0.55em 0;
+}
+.reading details {
+  font-size: 0.92em;
+}
+.reading > section > div > details {
+  border-left: 2px solid #5686a7;
+  padding: 0.35rem 1rem;
+}
+.hexList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+.hexList button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.hexList b {
+  font-size: 21px;
+  color: var(--gold);
+}
+.sheet > select {
+  margin-bottom: 20px;
 }

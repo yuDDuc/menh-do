@@ -1,0 +1,308 @@
+[
+  {
+    "id": "TV.CuCo",
+    "system": "NN",
+    "verified": true,
+    "type": "Cách cục",
+    "source": "Nhật Nguyệt 0.4.0 · cach-cuc-toan-thu.ts · 巨機居卯",
+    "all": ["mao", "star.Cự Môn", "star.Thiên Cơ"],
+    "none": [],
+    "exceptions": ["giap"],
+    "support": [],
+    "obstacles": ["giap"],
+    "result": {
+      "key": "cuco",
+      "value": "match",
+      "template": "Cự Cơ cư Mão hình thành vì {star.Cự Môn} và {star.Thiên Cơ} cùng tọa {mao}."
+    }
+  },
+  {
+    "id": "TV.local",
+    "system": "NN",
+    "type": "Bản cung",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["name", "topic", "major"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "local",
+      "value": "local",
+      "template": "Ở cung {name}, hãy nhìn vào {topic}. Chính tinh tọa thủ là {major}."
+    }
+  },
+  {
+    "id": "TV.borrow",
+    "system": "NN",
+    "type": "Bản cung",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["name", "topic", "opposite", "oppositeStars"],
+    "none": ["major"],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "borrow",
+      "value": "borrow",
+      "template": "Khi xét {topic}, cung {name} vô chính diệu. Có thể đối chiếu {oppositeStars} ở {opposite}, nhưng các sao này không tọa thủ tại {name}."
+    }
+  },
+  {
+    "id": "TV.links",
+    "system": "NN",
+    "type": "Liên kết",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["triangle", "opposite", "pair", "sides"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "links",
+      "value": "links",
+      "template": "Hai cung tam hợp là {triangle}. {opposite} xung chiếu, {pair} nhị hợp. Hai cung giáp là {sides}."
+    }
+  },
+  {
+    "id": "TV.view",
+    "system": "NN",
+    "type": "Liên kết",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["links", "joined"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "view",
+      "value": "view",
+      "template": "Trong tam phương tứ chính, các chính tinh phân bố như sau — {joined}."
+    }
+  },
+  {
+    "id": "TV.four",
+    "system": "NN",
+    "type": "Liên kết",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["links", "changes"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "four",
+      "value": "four",
+      "template": "Tứ Hóa gốc trong nhóm hội chiếu gồm {changes}."
+    }
+  },
+  {
+    "id": "TV.mix",
+    "system": "NN",
+    "type": "Bổ trợ và cản trở",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["good", "hard"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "mix",
+      "value": "mix",
+      "template": "Cùng một cung có cả cát tinh ({good}) và sát tinh ({hard}). Hai nhóm cùng hiện diện, chưa đủ căn cứ để coi nhóm này triệt tiêu nhóm kia."
+    }
+  },
+  {
+    "id": "TV.plus",
+    "system": "NN",
+    "type": "Bổ trợ và cản trở",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["good"],
+    "none": ["hard"],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "plus",
+      "value": "plus",
+      "template": "Nhóm cát tinh tại bản cung gồm {good}."
+    }
+  },
+  {
+    "id": "TV.minus",
+    "system": "NN",
+    "type": "Bổ trợ và cản trở",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["hard"],
+    "none": ["good"],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "minus",
+      "value": "minus",
+      "template": "Nhóm sát tinh tại bản cung gồm {hard}."
+    }
+  },
+  {
+    "id": "TV.block",
+    "system": "NN",
+    "type": "Bổ trợ và cản trở",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["barrier", "name"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "block",
+      "value": "block",
+      "template": "Có {barrier} án tại {name}. Cần kiểm tra điều kiện riêng của từng cách cục trước khi xét phá cách."
+    }
+  },
+  {
+    "id": "TV.time",
+    "system": "NN",
+    "type": "Thời vận",
+    "source": "Mệnh Đồ · chart.ts, engine.ts / Nhật Nguyệt 0.4.0",
+    "verified": true,
+    "all": ["year", "decade", "minor", "annual", "month"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "time",
+      "value": "time",
+      "template": "Trong năm {year}, đại hạn ở {decade}, tiểu hạn ở {minor}, lưu niên ở {annual}. Tháng âm {month} ứng với cung đang đọc."
+    }
+  },
+  {
+    "id": "TV.overlap",
+    "system": "NN",
+    "type": "Thời vận",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["time", "overlap", "name"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "overlap",
+      "value": "overlap",
+      "template": "Các lớp cùng đến {name} gồm {overlap}. Đây là sự trùng vị trí, chưa xác định một sự kiện."
+    }
+  },
+  {
+    "id": "TV.moving",
+    "system": "NN",
+    "type": "Thời vận",
+    "source": "Mệnh Đồ · chart.ts, engine.ts / Nhật Nguyệt 0.4.0",
+    "verified": true,
+    "all": ["time", "transit"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "moving",
+      "value": "moving",
+      "template": "Riêng lớp sao lưu có {transit}."
+    }
+  },
+  {
+    "id": "TV.change",
+    "system": "NN",
+    "type": "Thời vận",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["time", "combined"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "change",
+      "value": "change",
+      "template": "Cùng một sao nhận hai lớp Hóa khác nhau — {combined}. Giữ riêng ý nghĩa gốc và năm xem."
+    }
+  },
+  {
+    "id": "TV.overview",
+    "system": "NN",
+    "type": "Toàn lá số",
+    "source": "Mệnh Đồ · chart.ts, engine.ts / Nhật Nguyệt 0.4.0",
+    "verified": true,
+    "all": ["yin", "element", "link", "life", "body", "masters"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "overview",
+      "value": "overview",
+      "template": "{yin}, {element}. Quan hệ Mệnh và Cục là {link}. Mệnh tại {life}, Thân cư {body}. {masters}."
+    }
+  },
+  {
+    "id": "TV.position",
+    "system": "NN",
+    "type": "Bản cung",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["stem", "growth", "others"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "position",
+      "value": "position",
+      "template": "{stem} ở vòng Tràng Sinh tại {growth}. Các sao còn lại gồm {others}."
+    }
+  },
+  {
+    "id": "TV.summary",
+    "system": "NN",
+    "type": "Kết luận",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["local", "links", "topic", "triangle"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "summary",
+      "value": "summary",
+      "template": "Khi tự nhìn lại {topic}, hãy đối chiếu với hai mặt liên quan ở {triangle} trước khi kết luận từ một cung."
+    }
+  },
+  {
+    "id": "TV.via",
+    "system": "NN",
+    "type": "Kết luận",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / quan hệ 12 cung Mệnh Đồ",
+    "verified": true,
+    "all": ["borrow", "links", "topic", "opposite"],
+    "none": [],
+    "support": ["good"],
+    "obstacles": ["hard", "barrier"],
+    "exceptions": [],
+    "result": {
+      "key": "via",
+      "value": "via",
+      "template": "Để hiểu thêm về {topic}, hãy xem cả cung {opposite} và phân biệt dữ kiện ở hai phía."
+    }
+  }
+]

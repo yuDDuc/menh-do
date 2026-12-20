@@ -1,0 +1,155 @@
+[
+  {
+    "system": "battu",
+    "id": "battu.01",
+    "source": "Nhật Nguyệt · Bát Tự",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["master", "support", "missing"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "battu",
+      "template": "Nhật chủ thuộc {master}. Có {support}/8 can chi đồng hành hoặc sinh cho nhật chủ. Hành vắng trên bề mặt tứ trụ — {missing}. Chưa xét mùa và tàng can nên chưa xác định dụng thần."
+    }
+  },
+  {
+    "system": "menh",
+    "id": "menh.01",
+    "source": "Nhật Nguyệt · nạp âm và Bát Trạch",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["nap", "gua", "relation"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "menh",
+      "template": "Nạp âm thuộc {nap}, cung phi thuộc {gua}. Đối chiếu theo ngũ hành cho thấy {relation}. Hai kết quả dùng cách tính riêng."
+    }
+  },
+  {
+    "system": "phongthuy",
+    "id": "phongthuy.01",
+    "source": "Nhật Nguyệt · lifeGua",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["direction", "gua", "star", "kind"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "phongthuy",
+      "template": "Với cung phi {gua}, hướng {direction} ứng với {star}, thuộc nhóm {kind} trong Bát Trạch."
+    }
+  },
+  {
+    "system": "so",
+    "id": "so.01",
+    "source": "Nhật Nguyệt · numerology",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["life", "personal"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "so",
+      "template": "Đường đời {life} là chỉ số cố định. Năm cá nhân {personal} thay đổi theo năm xem. Chỉ số trùng nhau cũng chưa đủ để dự báo kết quả."
+    }
+  },
+  {
+    "system": "ten",
+    "id": "ten.01",
+    "source": "Nhật Nguyệt · soSuMenh",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["expression", "candidate"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "ten",
+      "template": "Tên đang xét có số sứ mệnh {candidate}, tên trong hồ sơ có số {expression}. Đây là so sánh theo chữ cái, không đánh giá tên tốt hay xấu."
+    }
+  },
+  {
+    "system": "sao",
+    "id": "sao.01",
+    "source": "Astronomy Engine · hoàng đạo nhiệt đới",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["sun", "moon", "rising"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "sao",
+      "template": "Mặt Trời ở {sun}, Mặt Trăng ở {moon}, cung Mọc là {rising}. Hai vị trí đầu dựa vào kinh độ thiên thể, vị trí cuối dựa vào chân trời nơi sinh."
+    }
+  },
+  {
+    "system": "hop",
+    "id": "hop.01",
+    "source": "Nhật Nguyệt · compare",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["branch", "elements", "group"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "hop",
+      "template": "Địa chi cho kết quả {branch}. Xét nạp âm, {elements}. Về Bát Trạch, {group}. Không cộng ba tiêu chí thành điểm hợp đôi."
+    }
+  },
+  {
+    "system": "lich",
+    "id": "lich.01",
+    "source": "Nhật Nguyệt · am-lich",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["branch", "hours"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "lich",
+      "template": "Ngày chi {branch} có các giờ hoàng đạo {hours}. Danh sách theo hệ lịch Việt Nam, không xác định kết quả công việc."
+    }
+  },
+  {
+    "system": "dich",
+    "id": "dich.01",
+    "source": "Nhật Nguyệt · hexagram",
+    "type": "Liên kết",
+    "verified": true,
+    "all": ["upper", "lower", "yang", "yin"],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "result": {
+      "key": "comparison",
+      "value": "dich",
+      "template": "Ngoại quái {upper} trên nội quái {lower}. Quẻ gồm {yin} hào âm và {yang} hào dương, đếm từ dưới lên."
+    }
+  }
+]

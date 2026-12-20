@@ -15,7 +15,7 @@ const star: Record<string, string> = {
   "Thất Sát": "quyết đoán khi gặp thử thách và xu hướng tự chủ",
   "Phá Quân": "thử cách làm mới, thay đổi cấu trúc đã quen",
 };
-const focus: Record<string, string> = {
+export const focus: Record<string, string> = {
   Mệnh: "cách bạn tự quyết và thể hiện mình",
   "Phụ Mẫu": "trao đổi giữa các thế hệ",
   "Phúc Đức": "nếp nhà và những điều giúp bạn an tâm",

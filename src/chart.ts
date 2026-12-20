@@ -73,7 +73,9 @@ const signs: Record<string, string> = {
   "Thất Sát": "+",
   "Phá Quân": "−",
 };
-const chi = "Thủy Thổ Mộc Mộc Thổ Hỏa Hỏa Thổ Kim Kim Thổ Thủy".split(" ");
+export const chi = "Thủy Thổ Mộc Mộc Thổ Hỏa Hỏa Thổ Kim Kim Thổ Thủy".split(
+  " ",
+);
 const pos = [
   [2, 3],
   [1, 3],
@@ -112,11 +114,7 @@ export function weight({ z }: Data) {
     [16, 6, 7, 10, 9, 16, 10, 8, 8, 9, 6, 6][z.hour.index];
   return Math.floor(value / 10) + " lượng " + (value % 10) + " chỉ";
 }
-export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
-  const { z, p, luck: l, nap } = d,
-    lunar = toLunar(p.date, vi),
-    decades = decadeLuck(z),
-    annual = transits(z);
+export function masters({ z, nap }: Data) {
   const boss =
     "Tham Lang|Cự Môn|Lộc Tồn|Văn Khúc|Liêm Trinh|Vũ Khúc|Phá Quân|Vũ Khúc|Liêm Trinh|Văn Khúc|Lộc Tồn|Cự Môn".split(
       "|",
@@ -128,6 +126,14 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
   const lai = z.palaces.find(
     (c) => c.stemBranch.split(" ")[0] === nap.stem && c.index >= 2,
   );
+  return { boss, body, lai };
+}
+export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
+  const { z, p, luck: l, nap } = d,
+    lunar = toLunar(p.date, vi),
+    decades = decadeLuck(z),
+    annual = transits(z);
+  const { boss, body, lai } = masters(d);
   const out = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="3400" viewBox="0 0 1280 1700" font-family="Times New Roman, Noto Serif, serif"><rect width="1280" height="1700" fill="#fffaf0"/>',
   ];
@@ -355,43 +361,68 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
   }
   txt(640, 480, "MỆNH ĐỒ", 32, gold, "middle", true);
   txt(640, 535, "Lá số Tử Vi", 43, navy, "middle", true);
-  txt(640, 582, p.name || "Cá nhân", 28, navy, "middle", true, 550);
+  txt(
+    640,
+    582,
+    interactive ? p.name || "Cá nhân" : "Đã ẩn thông tin cá nhân",
+    28,
+    navy,
+    "middle",
+    true,
+    550,
+  );
   const [y, m, b] = p.date.split("-");
-  const rows = [
-    ["Năm sinh", y + " · " + lunar.yearName],
-    [
-      "Tháng",
-      m +
-        " (" +
-        lunar.month +
-        (lunar.leap ? " nhuận" : "") +
-        ") · " +
-        lunar.monthName,
-    ],
-    ["Ngày", b + " (" + lunar.day + ") · " + lunar.dayName],
-    ["Giờ sinh", p.time + " · " + d.pillars[3].label],
-    ["Năm xem", l.year + " · " + l.yearPillar + " · " + l.age + " tuổi mụ"],
-    [
-      "Âm dương",
-      z.yinYang +
-        " · " +
-        (z.lifePalace % 2 === nap.branchIndex % 2 ? "Thuận lý" : "Nghịch lý"),
-    ],
-    ["Bản mệnh", nap.naYin + " · " + z.bureau.name],
-    ["Mệnh và Cục", relation(z.bureau.name.split(" ")[0], nap.naYinElement)],
-    ["Cân lượng", weight(d)],
-    ["Chủ mệnh", boss],
-    ["Chủ thân", body],
-    ["Lai nhân cung", lai?.name || "—"],
-    ["Thân cư", z.palaces[z.bodyPalace].name],
-    [
-      "Đại hạn",
-      l.decade
-        ? l.decade.palace + " · " + l.decade.fromAge + "–" + l.decade.toAge
-        : "Ngoài dải",
-    ],
-    ["Tiểu hạn", l.minorLimit.palace],
-  ];
+  const rows = interactive
+    ? [
+        ["Năm sinh", y + " · " + lunar.yearName],
+        [
+          "Tháng",
+          m +
+            " (" +
+            lunar.month +
+            (lunar.leap ? " nhuận" : "") +
+            ") · " +
+            lunar.monthName,
+        ],
+        ["Ngày", b + " (" + lunar.day + ") · " + lunar.dayName],
+        ["Giờ sinh", p.time + " · " + d.pillars[3].label],
+        ["Năm xem", l.year + " · " + l.yearPillar + " · " + l.age + " tuổi mụ"],
+        [
+          "Âm dương",
+          z.yinYang +
+            " · " +
+            (z.lifePalace % 2 === nap.branchIndex % 2
+              ? "Thuận lý"
+              : "Nghịch lý"),
+        ],
+        ["Bản mệnh", nap.naYin + " · " + z.bureau.name],
+        [
+          "Mệnh và Cục",
+          relation(z.bureau.name.split(" ")[0], nap.naYinElement),
+        ],
+        ["Cân lượng", weight(d)],
+        ["Chủ mệnh", boss],
+        ["Chủ thân", body],
+        ["Lai nhân cung", lai?.name || "—"],
+        ["Thân cư", z.palaces[z.bodyPalace].name],
+        [
+          "Đại hạn",
+          l.decade
+            ? l.decade.palace + " · " + l.decade.fromAge + "–" + l.decade.toAge
+            : "Ngoài dải",
+        ],
+        ["Tiểu hạn", l.minorLimit.palace],
+      ]
+    : [
+        ["Cục", z.bureau.name],
+        ["Mệnh tại", z.palaces[z.lifePalace].branch],
+        ["Thân cư", z.palaces[z.bodyPalace].name],
+        ...z.palaces.flatMap((c) =>
+          c.stars
+            .filter((s) => s.transformation)
+            .map((s) => [s.transformation!, s.name + " · " + c.name]),
+        ),
+      ];
   rows.forEach(([k, v], j) => {
     txt(376, 636 + j * 39, k, 22, "#526073");
     txt(563, 636 + j * 39, v, 23, navy, "start", true, 360);

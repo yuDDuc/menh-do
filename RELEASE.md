@@ -21,6 +21,6 @@ Trên macOS với Xcode hỗ trợ Capacitor 8, mở ios/App/App.xcodeproj sau k
 ## Trước khi gửi duyệt
 
 - Xác minh URL chính sách riêng tư công khai, thông tin nhà phát hành, email hỗ trợ, quyền đối với logo và tên. Cập nhật biểu mẫu App Privacy và Data safety dựa trên các luồng họ tên, ngày giờ sinh, địa điểm, mã tài khoản, nội dung hỏi đáp và tệp đám mây tùy chọn.
-- Thử bản không đăng nhập, chế độ máy bay, ngày nhuận, xoay màn hình, xuất PDF và PNG, ghép thiết bị, thu hồi dữ liệu, API lỗi và trả lời thật. Kiểm tra khả năng đăng nhập từ mạng ngoài, giới hạn truy cập Site và chính sách từng cửa hàng đối với API do người dùng cung cấp.
+- Thử bản không đăng nhập, chế độ máy bay, ngày nhuận, xoay màn hình, sao chép PNG đã ẩn thông tin, ghép thiết bị, thu hồi dữ liệu, API lỗi và trả lời thật. Kiểm tra khả năng đăng nhập từ mạng ngoài, giới hạn truy cập Site và chính sách từng cửa hàng đối với API do người dùng cung cấp.
 - Chụp ảnh cửa hàng từ bản đã ký trên thiết bị đích, sử dụng hồ sơ mẫu. Chỉ gửi sau khi đã kiểm tra quyền truy cập dịch vụ, giá, độ tuổi và thông tin pháp nhân.
 - GitHub Actions mobile.yml chạy kiểm thử, build APK, AAB chưa ký, ứng dụng giả lập iOS và biên dịch device chưa ký. Quy trình không chứa khóa và không tự gửi lên cửa hàng.

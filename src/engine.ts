@@ -260,16 +260,7 @@ export function compare(a: Data, b: Data) {
 export function facts(d: Data) {
   const { z, bz, nap, num, g, p, day, astro, luck, patterns } = d;
   return [
-    "Ẩn danh, " +
-      z.yinYang +
-      ", " +
-      z.yearPillar +
-      ", giờ " +
-      z.hour.name +
-      ", " +
-      nap.naYin +
-      ", " +
-      z.bureau.name,
+    "Cục " + z.bureau.name,
     ...z.palaces.map((c) =>
       [
         c.name,
@@ -287,18 +278,6 @@ export function facts(d: Data) {
         .join(" · "),
     ),
     "Cách cục " + patterns.map((x) => x.name).join(", "),
-    "Ngày xem " +
-      day +
-      " · " +
-      luck.yearPillar +
-      " · Đại hạn " +
-      (luck.decade?.palace || "ngoài dải") +
-      " · Tiểu hạn " +
-      luck.minorLimit?.palace,
-    "Tứ trụ " +
-      d.pillars.map((x) => x.label).join(", ") +
-      ". Nhật chủ " +
-      bz.dayMaster.stem,
     "Cung phi " + g.trigram.name + " · " + g.groupName,
     "Đường đời " +
       num.lifePath +

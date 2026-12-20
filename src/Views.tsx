@@ -1,3 +1,7 @@
+import { Reading } from "./Reading";
+import { palace, spread, roles } from "./interpret";
+import waite from "./waite.json";
+import { deck } from "./readings";
 import { Telex } from "./Telex";
 import { chart, transits } from "./chart";
 import { useState, useMemo } from "react";
@@ -22,6 +26,25 @@ import {
 import { advice, colors, names, draw, lore, explain } from "./readings";
 import { Birth } from "./Widget";
 import { Dices, RefreshCw, ChevronLeft, ChevronRight } from "lucide-react";
+import other from "./other.json";
+import { infer, type Facts } from "./infer";
+function Note({ system, facts }: { system: string; facts: Facts }) {
+  const [x] = infer(system, facts, other, ["comparison"]);
+  return x ? (
+    <section className="reading">
+      <p>{x.text}</p>
+      <details>
+        <summary>Vì sao · {x.status}</summary>
+        <small>
+          {x.rule.id} · {x.rule.source}
+        </small>
+        <p>{Object.values(x.inputs).join(" · ")}</p>
+      </details>
+    </section>
+  ) : (
+    <small>Chưa đủ dữ liệu để đối chiếu.</small>
+  );
+}
 export function Pairs({ items }: { items: (string | number)[][] }) {
   return (
     <dl>
@@ -35,28 +58,21 @@ export function Pairs({ items }: { items: (string | number)[][] }) {
   );
 }
 export function Palaces({ d }: { d: Data }) {
-  const [index, I] = useState(d.z.lifePalace),
-    [zoom, Z] = useState(0);
-  const { z, patterns } = d,
+  const [index, I] = useState(d.z.lifePalace);
+  const { z } = d,
     c = z.palaces[index];
   const svg = useMemo(() => chart(d, index, true), [d, index]);
   function select(t: EventTarget) {
     const el = (t as Element).closest("[data-cell]");
-    if (el) I(Number(el.getAttribute("data-cell")));
+    if (el) {
+      I(Number(el.getAttribute("data-cell")));
+      requestAnimationFrame(() =>
+        document.querySelector(".cellRead")?.scrollIntoView({ block: "start" }),
+      );
+    }
   }
   return (
     <>
-      <div className="chips">
-        <button aria-pressed={zoom === 0} onClick={() => Z(0)}>
-          Toàn lá số
-        </button>
-        <button aria-pressed={zoom === 1} onClick={() => Z(1)}>
-          Phóng to
-        </button>
-        <button aria-pressed={zoom === 2} onClick={() => Z(2)}>
-          Chữ lớn
-        </button>
-      </div>
       <p>
         Chạm vào cung để xem chi tiết. Đường tím nối tam hợp, đường cam nối cung
         đối diện.
@@ -64,7 +80,6 @@ export function Palaces({ d }: { d: Data }) {
       <div className="scroll paper">
         <div
           className="board astroBoard"
-          style={{ minWidth: [0, 1190, 1580][zoom] }}
           onClick={(e) => select(e.target)}
           onKeyDown={(e) => {
             if (["Enter", " "].includes(e.key)) {
@@ -76,16 +91,6 @@ export function Palaces({ d }: { d: Data }) {
         />
       </div>
       <div className="cellRead">
-        <label>
-          Đọc riêng từng cung
-          <select value={index} onChange={(e) => I(+e.target.value)}>
-            {z.palaces.map((a) => (
-              <option key={a.index} value={a.index}>
-                {a.name} · {a.stemBranch}
-              </option>
-            ))}
-          </select>
-        </label>
         <svg
           viewBox={
             [
@@ -120,12 +125,7 @@ export function Palaces({ d }: { d: Data }) {
       <h2>
         {c.name} · {c.stemBranch}
       </h2>
-      <p>{explain(d, index)}</p>
-      <p>
-        Tam hợp cùng {z.palaces[(index + 4) % 12].name},{" "}
-        {z.palaces[(index + 8) % 12].name}. Đối cung{" "}
-        {z.palaces[(index + 6) % 12].name}.
-      </p>
+      <Reading rows={palace(d, index)} d={d} />
       <div className="chips">
         {c.stars.map((s) => (
           <span key={s.name}>
@@ -143,19 +143,6 @@ export function Palaces({ d }: { d: Data }) {
             .map((s) => [s.transformation!, s.name + " · " + p.name]),
         )}
       />
-      {patterns.length > 0 && (
-        <>
-          <h3>Cách cục</h3>
-          {patterns.map((x, i) => (
-            <details key={i}>
-              <summary>{x.name}</summary>
-              <p>
-                {x.condition}. {x.description}
-              </p>
-            </details>
-          ))}
-        </>
-      )}
     </>
   );
 }
@@ -251,6 +238,16 @@ export function Almanac({
           .filter((x) => x.auspicious)
           .map((h) => [h.branch + " · " + h.spirit, h.range])}
       />
+      <Note
+        system="lich"
+        facts={{
+          branch: dp.branch,
+          hours: hours
+            .filter((x) => x.auspicious)
+            .map((x) => x.branch)
+            .join(", "),
+        }}
+      />
       <small>
         Phân ngày theo vòng 12 thần của tháng âm lịch. Thời gian tính theo
         UTC+7.
@@ -301,7 +298,28 @@ export function Personal({ id, d }: { id: string; d: Data }) {
           Nhật hạn đếm thuận từ cung tháng, mùng một ở chính cung đó. Tháng
           nhuận dùng cùng số tháng.
         </small>
-        <p>{explain(d, l.minorLimit.index)}</p>
+        <details>
+          <summary>Luận tiểu hạn · {l.minorLimit.palace}</summary>
+          <Reading d={d} rows={palace(d, l.minorLimit.index)} />
+        </details>
+        <details>
+          <summary>
+            Luận tháng {a.month} · {month.palace}
+          </summary>
+          <Reading d={d} rows={palace(d, month.index)} />
+        </details>
+        {l.decade && (
+          <details>
+            <summary>Luận đại hạn · {l.decade.palace}</summary>
+            <Reading
+              d={d}
+              rows={palace(
+                d,
+                z.palaces.findIndex((c) => c.name === l.decade?.palace),
+              )}
+            />
+          </details>
+        )}
         <h3>Tứ Hóa lưu niên</h3>
         <Pairs
           items={l.transformations.map((x) => [
@@ -370,19 +388,15 @@ export function Personal({ id, d }: { id: string; d: Data }) {
           Hành vắng mặt trên bề mặt tứ trụ ·{" "}
           {elements.filter((_, i) => !d.count[i]).join(", ") || "Không có"}
         </p>
-        <details>
-          <summary>Ước tính dụng thần và hỷ thần</summary>
-          <p>
-            Có {d.support}/8 can chi cùng hành hoặc sinh cho nhật chủ. Theo cách
-            đếm đơn giản, có thể thử xét {d.helpful} làm dụng thần và {d.second}{" "}
-            làm hỷ thần.
-          </p>
-          <small>
-            Từ 4 chữ hỗ trợ trở lên, ưu tiên tiết và hao. Dưới 4, ưu tiên sinh
-            và trợ. Cách minh họa này chưa xét trọng số mùa, tàng can hay cách
-            đặc biệt.
-          </small>
-        </details>
+        <Note
+          system="battu"
+          facts={{
+            master: bz.dayMaster.element,
+            support: String(d.support),
+            missing:
+              elements.filter((_, i) => !d.count[i]).join(", ") || "không có",
+          }}
+        />
         <h3>Đại vận Bát Tự</h3>
         <p>{bz.luck.explanation}</p>
         <Pairs
@@ -418,6 +432,16 @@ export function Personal({ id, d }: { id: string; d: Data }) {
             <span key={e}>{relation(nap.naYinElement, e)}</span>
           ))}
         </div>
+        {id === "menh" && (
+          <Note
+            system="menh"
+            facts={{
+              nap: nap.naYinElement,
+              gua: g.element,
+              relation: relation(nap.naYinElement, g.element),
+            }}
+          />
+        )}
         <h3>Màu sắc và vật phẩm theo nạp âm</h3>
         <p>
           Bản hành · {colors[idx]}
@@ -435,6 +459,15 @@ export function Personal({ id, d }: { id: string; d: Data }) {
             onChange={(e) => H(+e.target.value)}
           />
         </label>
+        <Note
+          system="phongthuy"
+          facts={{
+            direction: dir.directionName,
+            gua: g.trigram.name,
+            star: dir.starName,
+            kind: dir.favorable ? "thuận" : "cân nhắc",
+          }}
+        />
         <small>
           Đo theo chiều kim đồng hồ từ hướng Bắc. Tính cung phi theo năm âm
           lịch, đổi năm dịp Tết.
@@ -457,7 +490,10 @@ export function Personal({ id, d }: { id: string; d: Data }) {
               <h2>
                 {k} · {a.branch}
               </h2>
-              <p>{explain(d, a.index)}</p>
+              <details>
+                <summary>Luận {a.name}</summary>
+                <Reading rows={palace(d, a.index)} d={d} />
+              </details>
             </section>
           );
         })}
@@ -472,6 +508,10 @@ export function Personal({ id, d }: { id: string; d: Data }) {
     return (
       <>
         <h2>Đường đời {n.lifePath}</h2>
+        <Note
+          system="so"
+          facts={{ life: String(n.lifePath), personal: String(n.personalYear) }}
+        />
         {!p.name && <p>Thêm họ tên để xem sứ mệnh, linh hồn và nhân cách.</p>}
         {[
           n.lifePath,
@@ -530,6 +570,15 @@ export function Personal({ id, d }: { id: string; d: Data }) {
         {!!v && (
           <>
             <h2>Sứ mệnh {v}</h2>
+            {p.name && (
+              <Note
+                system="ten"
+                facts={{
+                  expression: String(n.expression),
+                  candidate: String(v),
+                }}
+              />
+            )}
             <p>{lore(v)}</p>
             <p>
               {j >= 0
@@ -615,6 +664,14 @@ export function Personal({ id, d }: { id: string; d: Data }) {
           x.sign + " " + x.angle,
         ])}
       />
+      <Note
+        system="sao"
+        facts={{
+          rising: d.astro[0].sign,
+          sun: d.astro[1].sign,
+          moon: d.astro[2].sign,
+        }}
+      />
       <small>
         Vòng ngoài bắt đầu ở 0° Bạch Dương, kinh độ tăng theo chiều kim đồng hồ.
         Mặt Trời gắn với cách thể hiện bản thân, Mặt Trăng với cảm xúc, cung Mọc
@@ -659,6 +716,14 @@ export function Match({ a, list }: { a: Data; list: Person[] }) {
           x,
         ])}
       />
+      <Note
+        system="hop"
+        facts={{
+          branch: compare(a, b)[0],
+          elements: compare(a, b)[1],
+          group: compare(a, b)[2],
+        }}
+      />
       {[a, b].map((d, i) => (
         <article key={i}>
           <h3>
@@ -682,12 +747,24 @@ export function Match({ a, list }: { a: Data; list: Person[] }) {
     </>
   );
 }
+const book = advice.map((_, i) => hexagram(i + 1, vi));
 export function Oracle({ tarot }: { tarot: boolean }) {
   const [cards, C] = useState<ReturnType<typeof draw>>(),
     [cast, S] = useState<ReturnType<typeof castCoins>>(),
     [num, N] = useState(0),
     [q, Q] = useState("");
-  const h = num ? hexagram(num, vi) : cast?.primary;
+  const [topic, setTopic] = useState(""),
+    [period, setPeriod] = useState("");
+  const detected = /tình|yêu|hôn nhân/i.test(q)
+    ? "Tình cảm"
+    : /việc|nghề|sự nghiệp/i.test(q)
+      ? "Công việc"
+      : /tiền|tài chính/i.test(q)
+        ? "Tài chính"
+        : /học|thi cử/i.test(q)
+          ? "Học tập"
+          : "Tổng quát";
+  const h = num ? book[num - 1] : cast?.primary;
   return (
     <>
       <label>
@@ -702,32 +779,77 @@ export function Oracle({ tarot }: { tarot: boolean }) {
       </label>
       {tarot ? (
         <>
-          <div className="cards">
-            {["Hoàn cảnh", "Điều cần nhìn lại", "Bước tiếp theo"].map(
-              (v, i) => {
-                const c = cards?.[i];
-                return (
-                  <article key={v}>
-                    <div className="back">
-                      <span>{c ? ["☾", "✧", "☼"][i] : "✦"}</span>
-                      {c?.name}
-                    </div>
-                    <strong>{v}</strong>
-                    {c && (
-                      <p>
-                        {c.reverse ? "Ngược · Đâu là trở ngại? " : "Xuôi · "}
-                        {c.text}
-                      </p>
-                    )}
-                  </article>
-                );
-              },
-            )}
+          <div className="chips">
+            <label>
+              Chủ đề
+              <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+                <option value="">Theo câu hỏi · {detected}</option>
+                {[
+                  "Tổng quát",
+                  "Tình cảm",
+                  "Công việc",
+                  "Tài chính",
+                  "Học tập",
+                  "Gia đình",
+                ].map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Thời gian
+              <select
+                value={period}
+                onChange={(e) => setPeriod(e.target.value)}
+              >
+                {["Không giới hạn", "Tuần này", "Tháng này", "Năm nay"].map(
+                  (x, i) => (
+                    <option key={x} value={i ? x : ""}>
+                      {x}
+                    </option>
+                  ),
+                )}
+              </select>
+            </label>
+          </div>
+          <div className="cards" data-summary>
+            {roles.map((v, i) => {
+              const c = cards?.[i];
+              const meta =
+                c && waite.cards[deck.findIndex((x) => x.name === c.name)];
+              return (
+                <article key={v}>
+                  <div className="back">
+                    <span>{c ? ["☾", "✧", "☼"][i] : "✦"}</span>
+                    {c?.name}
+                  </div>
+                  <strong>{v}</strong>
+                  {c && (
+                    <p>
+                      {c.reverse
+                        ? "Ngược · " + (meta?.down || "Chưa đủ căn cứ")
+                        : "Xuôi · " + meta?.up}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
           </div>
           <button className="primary" onClick={() => C(draw())}>
             <RefreshCw />
             {cards ? "Trải lại" : "Rút 3 lá trong bộ 78 lá"}
           </button>
+          {cards && (
+            <Reading
+              rows={spread(
+                cards,
+                topic || detected,
+                period ||
+                  q.match(/(?:tuần|tháng|năm) (?:này|sau|tới)/i)?.[0] ||
+                  "Không giới hạn",
+              )}
+            />
+          )}
         </>
       ) : (
         <>
@@ -741,38 +863,72 @@ export function Oracle({ tarot }: { tarot: boolean }) {
             <Dices />
             Gieo sáu hào bằng ba đồng xu
           </button>
-          <label>
-            Tra cứu 64 quẻ
-            <select
-              value={num}
-              onChange={(e) => {
-                N(+e.target.value);
-                S(undefined);
-              }}
-            >
-              <option value="0">Chọn quẻ</option>
-              {advice.map((_, i) => (
-                <option value={i + 1} key={i}>
-                  {i + 1}. {hexagram(i + 1, vi).name}
-                </option>
+          <details key={h?.number} open={!h}>
+            <summary>Tra cứu 64 quẻ</summary>
+            <div className="hexList">
+              {book.map((x) => (
+                <button
+                  key={x.number}
+                  aria-pressed={num === x.number}
+                  onClick={(e) => {
+                    e.currentTarget.closest("details")!.open = false;
+                    N(x.number);
+                    S(undefined);
+                    requestAnimationFrame(() =>
+                      document
+                        .querySelector(".context h2")
+                        ?.scrollIntoView({ block: "center" }),
+                    );
+                  }}
+                >
+                  <b>{x.symbol}</b>
+                  {x.number}. {x.name}
+                </button>
               ))}
-            </select>
-          </label>
+            </div>
+          </details>
           {h && (
             <>
-              <h2>
+              <h2 data-summary>
                 {h.symbol} {h.number}. {h.name}
               </h2>
               <p>
-                {h.upper.image} trên {h.lower.image} · {advice[h.number - 1]}.
+                Cung {h.palace.name} · hành {h.palace.element}
               </p>
+              <Note
+                system="dich"
+                facts={{
+                  upper: h.upper.name + " (" + h.upper.image + ")",
+                  lower: h.lower.name + " (" + h.lower.image + ")",
+                  yang: String(h.lines.filter(Boolean).length),
+                  yin: String(h.lines.filter((x) => !x).length),
+                }}
+              />
+              <h3>Luận quẻ</h3>
+              <p data-summary>{advice[h.number - 1]}.</p>
               {[...h.lines].reverse().map((x, i) => (
                 <div className="hex" key={i}>
                   Hào {6 - i}
                   <b>{x ? "━━━━━━" : "━━　━━"}</b>
+                  {x ? "Dương" : "Âm"}{" "}
+                  {h.world === 6 - i
+                    ? "· Thế"
+                    : h.response === 6 - i
+                      ? "· Ứng"
+                      : ""}{" "}
                   {cast?.moving.includes(6 - i) ? "Động" : ""}
                 </div>
               ))}
+              <p>
+                Hào Thế ở vị trí {h.world}, hào Ứng ở vị trí {h.response}.
+              </p>
+              <details>
+                <summary>Quẻ hỗ, đối và đảo</summary>
+                <p>Quẻ hỗ lấy các hào giữa · {book[h.raw.mutual - 1].name}</p>
+                <p>Đổi âm dương từng hào · {book[h.raw.opposite - 1].name}</p>
+                <p>Đọc ngược thứ tự hào · {book[h.raw.reverse - 1].name}</p>
+                <small>Nhật Nguyệt · I Ching 0.4.0</small>
+              </details>
               {cast?.changed && cast.moving.length > 0 && (
                 <p>
                   Quẻ biến · {cast.changed.name}.{" "}

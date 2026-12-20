@@ -1,7 +1,7 @@
 // Manual conversion only. Android owns the composing text until the user taps.
 export function decodeTelex(text: string) {
   return text.replace(/[a-z]+/gi, (word) => {
-    word=word.replace(/([aeiouyw])([sfrxj])(ng|nh|ch|[ncmtp])$/i,"$1$3$2")
+    word = word.replace(/([aeiouyw])([sfrxj])(ng|nh|ch|[ncmtp])$/i, "$1$3$2");
     const parts = word.replace(/dd|aa|aw|ee|oo|uow|ow|uw/gi, (p) => {
       const ch = (
         {
