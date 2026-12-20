@@ -13,7 +13,7 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({
       locale: "vi-VN",
-      serviceWorkers: "block",
+      serviceWorkers: "allow",
     }),
     errors = [];
   page.on("pageerror", (e) => {
@@ -36,6 +36,12 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await shot("home" + width);
   }
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.context().setOffline(true);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".intro");
+  console.log("Offline reload passed");
   await click("Xem lá số mẫu");
   await page.waitForSelector(".board");
   await shot("chart");

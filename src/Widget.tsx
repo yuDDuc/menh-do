@@ -162,7 +162,7 @@ export function Birth({
           submit(result);
         } catch {
           E(
-            "Kiểm tra lại ngày, giờ, tọa độ và tháng nhuận. Ngày sinh từ 1901 đến hôm nay.",
+            "Kiểm tra ngày, giờ, tọa độ, tháng nhuận và họ tên tiếng Việt (có thể bỏ trống). Ngày sinh từ 1901 đến hôm nay.",
           );
         }
       }}

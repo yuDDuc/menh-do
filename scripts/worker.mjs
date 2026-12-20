@@ -38,7 +38,7 @@ for (const [path, meta] of Object.entries(
     (license ? read(join(path, license), "utf8") : "");
 }
 write(client + "/notices.txt", credits);
-const hash = createHash("sha256");
+const hash = createHash("sha256").update(read("scripts/sw.js"));
 for (const f of files()) hash.update(read(client + f));
 write(
   client + "/sw.js",

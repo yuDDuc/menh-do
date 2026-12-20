@@ -34,7 +34,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches
       .open(id)
-      .then((c) => c.match(e.request))
+      .then((c) => c.match(e.request, { ignoreVary: true }))
       .then((hit) => hit || fetch(e.request)),
   );
 });

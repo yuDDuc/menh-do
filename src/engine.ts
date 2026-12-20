@@ -63,6 +63,7 @@ export function valid(p: Person) {
       !!p &&
       typeof p.name === "string" &&
       p.name.length <= 64 &&
+      (!p.name.trim() || /[a-zđ]/i.test(p.name.normalize("NFD"))) &&
       typeof p.place === "string" &&
       p.place.length <= 80 &&
       ["male", "female"].includes(p.gender) &&

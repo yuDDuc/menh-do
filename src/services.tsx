@@ -247,6 +247,74 @@ export function Profiles({
   const [info, T] = useState(""),
     [token, K] = useState(""),
     [login, L] = useState(false);
+  async function backup() {
+    if (!list.length) return T("Chưa có hồ sơ đã lưu.");
+    if (
+      !confirm(
+        "Tệp JSON chứa ngày, giờ, nơi sinh và tên ở dạng đọc được. Chỉ chuyển tới thiết bị tin cậy. Tiếp tục?",
+      )
+    )
+      return;
+    try {
+      const name = "Menh-Do-ho-so.json",
+        content = JSON.stringify(list);
+      if (native) {
+        const { Filesystem, Directory, Encoding } =
+          await import("@capacitor/filesystem");
+        const { Share } = await import("@capacitor/share");
+        const f = await Filesystem.writeFile({
+          path: name,
+          data: content,
+          directory: Directory.Cache,
+          encoding: Encoding.UTF8,
+        });
+        await Share.share({ files: [f.uri] });
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([content], { type: "application/json" }),
+        );
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+    } catch {
+      T("Chưa xuất được tệp.");
+    }
+  }
+  async function restore(file: File) {
+    try {
+      if (file.size > 200000) throw Error();
+      const data = readList(JSON.parse(await file.text())).map(
+        ({ name, date, time, gender, place, lat, lon }) => ({
+          name,
+          date,
+          time,
+          gender,
+          place,
+          lat,
+          lon,
+        }),
+      );
+      const merged = readList(
+        Array.from(
+          new Map(
+            [...list, ...data].map((p) => [JSON.stringify(p), p]),
+          ).values(),
+        ),
+      );
+      if (
+        confirm(
+          "Gộp " + (merged.length - list.length) + " hồ sơ mới vào thiết bị?",
+        )
+      ) {
+        update(merged);
+        T("Đã gộp hồ sơ.");
+      }
+    } catch {
+      T("Tệp không hợp lệ hoặc danh sách vượt 80 hồ sơ.");
+    }
+  }
   async function sync(method: string) {
     if (
       ["PUT", "DELETE"].includes(method) &&
@@ -334,6 +402,26 @@ export function Profiles({
           </button>
         </div>
       ))}
+      <details>
+        <summary>Chuyển hồ sơ bằng tệp</summary>
+        <p>
+          Dùng khi không đăng nhập hoặc không ghép được thiết bị. Xuất tệp JSON
+          từ máy này và mở tệp trên máy kia.
+        </p>
+        <button onClick={backup}>Xuất hồ sơ</button>
+        <label>
+          Nhập từ tệp JSON
+          <input
+            type="file"
+            accept=".json,application/json"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void restore(file);
+              e.target.value = "";
+            }}
+          />
+        </label>
+      </details>
       <h3>Đồng bộ theo yêu cầu</h3>
       <p>
         Hồ sơ chỉ lưu trên máy cho đến khi bạn gửi lên tài khoản ChatGPT Sites.

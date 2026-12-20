@@ -80,6 +80,7 @@ function read() {
 function App() {
   const [page, P] = useState(route),
     [person, A] = useState<Person>(),
+    [recent, R] = useState<Person[]>([]),
     [day, D] = useState(today),
     [list, L] = useState(read),
     [light, S] = useState(localStorage.getItem("theme") === "light"),
@@ -143,6 +144,12 @@ function App() {
   }
   function submit(p: Person, where = "tuvi") {
     analyze(p);
+    R((prev) =>
+      [p, ...prev.filter((x) => JSON.stringify(x) !== JSON.stringify(p))].slice(
+        0,
+        10,
+      ),
+    );
     A(p);
     D(today());
     go(where);
@@ -306,10 +313,10 @@ function App() {
             ) : page === "privacy" ? (
               <>
                 <p>
-                  Mệnh Đồ do yuDDuc phát triển. Dữ liệu hồ sơ chỉ được lưu khi
-                  chọn Lưu. Bản trên máy nằm trong bộ nhớ trình duyệt hoặc ứng
-                  dụng và có thể được xóa từ Hồ sơ. Đăng xuất không xóa bản trên
-                  máy.
+                  Mệnh Đồ do yuDDuc phát triển. Hồ sơ được giữ trong phiên. Dữ
+                  liệu được lưu lâu dài khi nhập tệp, tải bản sao hoặc chọn Lưu.
+                  Bản trên máy nằm trong bộ nhớ trình duyệt hoặc ứng dụng và có
+                  thể được xóa từ Hồ sơ. Đăng xuất không xóa bản trên máy.
                 </p>
                 <p>
                   Đồng bộ thủ công lưu tệp hồ sơ riêng trên ChatGPT Sites theo
@@ -326,15 +333,44 @@ function App() {
                 <a href="/notices.txt">Giấy phép và nguồn dữ liệu</a>
               </>
             ) : page === "hoso" ? (
-              <Profiles
-                list={list}
-                update={update}
-                choose={(p) => submit(p)}
-                add={() => {
-                  A(undefined);
-                  go("new");
-                }}
-              />
+              <>
+                <details>
+                  <summary>Vừa xem trong phiên ({recent.length})</summary>
+                  <div className="chips">
+                    {recent.map((p, i) => (
+                      <button key={i} onClick={() => submit(p)}>
+                        {p.name || "Cá nhân"} · {vn(p.date)} · {p.time}
+                      </button>
+                    ))}
+                    {recent.length > 0 && (
+                      <button
+                        onClick={() => {
+                          R([]);
+                          A(undefined);
+                        }}
+                      >
+                        Xóa lịch sử phiên
+                      </button>
+                    )}
+                  </div>
+                  <small>Lịch sử chỉ ở bộ nhớ cho tới khi tải lại trang.</small>
+                </details>
+                <Profiles
+                  list={list}
+                  update={(items) => {
+                    update(items);
+                    if (items.length < list.length) {
+                      R([]);
+                      A(undefined);
+                    }
+                  }}
+                  choose={(p) => submit(p)}
+                  add={() => {
+                    A(undefined);
+                    go("new");
+                  }}
+                />
+              </>
             ) : page === "ai" ? (
               <Assistant context={d ? facts(d) : ""} />
             ) : newP || (personal && !d) ? (
