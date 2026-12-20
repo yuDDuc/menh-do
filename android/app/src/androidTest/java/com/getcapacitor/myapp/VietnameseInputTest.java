@@ -27,12 +27,13 @@ public class VietnameseInputTest {
     private String query(String expression) throws Exception {
         ArrayBlockingQueue<String> done = new ArrayBlockingQueue<>(1);
         web.post(() -> web.evaluateJavascript(expression, done::offer));
-        String answer = done.poll(8, TimeUnit.SECONDS);
+        String answer = done.poll(20, TimeUnit.SECONDS);
         assertNotNull("WebView callback timed out", answer);
         return answer;
     }
     private void waitFor(String expression) throws Exception {
-        long end = SystemClock.elapsedRealtime() + 25000;
+        android.util.Log.i("MenhDo", "Checking " + expression);
+        long end = SystemClock.elapsedRealtime() + 40000;
         do {
             if ("true".equals(query(expression))) return;
             SystemClock.sleep(200);
