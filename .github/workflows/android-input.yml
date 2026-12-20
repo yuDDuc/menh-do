@@ -27,7 +27,9 @@ jobs:
       - name: Prepare Android 15 emulator
         run: |
           if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
-          sdkmanager "emulator" "system-images;android-35;google_apis;x86_64" > /dev/null
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          sdkmanager "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64" > /dev/null
           echo no | avdmanager create avd -n menhdo -k "system-images;android-35;google_apis;x86_64"
           "$ANDROID_HOME/emulator/emulator" -avd menhdo -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           timeout 180 adb wait-for-device || { tail -50 "$RUNNER_TEMP/emulator.log"; exit 1; }
