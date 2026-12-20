@@ -1,3 +1,4 @@
+import { Telex } from "./Telex";
 import { useState } from "react";
 import { toSolar, toLunar } from "@nhatnguyet/am-lich";
 import {
@@ -157,7 +158,13 @@ export function Birth({
       onSubmit={(e) => {
         e.preventDefault();
         try {
-          const result = { ...p, date: solar(), name: p.name.trim() };
+          const result = {
+            ...p,
+            date: solar(),
+            name: String(new FormData(e.currentTarget).get("birthName") || "")
+              .normalize("NFC")
+              .trim(),
+          };
           if (!valid(result)) throw Error();
           submit(result);
         } catch {
@@ -169,13 +176,17 @@ export function Birth({
     >
       <div className="row">
         <label>
-          Họ và tên
+          Họ và tên <Telex field="họ tên" />
           <span className="field">
             <UserRound />
             <input
               placeholder="Nhập họ tên"
-              value={p.name}
-              onChange={(e) => patch({ name: e.target.value })}
+              name="birthName"
+              lang="vi"
+              inputMode="text"
+              autoComplete="name"
+              autoCapitalize="words"
+              defaultValue={start.name}
               maxLength={64}
             />
           </span>

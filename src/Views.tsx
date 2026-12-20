@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { Telex } from "./Telex";
+import { chart } from "./chart";
+import { useState, useMemo } from "react";
 import { decadeLuck, yearlyStars } from "@nhatnguyet/tu-vi";
 import { toLunar } from "@nhatnguyet/am-lich";
 import { soSuMenh } from "@nhatnguyet/than-so-hoc";
@@ -33,69 +35,87 @@ export function Pairs({ items }: { items: (string | number)[][] }) {
   );
 }
 export function Palaces({ d }: { d: Data }) {
-  const { z, patterns, p } = d,
-    [full, F] = useState(false),
-    [index, I] = useState(z.lifePalace),
+  const [index, I] = useState(d.z.lifePalace),
+    [zoom, Z] = useState(0);
+  const { z, patterns } = d,
     c = z.palaces[index];
+  const svg = useMemo(() => chart(d, index, true), [d, index]);
+  function select(t: EventTarget) {
+    const el = (t as Element).closest("[data-cell]");
+    if (el) I(Number(el.getAttribute("data-cell")));
+  }
   return (
     <>
-      <p>Chọn cung để xem sao và tam phương tứ chính. </p>
-      <button className="compactToggle" onClick={() => F(!full)}>
-        {full ? "Thu gọn" : "Mở rộng để xem đủ sao"}
-      </button>
-      <div className={full ? "scroll" : "scroll compact"}>
-        <div className="board">
-          {[5, 6, 7, 8, 4, 9, 3, 10, 2, 1, 0, 11].map((i) => {
-            const a = z.palaces[i];
-            return (
-              <button
-                key={i}
-                aria-pressed={i === index}
-                className={
-                  [4, 6, 8].includes((i - index + 12) % 12) ? "related" : ""
-                }
-                onClick={() => I(i)}
-              >
-                <small>
-                  {a.stemBranch} {a.tuan ? "Tuần" : ""} {a.triet ? "Triệt" : ""}
-                </small>
-                <strong>
-                  {a.name}
-                  {a.isBody ? " • Thân" : ""}
-                </strong>
-                <b>
-                  {a.stars
-                    .filter((s) => s.kind === "major")
-                    .map((s) => s.name)
-                    .join(" · ") || "Vô chính diệu"}
-                </b>
-                <span>
-                  {a.stars
-                    .filter((s) => s.kind !== "major")
-                    .map((s) => s.name)
-                    .join(" · ")}
-                </span>
-              </button>
-            );
-          })}
-          <div className="center">
-            <h2>{p.name || "Lá số cá nhân"}</h2>
-            <p>
-              {vn(p.date)} · {p.time} · giờ {z.hour.name}
-              <br />
-              {z.yinYang} · {z.yearPillar}
-              <br />
-              {z.naYin} · {z.bureau.name}
-              <br />
-              Thân cư {z.palaces[z.bodyPalace].name}
-            </p>
-            <small>
-              Âm lịch {z.lunar.day}/{z.lunar.month}
-              {z.lunar.leap ? " nhuận" : ""}/{z.lunar.year}
-            </small>
-          </div>
-        </div>
+      <div className="chips">
+        <button aria-pressed={zoom === 0} onClick={() => Z(0)}>
+          Toàn lá số
+        </button>
+        <button aria-pressed={zoom === 1} onClick={() => Z(1)}>
+          Phóng to
+        </button>
+        <button aria-pressed={zoom === 2} onClick={() => Z(2)}>
+          Chữ lớn
+        </button>
       </div>
+      <p>
+        Chạm vào cung để xem chi tiết. Đường tím nối tam hợp, đường cam nối cung
+        đối diện.
+      </p>
+      <div className="scroll paper">
+        <div
+          className="board astroBoard"
+          style={{ minWidth: [0, 1190, 1580][zoom] }}
+          onClick={(e) => select(e.target)}
+          onKeyDown={(e) => {
+            if (["Enter", " "].includes(e.key)) {
+              e.preventDefault();
+              select(e.target);
+            }
+          }}
+          dangerouslySetInnerHTML={{ __html: svg }}
+        />
+      </div>
+      <div className="cellRead">
+        <label>
+          Đọc riêng từng cung
+          <select value={index} onChange={(e) => I(+e.target.value)}>
+            {z.palaces.map((a) => (
+              <option key={a.index} value={a.index}>
+                {a.name} · {a.stemBranch}
+              </option>
+            ))}
+          </select>
+        </label>
+        <svg
+          viewBox={
+            [
+              "640 1230",
+              "320 1230",
+              "0 1230",
+              "0 820",
+              "0 410",
+              "0 0",
+              "320 0",
+              "640 0",
+              "960 0",
+              "960 410",
+              "960 820",
+              "960 1230",
+            ][index] + " 320 410"
+          }
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{
+            __html: svg
+              .slice(svg.indexOf(">") + 1, -6)
+              .replaceAll('tabindex="0"', ""),
+          }}
+        />
+      </div>
+      <small>
+        Tháng hạn và sao lưu theo Nhật Nguyệt. Màu sao theo ngũ hành tham khảo.
+        Chỉ ghi độ sáng khi có dữ liệu. Cân lượng theo bảng Việt, tháng nhuận
+        dùng cùng số tháng.
+      </small>
       <h2>
         {c.name} · {c.stemBranch}
       </h2>
@@ -240,6 +260,7 @@ export function Almanac({
 export function Personal({ id, d }: { id: string; d: Data }) {
   const { z, g, p, num: n, nap, bz, luck: l, day } = d;
   const [heading, H] = useState(90),
+    [revision, reset] = useState(0),
     [name, N] = useState(p.name),
     [filter, F] = useState(elements.indexOf(nap.naYinElement));
   const idx = elements.indexOf(nap.naYinElement),
@@ -495,10 +516,13 @@ export function Personal({ id, d }: { id: string; d: Data }) {
     return (
       <>
         <label>
-          Họ và tên dự định
+          Họ và tên dự định <Telex field="tên dự định" />
           <input
-            value={name}
-            onChange={(e) => N(e.target.value)}
+            lang="vi"
+            key={revision}
+            defaultValue={name}
+            autoCapitalize="words"
+            onChange={(e) => N(e.target.value.normalize("NFC"))}
             maxLength={64}
           />
         </label>
@@ -534,9 +558,10 @@ export function Personal({ id, d }: { id: string; d: Data }) {
           {names[filter].map((x) => (
             <button
               key={x}
-              onClick={() =>
-                N([...name.trim().split(/\s+/).slice(0, -1), x].join(" "))
-              }
+              onClick={() => {
+                N([...name.trim().split(/\s+/).slice(0, -1), x].join(" "));
+                reset((v) => v + 1);
+              }}
             >
               {x}
             </button>
@@ -665,10 +690,11 @@ export function Oracle({ tarot }: { tarot: boolean }) {
   return (
     <>
       <label>
-        Điều bạn đang suy ngẫm
+        Điều bạn đang suy ngẫm <Telex field="câu hỏi" />
         <input
-          value={q}
-          onChange={(e) => Q(e.target.value)}
+          lang="vi"
+          defaultValue={q}
+          onChange={(e) => Q(e.target.value.normalize("NFC"))}
           placeholder="Viết một câu hỏi (tùy chọn)"
           maxLength={300}
         />

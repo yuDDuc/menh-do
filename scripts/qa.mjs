@@ -42,6 +42,14 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector(".intro");
   console.log("Offline reload passed");
+  await page
+    .getByPlaceholder("Nhập họ tên")
+    .fill("Nguyeexn DDawngj Thij Thuys");
+  await click("Đổi Telex cho họ tên");
+  assert.equal(
+    await page.getByPlaceholder("Nhập họ tên").inputValue(),
+    "Nguyễn Đặng Thị Thúy",
+  );
   await click("Xem lá số mẫu");
   await page.waitForSelector(".board");
   await shot("chart");

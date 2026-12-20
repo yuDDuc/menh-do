@@ -292,7 +292,12 @@ function App() {
         </main>
       ) : (
         <main className="inside">
-          <div className={"wrap " + (catalog ? "" : "sheet")}>
+          <div
+            className={
+              "wrap " +
+              (catalog ? "" : page === "tuvi" ? "sheet detailed" : "sheet")
+            }
+          >
             <button
               className="plain"
               onClick={() => go(catalog ? "home" : "khampha")}
@@ -448,7 +453,7 @@ function App() {
                         </option>
                       ))}
                     </select>
-                    {["han", "so"].includes(page) && (
+                    {["han", "so", "tuvi"].includes(page) && (
                       <DateChoice day={d.day} min={d.p.date} set={D} />
                     )}
                   </>

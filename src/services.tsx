@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Capacitor } from "@capacitor/core";
-import { ziWeiSvg } from "@nhatnguyet/tu-vi";
+import { Telex } from "./Telex";
+import { chart } from "./chart";
 import { valid, vn, type Person, type Data } from "./engine";
 import { Copy, Cloud, Trash2, Send, FileDown, Share2 } from "lucide-react";
 export const native = Capacitor.isNativePlatform(),
@@ -63,6 +64,7 @@ export async function ask(
   return String(msg);
 }
 export function Assistant({ context }: { context: string }) {
+  const [revision, reset] = useState(0);
   const [q, Q] = useState(
       "Hãy luận giải các điểm nổi bật và nêu căn cứ cho từng nhận định.",
     ),
@@ -92,6 +94,7 @@ export function Assistant({ context }: { context: string }) {
         { role: "assistant", content },
       ]);
       Q("");
+      reset((v) => v + 1);
     } catch (e) {
       T(
         e instanceof TypeError
@@ -162,12 +165,14 @@ export function Assistant({ context }: { context: string }) {
         <button onClick={() => H([])}>Xóa hội thoại</button>
       )}
       <label>
-        Câu hỏi
+        Câu hỏi <Telex field="câu hỏi AI" />
         <textarea
           rows={3}
-          value={q}
+          lang="vi"
+          key={revision}
+          defaultValue={q}
           maxLength={2500}
-          onChange={(e) => Q(e.target.value)}
+          onChange={(e) => Q(e.target.value.normalize("NFC"))}
         />
       </label>
       {context && (
@@ -465,7 +470,7 @@ export function Profiles({
   );
 }
 export async function exportChart(d: Data, pdf: boolean) {
-  const svg = ziWeiSvg(d.z, { width: 1600, theme: "light" }),
+  const svg = chart(d),
     pic = new Image();
   pic.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   await pic.decode();

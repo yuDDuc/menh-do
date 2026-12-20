@@ -162,3 +162,36 @@ test("Bốn giao thức AI dùng phản hồi mô phỏng, không gửi dữ li�
     mocked.mock.restore();
   }
 });
+
+import { chart, weight } from "../src/chart";
+import { decodeTelex } from "../src/Telex";
+test("Vietnamese input and traditional chart", () => {
+  assert.equal(
+    decodeTelex("Nguyeexn DDawngj Thij Thuys"),
+    "Nguyễn Đặng Thị Thúy",
+  );
+  const d = analyze(
+    {
+      ...sample,
+      date: "1983-07-19",
+      time: "12:00",
+      gender: "male",
+      name: "<Tên & họ>",
+    },
+    "2022-07-01",
+  );
+  assert.equal(weight(d), "4 lượng 9 chỉ");
+  assert.equal(d.z.lifePalace, 1);
+  assert.equal(d.z.bodyPalace, 1);
+  const svg = chart(d, 1, true);
+  assert.equal(svg.match(/data-cell=/g)?.length, 12);
+  for (const label of [
+    "&lt;Tên &amp; họ&gt;",
+    "Lai nhân cung",
+    "L. Hóa Lộc",
+    "CỰ MÔN (H)",
+    "Nhâm Dần",
+    "Kim Tứ Cục",
+  ])
+    assert.ok(svg.includes(label), label);
+});
