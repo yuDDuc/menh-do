@@ -9,7 +9,7 @@
     "none": [],
     "exceptions": ["giap"],
     "support": [],
-    "obstacles": ["giap"],
+    "obstacles": [],
     "result": {
       "key": "cuco",
       "value": "match",
@@ -58,8 +58,8 @@
     "verified": true,
     "all": ["triangle", "opposite", "pair", "sides"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "links",
@@ -75,8 +75,8 @@
     "verified": true,
     "all": ["links", "joined"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "view",
@@ -92,8 +92,8 @@
     "verified": true,
     "all": ["links", "changes"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "four",
@@ -177,8 +177,8 @@
     "verified": true,
     "all": ["year", "decade", "minor", "annual", "month"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "time",
@@ -194,11 +194,11 @@
     "verified": true,
     "all": ["time", "overlap", "name"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
-      "key": "overlap",
+      "key": "overlapResult",
       "value": "overlap",
       "template": "Các lớp cùng đến {name} gồm {overlap}. Đây là sự trùng vị trí, chưa xác định một sự kiện."
     }
@@ -211,8 +211,8 @@
     "verified": true,
     "all": ["time", "transit"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "moving",
@@ -228,8 +228,8 @@
     "verified": true,
     "all": ["time", "combined"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "change",
@@ -245,8 +245,8 @@
     "verified": true,
     "all": ["yin", "element", "link", "life", "body", "masters"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "overview",
@@ -279,8 +279,8 @@
     "verified": true,
     "all": ["local", "links", "topic", "triangle"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "summary",
@@ -296,13 +296,183 @@
     "verified": true,
     "all": ["borrow", "links", "topic", "opposite"],
     "none": [],
-    "support": ["good"],
-    "obstacles": ["hard", "barrier"],
+    "support": [],
+    "obstacles": [],
     "exceptions": [],
     "result": {
       "key": "via",
       "value": "via",
       "template": "Để hiểu thêm về {topic}, hãy xem cả cung {opposite} và phân biệt dữ kiện ở hai phía."
+    }
+  },
+  {
+    "id": "TV.guard",
+    "system": "NN",
+    "type": "Cách cục",
+    "source": "Nhật Nguyệt 0.4.0 · cach-cuc-toan-thu.ts · 日月夾命",
+    "verified": true,
+    "all": ["sunMoon", "shield"],
+    "none": [],
+    "exceptions": ["barrier"],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "guard",
+      "value": "guard",
+      "template": "Nhật Nguyệt giáp Mệnh có {sunMoon}, được {shield} tại Mệnh và không gặp Tuần, Triệt."
+    }
+  },
+  {
+    "id": "TV.guardMissing",
+    "system": "NN",
+    "type": "Cách cục",
+    "source": "Nhật Nguyệt 0.4.0 · cach-cuc-toan-thu.ts · 日月夾命",
+    "verified": true,
+    "all": ["sunMoon"],
+    "none": ["shield"],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "guardMissing",
+      "value": "guardMissing",
+      "template": "Dù có {sunMoon}, bản cung thiếu cát tinh theo điều kiện của Nhật Nguyệt giáp Mệnh. Không xác nhận cách này."
+    }
+  },
+  {
+    "id": "TV.bodyLink",
+    "system": "NN",
+    "type": "Liên kết",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / đối chiếu vị trí Mệnh Đồ",
+    "verified": true,
+    "all": ["lifeName", "body", "bodyStars"],
+    "none": ["unified"],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "bodyLink",
+      "value": "bodyLink",
+      "template": "Mệnh tại {lifeName}, Thân cư {body} có {bodyStars}. Hãy đối chiếu cách thể hiện bản thân với chủ đề của cung {body}."
+    }
+  },
+  {
+    "id": "TV.sameBody",
+    "system": "NN",
+    "type": "Liên kết",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / đối chiếu vị trí Mệnh Đồ",
+    "verified": true,
+    "all": ["unified"],
+    "none": [],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "sameBody",
+      "value": "sameBody",
+      "template": "{unified}. Khi đối chiếu Mệnh và Thân, chỉ tính một lần các sao ở đây."
+    }
+  },
+  {
+    "id": "TV.currentMonth",
+    "system": "NN",
+    "type": "Thời vận",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / đối chiếu vị trí Mệnh Đồ",
+    "verified": true,
+    "all": ["thisMonth", "month", "name", "year"],
+    "none": [],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "currentMonth",
+      "value": "currentMonth",
+      "template": "Tháng âm {month} đang xem trong năm {year} đi vào {name}. So sánh lớp tháng với sao gốc ở đây trước khi xét thêm sao lưu."
+    }
+  },
+  {
+    "id": "TV.annualBody",
+    "system": "NN",
+    "type": "Thời vận",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / đối chiếu vị trí Mệnh Đồ",
+    "verified": true,
+    "all": ["annualHits", "name"],
+    "none": [],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "annualBody",
+      "value": "annualBody",
+      "template": "Ở {name}, Tứ Hóa năm xem tác động lên chính các sao gốc sau — {annualHits}."
+    }
+  },
+  {
+    "id": "TV.sameYear",
+    "system": "NN",
+    "type": "Thời vận",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / đối chiếu vị trí Mệnh Đồ",
+    "verified": true,
+    "all": ["annualMatch"],
+    "none": [],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "sameYear",
+      "value": "sameYear",
+      "template": "Cùng loại Hóa xuất hiện ở cả hai lớp trên {annualMatch}. Đây là sự trùng lặp, chưa đủ căn cứ để nhân đôi ảnh hưởng."
+    }
+  },
+  {
+    "id": "TV.combo",
+    "system": "NN",
+    "type": "Liên kết",
+    "source": "Nhật Nguyệt 0.4.0 · cach-cuc.ts, đối chiếu vị trí",
+    "verified": true,
+    "all": ["links", "clustered"],
+    "none": [],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "combo",
+      "value": "combo",
+      "template": "Các cặp sao cùng hội trong tam phương tứ chính — {clustered}. Đây là vị trí hội chiếu, không mặc định đồng cung hay thành cách tại Mệnh."
+    }
+  },
+  {
+    "id": "TV.noClass",
+    "system": "NN",
+    "type": "Bổ trợ và cản trở",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / đối chiếu vị trí Mệnh Đồ",
+    "verified": true,
+    "all": ["name"],
+    "none": ["hard", "good"],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "noClass",
+      "value": "noClass",
+      "template": "Cung {name} không có sao thuộc hai nhóm cát tinh và sát tinh đang xét. Chưa đủ căn cứ để kết luận thuận hay nghịch từ hai nhóm này."
+    }
+  },
+  {
+    "id": "TV.empty",
+    "system": "NN",
+    "type": "Bản cung",
+    "source": "Nhật Nguyệt 0.4.0 · castZiWei, yearlyLuck / đối chiếu vị trí Mệnh Đồ",
+    "verified": true,
+    "all": ["name", "topic", "opposite"],
+    "none": ["major", "oppositeStars"],
+    "exceptions": [],
+    "support": [],
+    "obstacles": [],
+    "result": {
+      "key": "empty",
+      "value": "empty",
+      "template": "Khi xét {topic}, cả {name} và {opposite} đều không có chính tinh. Chưa đủ cơ sở để mượn chính tinh đối cung."
     }
   }
 ]

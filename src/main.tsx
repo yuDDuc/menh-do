@@ -39,6 +39,7 @@ import {
   vn,
   type Person,
 } from "./engine";
+import { contextFor } from "./context";
 import { Birth, Wheel } from "./Widget";
 import { Almanac, Personal, Match, Oracle, Palaces, DateChoice } from "./Views";
 import { Assistant, Profiles, exportChart, readList, native } from "./services";
@@ -169,13 +170,23 @@ function App() {
     }
   }
   function ai() {
+    const selected = document
+      .querySelector(".board [data-cell][aria-pressed=true]")
+      ?.getAttribute("data-cell");
+    const items = Array.from(
+      document.querySelectorAll(".context [data-summary]"),
+      (el) => el.textContent,
+    );
     H(
-      personal && d
-        ? facts(d)
-        : Array.from(
-            document.querySelectorAll(".context [data-summary]"),
-            (el) => el.textContent,
-          ).join("\n"),
+      [
+        current?.[1],
+        personal && d
+          ? contextFor(d, page, selected ? Number(selected) : undefined)
+          : "",
+        ...items,
+      ]
+        .filter(Boolean)
+        .join("\n"),
     );
   }
   const home = page === "home",
@@ -229,7 +240,14 @@ function App() {
             >
               {light ? <Moon /> : <Sun />}
             </button>
-            <button className="ask" onClick={() => go("ai")}>
+            <button
+              className="ask"
+              onClick={
+                current && page !== "ai" && page !== "hoso"
+                  ? ai
+                  : () => go("ai")
+              }
+            >
               <Sparkles />
               Hỏi AI
             </button>

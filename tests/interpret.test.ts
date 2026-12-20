@@ -77,14 +77,18 @@ test("Waite deck, positions, direction and repeated ranks", () => {
   assert.equal(waite.cards.length, 78);
   const card = (i: number, reverse = false) => ({ ...deck[i], reverse });
   const read = (i: number, j: number, reverse = false) =>
-    spread([card(i), card(j, reverse), card(3)], "Học tập", "Tháng này");
+    spread(
+      [card(i), card(j, reverse), card(j === 3 ? 4 : 3)],
+      "Học tập",
+      "Tháng này",
+    );
   assert(read(22, 36).some((x) => x.rule.id === "W.repeat"));
   assert(!read(22, 36, true).some((x) => x.rule.id === "W.repeat"));
   assert.notDeepEqual(read(22, 36), read(36, 22));
   assert(read(22, 37, true).some((x) => x.status === "Ngoại lệ"));
   for (let i = 0; i < 78; i++)
     assert(
-      read(0, i, true).some(
+      read(i === 0 ? 1 : 0, i, true).some(
         (x) =>
           x.rule.id === "W.at1" &&
           (x.status === "Ngoại lệ" || x.text.includes(waite.cards[i].down)),

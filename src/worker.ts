@@ -1,4 +1,7 @@
 import { analyze, facts, initial, valid, type Person } from "./engine";
+import { oracleTools, readOracle } from "./oracles";
+import { contextFor } from "./context";
+import { focus } from "./readings";
 type Bucket = {
   get: (key: string) => Promise<{ text(): Promise<string> } | null>;
   put: (key: string, value: string) => Promise<unknown>;
@@ -76,7 +79,7 @@ export async function mcp(req: Request) {
   const { id, method, params } = (await req.json()) as {
     id: string | number;
     method: string;
-    params?: { name: string; arguments: Person };
+    params?: { name: string; arguments: Person & { palace?: string } };
   };
   const answer = (result: unknown) =>
     Response.json({ jsonrpc: "2.0", id, result });
@@ -87,7 +90,7 @@ export async function mcp(req: Request) {
     return answer({
       protocolVersion: "2025-06-18",
       capabilities: caps,
-      serverInfo: { name: "menh-do", version: "1.0.0" },
+      serverInfo: { name: "menh-do", version: "1.3.0" },
     });
   if (method === "notifications/initialized")
     return new Response(null, { status: 202 });
@@ -97,7 +100,7 @@ export async function mcp(req: Request) {
         {
           name: "lap_la_so",
           description:
-            "Tính 12 cung Tử Vi, tứ trụ, cung phi và chiêm tinh từ ngày dương lịch, giờ Việt Nam UTC+7. Tọa độ mặc định là Hà Nội. Dùng làm dữ liệu tham khảo văn hóa, không lưu hồ sơ.",
+            "Tính 12 cung Tử Vi, phân tích cung đã chọn, cung phi và chiêm tinh từ ngày dương lịch, giờ Việt Nam UTC+7. Tọa độ mặc định là Hà Nội. Dùng làm dữ liệu tham khảo văn hóa, không lưu hồ sơ.",
           annotations: { readOnlyHint: true, openWorldHint: false },
           inputSchema: {
             type: "object",
@@ -108,18 +111,52 @@ export async function mcp(req: Request) {
               gender: { type: "string", enum: ["male", "female"] },
               lat: { type: "number" },
               lon: { type: "number" },
+              palace: { type: "string", enum: Object.keys(focus) },
             },
             required: ["date", "time", "gender"],
           },
         },
+        ...oracleTools,
       ],
     });
+  if (
+    method === "tools/call" &&
+    params &&
+    oracleTools.some((t) => t.name === params.name)
+  ) {
+    try {
+      return answer({
+        content: [
+          { type: "text", text: readOracle(params.name, params.arguments) },
+        ],
+      });
+    } catch {
+      return answer({
+        isError: true,
+        content: [
+          {
+            type: "text",
+            text:
+              params.name === "tra_que"
+                ? "Kiểm tra số quẻ và các hào động."
+                : "Cần ba lá khác nhau, đúng tên, chiều và thứ tự.",
+          },
+        ],
+      });
+    }
+  }
   if (method === "tools/call" && params?.name === "lap_la_so") {
     try {
       const p = { ...initial, ...params.arguments, name: "" };
       if (!params.arguments.gender) throw Error();
       const data = analyze(p);
-      return answer({ content: [{ type: "text", text: facts(data) }] });
+      const index = params.arguments.palace
+        ? data.z.palaces.findIndex((c) => c.name === params.arguments.palace)
+        : data.z.lifePalace;
+      if (index < 0) throw Error();
+      return answer({
+        content: [{ type: "text", text: contextFor(data, "tuvi", index) }],
+      });
     } catch {
       return answer({
         isError: true,

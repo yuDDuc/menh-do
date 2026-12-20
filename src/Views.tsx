@@ -8,7 +8,8 @@ import { useState, useMemo } from "react";
 import { decadeLuck, yearlyStars } from "@nhatnguyet/tu-vi";
 import { toLunar } from "@nhatnguyet/am-lich";
 import { soSuMenh } from "@nhatnguyet/than-so-hoc";
-import { hexagram, castCoins } from "@nhatnguyet/iching";
+import { book, topics, periods } from "./oracles";
+import { castCoins } from "@nhatnguyet/iching";
 import {
   calendar,
   analyze,
@@ -32,7 +33,7 @@ function Note({ system, facts }: { system: string; facts: Facts }) {
   const [x] = infer(system, facts, other, ["comparison"]);
   return x ? (
     <section className="reading">
-      <p>{x.text}</p>
+      <p data-summary={system === "hop" ? undefined : true}>{x.text}</p>
       <details>
         <summary>Vì sao · {x.status}</summary>
         <small>
@@ -569,7 +570,7 @@ export function Personal({ id, d }: { id: string; d: Data }) {
         </label>
         {!!v && (
           <>
-            <h2>Sứ mệnh {v}</h2>
+            <h2 data-summary>Sứ mệnh {v}</h2>
             {p.name && (
               <Note
                 system="ten"
@@ -716,6 +717,9 @@ export function Match({ a, list }: { a: Data; list: Person[] }) {
           x,
         ])}
       />
+      <p data-summary hidden>
+        {compare(a, b).slice(1).join(" · ")}
+      </p>
       <Note
         system="hop"
         facts={{
@@ -747,7 +751,7 @@ export function Match({ a, list }: { a: Data; list: Person[] }) {
     </>
   );
 }
-const book = advice.map((_, i) => hexagram(i + 1, vi));
+
 export function Oracle({ tarot }: { tarot: boolean }) {
   const [cards, C] = useState<ReturnType<typeof draw>>(),
     [cast, S] = useState<ReturnType<typeof castCoins>>(),
@@ -763,7 +767,15 @@ export function Oracle({ tarot }: { tarot: boolean }) {
         ? "Tài chính"
         : /học|thi cử/i.test(q)
           ? "Học tập"
-          : "Tổng quát";
+          : /gia đình|cha mẹ|anh chị em/i.test(q)
+            ? "Gia đình"
+            : "Tổng quát";
+  const requested = q
+    .match(/(?:tuần|tháng|năm) (?:này|sau|tới)/i)?.[0]
+    .toLowerCase()
+    .replace("tới", "sau");
+  const windowLabel =
+    period || periods.find((p) => p.toLowerCase() === requested) || periods[0];
   const h = num ? book[num - 1] : cast?.primary;
   return (
     <>
@@ -784,14 +796,7 @@ export function Oracle({ tarot }: { tarot: boolean }) {
               Chủ đề
               <select value={topic} onChange={(e) => setTopic(e.target.value)}>
                 <option value="">Theo câu hỏi · {detected}</option>
-                {[
-                  "Tổng quát",
-                  "Tình cảm",
-                  "Công việc",
-                  "Tài chính",
-                  "Học tập",
-                  "Gia đình",
-                ].map((x) => (
+                {topics.map((x) => (
                   <option key={x}>{x}</option>
                 ))}
               </select>
@@ -802,23 +807,26 @@ export function Oracle({ tarot }: { tarot: boolean }) {
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
               >
-                {["Không giới hạn", "Tuần này", "Tháng này", "Năm nay"].map(
-                  (x, i) => (
-                    <option key={x} value={i ? x : ""}>
-                      {x}
-                    </option>
-                  ),
-                )}
+                {["Theo câu hỏi", ...periods].map((x, i) => (
+                  <option key={x} value={i ? x : ""}>
+                    {x}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
-          <div className="cards" data-summary>
+          {cards && (
+            <span hidden data-summary>
+              {topic || detected} · {windowLabel}
+            </span>
+          )}
+          <div className="cards">
             {roles.map((v, i) => {
               const c = cards?.[i];
               const meta =
                 c && waite.cards[deck.findIndex((x) => x.name === c.name)];
               return (
-                <article key={v}>
+                <article key={v} data-summary={c ? true : undefined}>
                   <div className="back">
                     <span>{c ? ["☾", "✧", "☼"][i] : "✦"}</span>
                     {c?.name}
@@ -840,15 +848,7 @@ export function Oracle({ tarot }: { tarot: boolean }) {
             {cards ? "Trải lại" : "Rút 3 lá trong bộ 78 lá"}
           </button>
           {cards && (
-            <Reading
-              rows={spread(
-                cards,
-                topic || detected,
-                period ||
-                  q.match(/(?:tuần|tháng|năm) (?:này|sau|tới)/i)?.[0] ||
-                  "Không giới hạn",
-              )}
-            />
+            <Reading rows={spread(cards, topic || detected, windowLabel)} />
           )}
         </>
       ) : (
@@ -907,7 +907,7 @@ export function Oracle({ tarot }: { tarot: boolean }) {
               <h3>Luận quẻ</h3>
               <p data-summary>{advice[h.number - 1]}.</p>
               {[...h.lines].reverse().map((x, i) => (
-                <div className="hex" key={i}>
+                <div className="hex" key={i} data-summary>
                   Hào {6 - i}
                   <b>{x ? "━━━━━━" : "━━　━━"}</b>
                   {x ? "Dương" : "Âm"}{" "}
@@ -930,7 +930,7 @@ export function Oracle({ tarot }: { tarot: boolean }) {
                 <small>Nhật Nguyệt · I Ching 0.4.0</small>
               </details>
               {cast?.changed && cast.moving.length > 0 && (
-                <p>
+                <p data-summary>
                   Quẻ biến · {cast.changed.name}.{" "}
                   {advice[cast.changed.number - 1]}.
                 </p>

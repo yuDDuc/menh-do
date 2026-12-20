@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Capacitor, registerPlugin } from "@capacitor/core";
+import { questions } from "./context";
 import { Telex } from "./Telex";
 import { chart } from "./chart";
 import { valid, vn, type Person, type Data } from "./engine";
@@ -66,9 +67,8 @@ export async function ask(
 }
 export function Assistant({ context }: { context: string }) {
   const [revision, reset] = useState(0);
-  const [q, Q] = useState(
-      "Hãy luận giải các điểm nổi bật và nêu căn cứ cho từng nhận định.",
-    ),
+  const [choice, setChoice] = useState(0),
+    [q, Q] = useState(questions[0]),
     [id, I] = useState(-1),
     [key, K] = useState(""),
     [model, M] = useState(""),
@@ -76,7 +76,10 @@ export function Assistant({ context }: { context: string }) {
     [info, T] = useState(""),
     [busy, B] = useState(false),
     [include, U] = useState(true);
-  const prompt = (include ? context + "\n" : "") + "Câu hỏi: " + q,
+  const prompt =
+      (include ? context + "\n" : "") +
+      "Câu hỏi: " +
+      (id < 0 ? questions[choice] : q),
     all = instruction + "\n" + prompt;
   async function send() {
     if (!key.trim() || !model.trim() || !q.trim())
@@ -165,17 +168,42 @@ export function Assistant({ context }: { context: string }) {
       {history.length > 0 && (
         <button onClick={() => H([])}>Xóa hội thoại</button>
       )}
-      <label>
-        Câu hỏi <Telex field="câu hỏi AI" />
-        <textarea
-          rows={3}
-          lang="vi"
-          key={revision}
-          defaultValue={q}
-          maxLength={2500}
-          onChange={(e) => Q(e.target.value.normalize("NFC"))}
-        />
-      </label>
+      {id < 0 ? (
+        <label>
+          Câu hỏi gửi sang ChatGPT
+          <select
+            value={choice}
+            onChange={(e) => setChoice(Number(e.target.value))}
+          >
+            {questions.map((_, i) => (
+              <option value={i} key={i}>
+                {
+                  [
+                    "Tổng quan",
+                    "Mối liên hệ",
+                    "Bổ trợ và cản trở",
+                    "Câu hỏi chiêm nghiệm",
+                    "Thời vận",
+                  ][i]
+                }
+              </option>
+            ))}
+          </select>
+          <p className="promptChoice">{questions[choice]}</p>
+        </label>
+      ) : (
+        <label>
+          Câu hỏi <Telex field="câu hỏi AI" />
+          <textarea
+            rows={3}
+            lang="vi"
+            key={revision}
+            defaultValue={q}
+            maxLength={2500}
+            onChange={(e) => Q(e.target.value.normalize("NFC"))}
+          />
+        </label>
+      )}
       {context && (
         <label className="check">
           <input
@@ -187,8 +215,14 @@ export function Assistant({ context }: { context: string }) {
         </label>
       )}
       <details>
-        <summary>Xem nội dung trước khi gửi</summary>
-        <p className="msg">{all}</p>
+        <summary>
+          {id < 0
+            ? "Xem nội dung trước khi sao chép"
+            : "Xem nội dung trước khi gửi"}
+        </summary>
+        <p className="msg" data-preview>
+          {all}
+        </p>
         {history.length > 0 && (
           <small>Kèm tối đa bốn lượt hội thoại gần nhất.</small>
         )}
@@ -196,20 +230,14 @@ export function Assistant({ context }: { context: string }) {
       {id < 0 ? (
         <>
           <p>
-            Bản sao bỏ câu hỏi tự nhập để giữ riêng tư. Mở ChatGPT rồi dán vào
-            hội thoại. Nếu đã kết nối plugin Mệnh Đồ trong ChatGPT, bạn cũng có
-            thể gọi công cụ lập lá số ở đó.
+            Sao chép câu hỏi đã chọn và phần dữ liệu bên trên, rồi dán vào
+            ChatGPT. Bạn có thể viết thêm trong cuộc trò chuyện trước khi gửi.
           </p>
           <div className="bar">
             <button
               onClick={async () => {
                 try {
-                  await navigator.clipboard.writeText(
-                    instruction +
-                      "\n" +
-                      (include ? context : "") +
-                      "\nHãy luận giải và nêu căn cứ.",
-                  );
+                  await navigator.clipboard.writeText(all);
                   T("Đã sao chép. Mở ChatGPT và dán nội dung.");
                 } catch {
                   T("Hãy sao chép thủ công trong mục xem nội dung.");

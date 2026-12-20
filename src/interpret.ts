@@ -1,7 +1,10 @@
+import { toLunar } from "@nhatnguyet/am-lich";
+import { vi } from "./engine";
 import { infer, type Facts, type Rule } from "./infer";
 import { type Data, relation } from "./engine";
 import { chi, masters, transits } from "./chart";
 import { focus, deck, type draw } from "./readings";
+import tarot from "./tarot.json";
 import rules from "./tuvi.json";
 import waite from "./waite.json";
 
@@ -114,6 +117,64 @@ export function palace(d: Data, i: number) {
       .map(star)
       .join(", "),
   };
+  f.lifeName = ps[z.lifePalace].branch;
+  f.bodyStars = major(z.bodyPalace) || "vị trí vô chính diệu";
+  if (z.lifePalace === z.bodyPalace)
+    f.unified = "Mệnh và Thân đồng cung tại " + f.lifeName;
+  const moon = ps.find((c) => c.stars.some((s) => s.name === "Thái Âm"))!,
+    sun = ps.find((c) => c.stars.some((s) => s.name === "Thái Dương"))!;
+  if (
+    p.isLife &&
+    moon.index !== sun.index &&
+    g.sides.includes(moon.index) &&
+    g.sides.includes(sun.index)
+  ) {
+    f.sunMoon =
+      "Thái Dương ở " +
+      sun.name +
+      " và Thái Âm ở " +
+      moon.name +
+      " giáp hai bên Mệnh";
+    f.shield = p.stars
+      .filter(
+        (s) =>
+          [
+            "Tả Phù",
+            "Hữu Bật",
+            "Văn Xương",
+            "Văn Khúc",
+            "Thiên Khôi",
+            "Thiên Việt",
+            "Lộc Tồn",
+          ].includes(s.name) ||
+          ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa"].includes(s.transformation || ""),
+      )
+      .map(star)
+      .join(", ");
+  }
+  const onAxis = new Map(
+    meeting.flatMap((j) =>
+      ps[j].stars.map((s) => [s.name, ps[j].name] as const),
+    ),
+  );
+  f.clustered = [
+    ["Văn Xương", "Văn Khúc"],
+    ["Tả Phù", "Hữu Bật"],
+    ["Địa Không", "Địa Kiếp"],
+  ]
+    .filter((pair) => pair.every((s) => onAxis.has(s)))
+    .map((pair) => pair.map((s) => s + " ở " + onAxis.get(s)).join(" và "))
+    .join(" · ");
+  const lunar = toLunar(d.day, vi);
+  if (lunar.year === l.year && String(lunar.month) === f.month)
+    f.thisMonth = "Tháng âm " + lunar.month;
+  f.annualHits = annual.map((t) => t.star + " (" + t.type + ")").join(", ");
+  f.annualMatch = annual
+    .filter((t) =>
+      p.stars.some((s) => s.name === t.star && s.transformation === t.type),
+    )
+    .map((t) => t.star + " " + t.type)
+    .join(", ");
   if (p.isLife && p.branch === "Mão") f.mao = "Mệnh tại Mão";
   if (nap.stem === "Giáp")
     f.giap =
@@ -122,7 +183,11 @@ export function palace(d: Data, i: number) {
   if (!f.overlap.includes(",")) delete f.overlap;
   for (const k in f) if (!f[k]) delete f[k];
   const matched = d.patterns
-    .filter((a) => a.palaceIndex === i && a.name !== "Cự Cơ cư Mão")
+    .filter(
+      (a) =>
+        a.palaceIndex === i &&
+        !["Cự Cơ cư Mão", "Nhật Nguyệt giáp Mệnh"].includes(a.name),
+    )
     .map((a, n): Rule => {
       const id = "pattern" + n;
       f[id] = a.condition;
@@ -153,30 +218,19 @@ export function spread(
   topic: string,
   period: string,
 ) {
-  const f: Facts = { topic, period },
-    rs: Rule[] = [];
-  function add(
-    id: string,
-    type: string,
-    all: string[],
-    template: string,
-    source: string,
-    exceptions: string[] = [],
-  ) {
-    rs.push({
-      id: "W." + id,
-      system: "Waite",
-      verified: true,
-      source,
-      type,
-      all,
-      none: [],
-      support: [],
-      obstacles: [],
-      exceptions,
-      result: { key: id, value: id, template },
-    });
-  }
+  if (
+    cards.length !== 3 ||
+    new Set(cards.map((c) => c.name)).size !== 3 ||
+    cards.some(
+      (c) =>
+        typeof c.reverse !== "boolean" || !deck.some((x) => x.name === c.name),
+    )
+  )
+    throw Error("Cần đúng ba lá khác nhau và chiều bài.");
+  const [lens, action] = Object.hasOwn(tarot.lens, topic)
+    ? tarot.lens[topic as keyof typeof tarot.lens]
+    : tarot.lens["Tổng quát"];
+  const f: Facts = { topic, period, lens, action };
   const picks = cards.map((c) => ({
     ...waite.cards[deck.findIndex((x) => x.name === c.name)],
     ...c,
@@ -187,46 +241,36 @@ export function spread(
       meaning = c.reverse ? c.down : c.up;
     f[k] = c.name + (c.reverse ? " ngược" : " xuôi");
     f[k + "symbol"] = c.symbol;
-    if (!meaning)
-      f[k + "missing"] =
-        "mục " + c.section + " chưa nêu nghĩa riêng cho " + f[k];
-    else f[k + "meaning"] = meaning;
+    f[k + "meaning"] = meaning || "chưa có nghĩa riêng";
+    if (!meaning) {
+      f.gap = "mục " + c.section + " chưa nêu nghĩa riêng cho " + f[k];
+      f[k + "missing"] = f.gap;
+    }
+    const token = c.id + "." + (c.reverse ? "down" : "up");
+    f[token] = f["p" + i + "." + token] = f[k];
     counts.set(c.suit, (counts.get(c.suit) || 0) + 1);
-    add(
-      "at" + i,
-      roles[i],
-      [k, k + "symbol", ...(meaning ? [k + "meaning"] : [])],
-      "{" +
-        k +
-        "} (" +
-        "{" +
-        k +
-        "symbol}" +
-        ") — " +
-        [
-          "Trong hoàn cảnh hiện tại, bạn thấy dấu hiệu nào của ",
-          "Điều gì khiến bạn cần xem lại ",
-          "Bạn có thể làm gì để ứng xử với ",
-        ][i] +
-        "{" +
-        k +
-        "meaning}?",
-      waite.source + " · " + c.section + " · " + c.id + " / vị trí Mệnh Đồ",
-      [k + "missing"],
-    );
   });
   const majors = counts.get("Ẩn chính") || 0;
   f.ratio =
     majors + " lá Ẩn chính và " + (cards.length - majors) + " lá Ẩn phụ";
   f.suits = [...counts].map(([s, n]) => s + " × " + n).join(", ");
   f.directions = picks.map((c) => (c.reverse ? "ngược" : "xuôi")).join(" → ");
-  add(
-    "overview",
-    "Tổng quan",
-    ["topic", "period", "ratio", "suits", "directions"],
-    "{topic} · {period}. Có {ratio} ({suits}). Thứ tự từ hoàn cảnh đến hành động là {directions}.",
-    "Mệnh Đồ · thống kê trải ba lá",
-  );
+  const rs = tarot.rules.map((r) => {
+    const i = roles.indexOf(r.type);
+    if (i < 0) return r;
+    const card = picks[i];
+    return {
+      ...r,
+      source:
+        waite.source +
+        " · " +
+        card.section +
+        " · " +
+        card.id +
+        " / " +
+        r.source,
+    };
+  });
   for (const c of picks) {
     if (c.suit === "Ẩn chính") continue;
     const matches = picks
@@ -236,36 +280,18 @@ export function spread(
           : -1,
       )
       .filter((i) => i >= 0);
+    const same = picks.filter(
+      (x) => x.suit !== "Ẩn chính" && x.rank === c.rank,
+    );
+    if (same.length === 2 && matches.length === 1)
+      f.mixed = same.map((x) => x.name).join(", ");
     if (matches.length < 2 || matches[0] !== picks.indexOf(c)) continue;
     const meaning =
       waite.repeats[(c.reverse ? 2 : 0) + matches.length - 2][c.rank - 1];
     if (!meaning) continue;
     f.repeat = meaning;
     f.positions = matches.map((i) => roles[i]).join(" và ");
-    add(
-      "repeat",
-      "Liên kết",
-      ["positions", "repeat", ...matches.map((i) => "card" + i)],
-      "Các vị trí {positions} có lá cùng hạng và cùng chiều. Theo bảng lặp của Waite, điểm chung cần xem xét là {repeat}.",
-      waite.source + " · III.5",
-    );
-  }
-  if (f.card0meaning && f.card1meaning && f.card2meaning) {
-    add(
-      "path",
-      "Kết luận",
-      [
-        "at0",
-        "at1",
-        "at2",
-        "card0meaning",
-        "card1meaning",
-        "card2meaning",
-        "topic",
-      ],
-      "Với chủ đề {topic}, điều gì đang hỗ trợ hoặc cản trở bạn khi chuyển từ việc nhận ra {card0meaning} sang ứng xử với {card2meaning}? Hãy kiểm tra lại giả định về {card1meaning} trước khi chọn một bước nhỏ.",
-      "Mệnh Đồ · câu hỏi chiêm nghiệm theo vị trí",
-    );
+    f.repeated = matches.map((i) => f["card" + i]).join(", ");
   }
   return infer("Waite", f, rs);
 }

@@ -53,6 +53,15 @@ export function Reading({
                       {x.rule.id} · {x.rule.source}
                     </small>
                     <p>{[...new Set(Object.values(x.inputs))].join(" · ")}</p>
+                    {x.dependencies.length > 0 && (
+                      <p>Luận từ {x.dependencies.join(", ")}</p>
+                    )}
+                    {x.exceptions.length > 0 && (
+                      <p>Ngoại lệ · {x.exceptions.join(", ")}</p>
+                    )}
+                    {x.conflicts.length > 0 && (
+                      <p>Quy tắc trái chiều · {x.conflicts.join(", ")}</p>
+                    )}
                     {x.support.length > 0 && (
                       <p>Bổ trợ · {x.support.join(", ")}</p>
                     )}
@@ -96,8 +105,8 @@ export function Reading({
         </p>
       ) : (
         <p>
-          Waite (1910), phần III, mục 2, 3 và 5.{" "}
-          {rows.some((r) => r.rule.id === "W.repeat")
+          Waite (1910), phần III, mục 2–5.{" "}
+          {rows.some((r) => r.rule.type === "Liên kết")
             ? ""
             : "Chưa có tổ hợp lặp đủ điều kiện để luận riêng. "}
           Không tự gán nguyên tố, cát hung hay thời điểm ứng nghiệm. Câu hỏi

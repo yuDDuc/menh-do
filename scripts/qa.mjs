@@ -63,6 +63,38 @@ try {
     ),
   );
   await page.locator(".board [data-cell]").first().click();
+  const palaceName = (
+    await page.locator(".board [aria-pressed=true]").getAttribute("aria-label")
+  ).split(" · ")[0];
+  await page
+    .locator("main .chips")
+    .getByRole("button", { name: "Hỏi AI", exact: true })
+    .first()
+    .click();
+  const drawer = page.getByRole("dialog");
+  await drawer.getByLabel(/Câu hỏi gửi sang/).selectOption("2");
+  await drawer.locator("summary").click();
+  const safe = await drawer.locator("[data-preview]").textContent();
+  assert(safe.includes("Đang đọc cung " + palaceName));
+  assert(safe.includes("bổ trợ hoặc cản trở"));
+  assert(!/Minh An|1995|09:30|Âm Nữ|tuổi mụ/.test(safe));
+  await click("Sao chép");
+  await drawer.getByText("Đã sao chép. Mở ChatGPT và dán nội dung.").waitFor();
+  assert.equal(
+    (await page.evaluate(() => navigator.clipboard.readText())).replaceAll(
+      "\r\n",
+      "\n",
+    ),
+    safe,
+  );
+  await drawer.getByRole("checkbox").uncheck();
+  assert(
+    !(await drawer.locator("[data-preview]").textContent()).includes(
+      "Đang đọc cung",
+    ),
+  );
+  await click("Đóng");
+  console.log("Clipboard and context match");
   assert.equal(await page.locator(".date,.cellRead select").count(), 0);
   for (const id of [
     "battu",
@@ -92,7 +124,25 @@ try {
       await page.getByText("Luận quẻ", { exact: true }).waitFor();
       await click("Gieo sáu hào bằng ba đồng xu");
     }
-    if (id === "tarot") await click("Rút 3 lá trong bộ 78 lá");
+    if (id === "tarot") {
+      await page
+        .getByPlaceholder("Viết một câu hỏi (tùy chọn)")
+        .fill("Công việc tháng tới của abc@example.com");
+      await click("Rút 3 lá trong bộ 78 lá");
+      await page
+        .getByText(/Công việc · Tháng sau/)
+        .first()
+        .waitFor({ state: "attached" });
+      await click("Hỏi AI về kết quả");
+      const preview = await page
+        .locator(".drawer [data-preview]")
+        .textContent();
+      assert(
+        preview.includes("Công việc · Tháng sau") &&
+          !preview.includes("abc@example.com"),
+      );
+      await click("Đóng");
+    }
     if (id === "hop")
       await page
         .locator(".context select")

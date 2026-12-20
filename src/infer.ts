@@ -28,7 +28,13 @@ export function infer(
     for (const r of pool)
       if (r.result.key === key && !selected.has(r)) {
         selected.add(r);
-        r.all.forEach(need);
+        [
+          ...r.all,
+          ...r.none,
+          ...r.exceptions,
+          ...r.support,
+          ...r.obstacles,
+        ].forEach(need);
       }
   }
   if (goals) goals.forEach(need);
@@ -40,18 +46,36 @@ export function infer(
     inputs: Facts;
     support: string[];
     obstacles: string[];
+    dependencies: string[];
+    exceptions: string[];
+    conflicts: string[];
   }[] = [];
   const has = (s: string) => facts.has(s),
     values = (a: string[]) => a.filter(has).map((k) => facts.get(k)!);
+  const derived = new Map<string, string>();
   while (selected.size) {
-    const ready = [...selected].filter(
-      (r) => r.all.every(has) && !r.none.some(has),
+    // Delay all alternatives until their dependencies have settled.
+    const pending = new Set([...selected].map((r) => r.result.key));
+    const waiting = new Set(
+      [...selected]
+        .filter((r) =>
+          [
+            ...r.all,
+            ...r.none,
+            ...r.exceptions,
+            ...r.support,
+            ...r.obstacles,
+          ].some((k) => pending.has(k)),
+        )
+        .map((r) => r.result.key),
     );
+    const ready = [...selected].filter((r) => !waiting.has(r.result.key));
     if (!ready.length) break;
     for (const r of ready) {
       selected.delete(r);
+      if (!r.all.every(has) || r.none.some(has)) continue;
       const blocked = values(r.exceptions),
-        conflict = pool.some(
+        contrary = ready.filter(
           (o) =>
             o !== r &&
             o.result.key === r.result.key &&
@@ -59,6 +83,7 @@ export function infer(
             o.all.every(has) &&
             ![...o.none, ...o.exceptions].some(has),
         );
+      const conflict = contrary.length > 0;
       const status = blocked.length
         ? "Ngoại lệ"
         : conflict
@@ -75,7 +100,10 @@ export function infer(
               /\{([^}]+)\}/g,
               (_, k) => inputs[k] ?? "—",
             );
-      if (!blocked.length && !conflict) facts.set(r.result.key, text);
+      if (!blocked.length && !conflict) {
+        facts.set(r.result.key, text);
+        derived.set(r.result.key, r.id);
+      }
       trace.push({
         rule: r,
         status,
@@ -83,6 +111,9 @@ export function infer(
         inputs,
         support: values(r.support),
         obstacles: values(r.obstacles),
+        dependencies: r.all.flatMap((k) => derived.get(k) ?? []),
+        exceptions: blocked,
+        conflicts: contrary.map((o) => o.id + " · " + o.source),
       });
     }
   }

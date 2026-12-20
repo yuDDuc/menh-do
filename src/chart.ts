@@ -243,6 +243,8 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
         (interactive
           ? 'data-cell="' +
             i +
+            '" aria-pressed="' +
+            (selected === i) +
             '" role="button" tabindex="0" aria-label="' +
             c.name +
             " · " +

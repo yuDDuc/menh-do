@@ -1,0 +1,231 @@
+{
+  "lens": {
+    "Tổng quát": [
+      "điều bạn đang băn khoăn",
+      "ghi lại một việc có thể kiểm chứng hôm nay"
+    ],
+    "Tình cảm": [
+      "mối quan hệ này",
+      "đặt một câu hỏi mở trước khi diễn giải ý của người kia"
+    ],
+    "Công việc": [
+      "vai trò của bạn trong công việc",
+      "chọn một việc nhỏ và thống nhất với người liên quan về tiêu chí hoàn thành"
+    ],
+    "Tài chính": [
+      "cách sử dụng nguồn lực",
+      "đối chiếu một khoản chi với kế hoạch của bạn"
+    ],
+    "Học tập": ["việc học", "tự giải thích lại một ý khó bằng lời của mình"],
+    "Gia đình": [
+      "việc chung trong nhà",
+      "trao đổi về một việc có thể chia sẻ trách nhiệm"
+    ]
+  },
+  "rules": [
+    {
+      "id": "W.overview",
+      "system": "Waite",
+      "verified": true,
+      "type": "Tổng quan",
+      "all": ["topic", "period", "ratio", "suits", "directions"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "Mệnh Đồ · trải ba lá, câu hỏi chiêm nghiệm",
+      "result": {
+        "key": "overview",
+        "value": "overview",
+        "template": "{topic} · {period}. Có {ratio} ({suits}). Các lá lần lượt {directions}."
+      }
+    },
+    {
+      "id": "W.at0",
+      "system": "Waite",
+      "verified": true,
+      "type": "Hoàn cảnh",
+      "all": ["card0", "card0symbol", "card0meaning", "lens"],
+      "none": [],
+      "exceptions": ["card0missing"],
+      "support": [],
+      "obstacles": [],
+      "source": "Mệnh Đồ · trải ba lá, câu hỏi chiêm nghiệm",
+      "result": {
+        "key": "at0",
+        "value": "at0",
+        "template": "{card0} · {card0symbol}. Khi nghĩ tới {lens}, bạn nhận ra điều gì liên quan đến “{card0meaning}”?"
+      }
+    },
+    {
+      "id": "W.at1",
+      "system": "Waite",
+      "verified": true,
+      "type": "Điều cần nhìn lại",
+      "all": ["card1", "card1symbol", "card1meaning", "lens"],
+      "none": [],
+      "exceptions": ["card1missing"],
+      "support": [],
+      "obstacles": [],
+      "source": "Mệnh Đồ · trải ba lá, câu hỏi chiêm nghiệm",
+      "result": {
+        "key": "at1",
+        "value": "at1",
+        "template": "{card1} · {card1symbol}. Trong chuyện {lens}, điều gì khiến bạn cần xem lại “{card1meaning}”?"
+      }
+    },
+    {
+      "id": "W.at2",
+      "system": "Waite",
+      "verified": true,
+      "type": "Bước tiếp theo",
+      "all": ["card2", "card2symbol", "card2meaning", "lens"],
+      "none": [],
+      "exceptions": ["card2missing"],
+      "support": [],
+      "obstacles": [],
+      "source": "Mệnh Đồ · trải ba lá, câu hỏi chiêm nghiệm",
+      "result": {
+        "key": "at2",
+        "value": "at2",
+        "template": "{card2} · {card2symbol}. Khi cân nhắc bước tiếp theo về {lens}, bạn muốn ứng xử thế nào với “{card2meaning}”?"
+      }
+    },
+    {
+      "id": "W.repeat",
+      "system": "Waite",
+      "verified": true,
+      "type": "Liên kết",
+      "all": ["positions", "repeat", "repeated"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "A. E. Waite (1910) · III.5",
+      "result": {
+        "key": "repeatResult",
+        "value": "repeat",
+        "template": "{repeated} cùng hạng và cùng chiều ở các vị trí {positions}. Theo bảng lặp của Waite, chủ đề cần xem xét là {repeat}."
+      }
+    },
+    {
+      "id": "W.pages0",
+      "system": "Waite",
+      "verified": true,
+      "type": "Liên kết",
+      "all": ["p0.W1-10.up", "p1.W2-10.up"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "A. E. Waite (1910) · III.2 · Page of Wands",
+      "result": {
+        "key": "pages0",
+        "value": "pages0",
+        "template": "{p0.W1-10.up} đứng ngay trước {p1.W2-10.up}. Waite liên hệ thứ tự này với sự cạnh tranh. Bạn có đang xem một người là đối thủ khi chưa rõ ý định của họ?"
+      }
+    },
+    {
+      "id": "W.pages1",
+      "system": "Waite",
+      "verified": true,
+      "type": "Liên kết",
+      "all": ["p1.W1-10.up", "p2.W2-10.up"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "A. E. Waite (1910) · III.2 · Page of Wands",
+      "result": {
+        "key": "pages1",
+        "value": "pages1",
+        "template": "{p1.W1-10.up} đứng ngay trước {p2.W2-10.up}. Waite liên hệ thứ tự này với sự cạnh tranh. Bạn có đang xem một người là đối thủ khi chưa rõ ý định của họ?"
+      }
+    },
+    {
+      "id": "W.cups",
+      "system": "Waite",
+      "verified": true,
+      "type": "Liên kết",
+      "all": ["W2-6.down", "W2-2.up"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "A. E. Waite (1910) · III.4 · Seven of Cups (ghi chú bổ sung)",
+      "result": {
+        "key": "cups",
+        "value": "cups",
+        "template": "{W2-6.down} đi cùng {W2-2.up}. Ở mục bổ sung III.4, Waite gắn cặp này với khả năng đạt mục tiêu. Đây là một cách đọc riêng, chưa đủ để dự báo kết quả."
+      }
+    },
+    {
+      "id": "W.mixed",
+      "system": "Waite",
+      "verified": true,
+      "type": "Liên kết",
+      "all": ["mixed"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "A. E. Waite (1910) · III.5",
+      "result": {
+        "key": "mixedResult",
+        "value": "mixed",
+        "template": "{mixed} cùng hạng nhưng khác chiều. Không áp dụng bảng lặp cùng chiều cho nhóm này."
+      }
+    },
+    {
+      "id": "W.resources",
+      "system": "Waite",
+      "verified": true,
+      "type": "Bổ trợ và cản trở",
+      "all": ["at0", "at1", "card0meaning", "card1meaning", "lens"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "Mệnh Đồ · trải ba lá, câu hỏi chiêm nghiệm",
+      "result": {
+        "key": "resources",
+        "value": "resources",
+        "template": "Trong chuyện {lens}, “{card0meaning}” giúp ích ở điểm nào? Kiểm tra xem “{card1meaning}” có làm thay đổi câu trả lời của bạn không."
+      }
+    },
+    {
+      "id": "W.path",
+      "system": "Waite",
+      "verified": true,
+      "type": "Kết luận",
+      "all": ["at0", "at1", "at2", "lens", "card2meaning", "action"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "Mệnh Đồ · trải ba lá, câu hỏi chiêm nghiệm",
+      "result": {
+        "key": "path",
+        "value": "path",
+        "template": "Thử {action}. Sau đó, xem ý “{card2meaning}” ở vị trí hành động còn phù hợp với điều bạn vừa nhận ra không."
+      }
+    },
+    {
+      "id": "W.insufficient",
+      "system": "Waite",
+      "verified": true,
+      "type": "Kết luận",
+      "all": ["gap"],
+      "none": [],
+      "exceptions": [],
+      "support": [],
+      "obstacles": [],
+      "source": "A. E. Waite (1910) · III.2",
+      "result": {
+        "key": "insufficient",
+        "value": "insufficient",
+        "template": "Chưa đủ căn cứ để tổng hợp cả ba vị trí vì {gap}. Các vị trí còn lại vẫn có thể đọc riêng."
+      }
+    }
+  ]
+}
