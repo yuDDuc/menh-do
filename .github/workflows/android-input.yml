@@ -43,7 +43,7 @@ jobs:
             export ANDROID_AVD_HOME="$(dirname "$ini")"
           fi
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx menhdo
-          "$ANDROID_HOME/emulator/emulator" -avd menhdo -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan -memory 2560 -cores 2 -no-metrics > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd menhdo -no-window -no-audio -no-boot-anim -no-snapshot -gpu off -feature -Vulkan -memory 2560 -cores 2 -no-metrics > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           adb start-server
           for attempt in {1..90}; do
@@ -57,6 +57,7 @@ jobs:
         run: |
           timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
           adb shell input keyevent 82
+          adb shell wm size 412x892
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           adb logcat -c
@@ -65,6 +66,8 @@ jobs:
           grep -F "OK (2 tests)" "$RUNNER_TEMP/result.txt"
       - if: always()
         run: |
+          free -h
+          df -h /home
           tail -40 "$RUNNER_TEMP/android.log" || true
           tail -20 "$RUNNER_TEMP/emulator.log" || true
           adb emu kill || true
