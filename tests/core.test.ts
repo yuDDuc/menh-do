@@ -180,6 +180,8 @@ test("Vietnamese input and traditional chart", () => {
     },
     "2022-07-01",
   );
+  assert.equal(d.luck.months[0].branch, "Tỵ");
+  assert(chart(d).includes("L. Thiên Việt"));
   assert.equal(weight(d), "4 lượng 9 chỉ");
   assert.equal(d.z.lifePalace, 1);
   assert.equal(d.z.bodyPalace, 1);

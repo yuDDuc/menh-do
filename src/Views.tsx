@@ -1,5 +1,5 @@
 import { Telex } from "./Telex";
-import { chart } from "./chart";
+import { chart, transits } from "./chart";
 import { useState, useMemo } from "react";
 import { decadeLuck, yearlyStars } from "@nhatnguyet/tu-vi";
 import { toLunar } from "@nhatnguyet/am-lich";
@@ -112,9 +112,10 @@ export function Palaces({ d }: { d: Data }) {
         />
       </div>
       <small>
-        Tháng hạn và sao lưu theo Nhật Nguyệt. Màu sao theo ngũ hành tham khảo.
-        Chỉ ghi độ sáng khi có dữ liệu. Cân lượng theo bảng Việt, tháng nhuận
-        dùng cùng số tháng.
+        Tháng hạn tính từ tiểu hạn, đếm nghịch tháng sinh rồi thuận giờ sinh.
+        Sao lưu an theo can chi năm xem. Màu sao theo ngũ hành tham khảo. Chỉ
+        ghi độ sáng khi có dữ liệu. Cân lượng theo bảng Việt, tháng nhuận dùng
+        cùng số tháng.
       </small>
       <h2>
         {c.name} · {c.stemBranch}
@@ -310,7 +311,7 @@ export function Personal({ id, d }: { id: string; d: Data }) {
         />
         <details>
           <summary>Sao lưu</summary>
-          <Pairs items={yearlyStars(z).map((s) => [s.name, s.palace])} />
+          <Pairs items={transits(z).map((s) => [s.name, s.palace])} />
         </details>
         <details>
           <summary>12 tháng âm lịch</summary>

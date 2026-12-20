@@ -188,6 +188,17 @@ export function analyze(p: Person, day = today()) {
   const luck = yearlyLuck(z),
     patterns = findPatterns(z),
     astro = sky(p);
+  // Start at the minor limit. Move backwards to the lunar birth month, then forward to the hour.
+  luck.months = luck.months.map(({ month }) => {
+    const index =
+      (luck.minorLimit.index - z.lunar.month + z.hour.index + month + 12) % 12;
+    return {
+      month,
+      index,
+      branch: z.palaces[index].branch,
+      palace: z.palaces[index].name,
+    };
+  });
   return {
     z,
     bz,

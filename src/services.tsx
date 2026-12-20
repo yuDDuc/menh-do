@@ -482,7 +482,7 @@ export async function exportChart(d: Data, pdf: boolean) {
     name = "Menh-Do." + (pdf ? "pdf" : "png");
   if (pdf) {
     const { jsPDF } = await import("jspdf"),
-      doc = new jsPDF();
+      doc = new jsPDF({ compress: true });
     doc.addImage(url, "PNG", 8, 14, 194, (194 * pic.height) / pic.width);
     url = doc.output("datauristring");
   }

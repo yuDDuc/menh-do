@@ -1,6 +1,39 @@
-import { decadeLuck, yearlyStars } from "@nhatnguyet/tu-vi";
-import { toLunar } from "@nhatnguyet/am-lich";
+import {
+  THIEN_KHOI_VI_TRI,
+  viTriHongLoan,
+  viTriThienHy,
+  viTriThienKhoc,
+  viTriThienHu,
+  daoHoaViTri,
+  decadeLuck,
+  yearlyStars,
+} from "@nhatnguyet/tu-vi";
+import { toLunar, yearPillar } from "@nhatnguyet/am-lich";
 import { vi, relation, type Data } from "./engine";
+export function transits(z: Data["z"]) {
+  const { stemIndex: s, branchIndex: b } = yearPillar(z.viewYear, vi);
+  const khoi = THIEN_KHOI_VI_TRI[s];
+  // Apply the branch and stem placement rules to the viewing year.
+  const more: Record<string, number> = {
+    "Thiên Khôi": khoi,
+    "Thiên Việt": (20 - khoi) % 12,
+    "Thiên Khốc": viTriThienKhoc(b),
+    "Thiên Hư": viTriThienHu(b),
+    "Hồng Loan": viTriHongLoan(b),
+    "Thiên Hỷ": viTriThienHy(b),
+    "Đào Hoa": daoHoaViTri(b),
+    "Tang Môn": (b + 2) % 12,
+    "Bạch Hổ": (b + 8) % 12,
+  };
+  return [
+    ...yearlyStars(z),
+    ...Object.entries(more).map(([name, palaceIndex]) => ({
+      name: "Lưu " + name,
+      palaceIndex,
+      palace: z.palaces[palaceIndex].name,
+    })),
+  ];
+}
 const palette: Record<string, string> = {
   Kim: "#606874",
   Mộc: "#067137",
@@ -83,7 +116,7 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
   const { z, p, luck: l, nap } = d,
     lunar = toLunar(p.date, vi),
     decades = decadeLuck(z),
-    annual = yearlyStars(z);
+    annual = transits(z);
   const boss =
     "Tham Lang|Cự Môn|Lộc Tồn|Văn Khúc|Liêm Trinh|Vũ Khúc|Phá Quân|Vũ Khúc|Liêm Trinh|Văn Khúc|Lộc Tồn|Cự Môn".split(
       "|",
@@ -145,6 +178,10 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
   }
   const short = (start: number, i: number) =>
     z.palaces[(z.lifePalace + i - start + 12) % 12].name
+      .replace("Thiên Di", "Di")
+      .replace("Điền Trạch", "Điền")
+      .replace("Phu Thê", "Phối")
+      .replace("Phụ Mẫu", "Phụ")
       .split(" ")[0]
       .toUpperCase();
   const dec = z.palaces.find((a) => a.name === l.decade?.palace)?.index;
