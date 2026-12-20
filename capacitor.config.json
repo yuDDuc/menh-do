@@ -1,0 +1,12 @@
+{
+  "appId": "com.yudduc.menhdo",
+  "appName": "Mệnh Đồ",
+  "webDir": "dist/client",
+  "backgroundColor": "#050f24",
+  "ios": {
+    "contentInset": "always"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

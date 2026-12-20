@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+.sites-runtime/
+*.log
+*.jks
+*.p12
+*.mobileprovision
+.idea/
+*.keystore
+local.properties
+.DS_Store
+coverage/
+test-results/

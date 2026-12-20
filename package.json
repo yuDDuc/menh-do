@@ -1,0 +1,49 @@
+{
+  "name": "menh-do",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/worker.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "mobile": "npm run build && cap sync",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@nhatnguyet/am-lich": "0.4.0",
+    "@nhatnguyet/tu-vi": "0.4.0",
+    "@nhatnguyet/bat-tu": "0.4.0",
+    "@nhatnguyet/fengshui": "0.4.0",
+    "@nhatnguyet/iching": "0.4.0",
+    "@nhatnguyet/than-so-hoc": "0.4.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest",
+    "astronomy-engine": "latest",
+    "html-to-image": "latest",
+    "@fontsource/be-vietnam-pro": "latest",
+    "@fontsource/lora": "latest",
+    "jspdf": "latest"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "typescript": "~5.9.3",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24",
+    "tsx": "^4",
+    "sharp": "^0.34",
+    "prettier": "^3",
+    "playwright": "^1.56"
+  }
+}

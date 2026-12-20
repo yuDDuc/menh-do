@@ -1,0 +1,764 @@
+import { useState } from "react";
+import { decadeLuck, yearlyStars } from "@nhatnguyet/tu-vi";
+import { toLunar } from "@nhatnguyet/am-lich";
+import { soSuMenh } from "@nhatnguyet/than-so-hoc";
+import { hexagram, castCoins } from "@nhatnguyet/iching";
+import {
+  calendar,
+  analyze,
+  compare,
+  vi,
+  vn,
+  elements,
+  tones,
+  relation,
+  zodiac,
+  initial,
+  type Person,
+  type Data,
+} from "./engine";
+import { advice, colors, names, draw, lore, explain } from "./readings";
+import { Birth } from "./Widget";
+import { Dices, RefreshCw, ChevronLeft, ChevronRight } from "lucide-react";
+export function Pairs({ items }: { items: (string | number)[][] }) {
+  return (
+    <dl>
+      {items.map(([k, v], i) => (
+        <div key={i}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+export function Palaces({ d }: { d: Data }) {
+  const { z, patterns, p } = d,
+    [full, F] = useState(false),
+    [index, I] = useState(z.lifePalace),
+    c = z.palaces[index];
+  return (
+    <>
+      <p>Chọn cung để xem sao và tam phương tứ chính. </p>
+      <button className="compactToggle" onClick={() => F(!full)}>
+        {full ? "Thu gọn" : "Mở rộng để xem đủ sao"}
+      </button>
+      <div className={full ? "scroll" : "scroll compact"}>
+        <div className="board">
+          {[5, 6, 7, 8, 4, 9, 3, 10, 2, 1, 0, 11].map((i) => {
+            const a = z.palaces[i];
+            return (
+              <button
+                key={i}
+                aria-pressed={i === index}
+                className={
+                  [4, 6, 8].includes((i - index + 12) % 12) ? "related" : ""
+                }
+                onClick={() => I(i)}
+              >
+                <small>
+                  {a.stemBranch} {a.tuan ? "Tuần" : ""} {a.triet ? "Triệt" : ""}
+                </small>
+                <strong>
+                  {a.name}
+                  {a.isBody ? " • Thân" : ""}
+                </strong>
+                <b>
+                  {a.stars
+                    .filter((s) => s.kind === "major")
+                    .map((s) => s.name)
+                    .join(" · ") || "Vô chính diệu"}
+                </b>
+                <span>
+                  {a.stars
+                    .filter((s) => s.kind !== "major")
+                    .map((s) => s.name)
+                    .join(" · ")}
+                </span>
+              </button>
+            );
+          })}
+          <div className="center">
+            <h2>{p.name || "Lá số cá nhân"}</h2>
+            <p>
+              {vn(p.date)} · {p.time} · giờ {z.hour.name}
+              <br />
+              {z.yinYang} · {z.yearPillar}
+              <br />
+              {z.naYin} · {z.bureau.name}
+              <br />
+              Thân cư {z.palaces[z.bodyPalace].name}
+            </p>
+            <small>
+              Âm lịch {z.lunar.day}/{z.lunar.month}
+              {z.lunar.leap ? " nhuận" : ""}/{z.lunar.year}
+            </small>
+          </div>
+        </div>
+      </div>
+      <h2>
+        {c.name} · {c.stemBranch}
+      </h2>
+      <p>{explain(d, index)}</p>
+      <p>
+        Tam hợp cùng {z.palaces[(index + 4) % 12].name},{" "}
+        {z.palaces[(index + 8) % 12].name}. Đối cung{" "}
+        {z.palaces[(index + 6) % 12].name}.
+      </p>
+      <div className="chips">
+        {c.stars.map((s) => (
+          <span key={s.name}>
+            {[s.name, s.brightness, s.transformation]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
+        ))}
+      </div>
+      <h3>Tứ Hóa năm sinh</h3>
+      <Pairs
+        items={z.palaces.flatMap((p) =>
+          p.stars
+            .filter((s) => s.transformation)
+            .map((s) => [s.transformation!, s.name + " · " + p.name]),
+        )}
+      />
+      {patterns.length > 0 && (
+        <>
+          <h3>Cách cục</h3>
+          {patterns.map((x, i) => (
+            <details key={i}>
+              <summary>{x.name}</summary>
+              <p>
+                {x.condition}. {x.description}
+              </p>
+            </details>
+          ))}
+        </>
+      )}
+    </>
+  );
+}
+export function DateChoice({
+  day,
+  set,
+  min = "1901-01-01",
+}: {
+  day: string;
+  set: (v: string) => void;
+  min?: string;
+}) {
+  return (
+    <label className="date">
+      Ngày xem
+      <input
+        aria-label="Ngày xem"
+        type="date"
+        min={min}
+        max="2099-12-31"
+        value={day}
+        onChange={(e) => {
+          let s = e.target.value;
+          if (s >= min && s <= "2099-12-31") set(s);
+        }}
+      />
+    </label>
+  );
+}
+export function Almanac({
+  day,
+  set,
+}: {
+  day: string;
+  set: (s: string) => void;
+}) {
+  const { l, hours, hoang, dp } = calendar(day),
+    [y, m, d] = day.split("-").map(Number),
+    start = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+  function move(delta: number) {
+    let t = new Date(Date.UTC(y, m - 1 + delta, 1)).toISOString().slice(0, 10);
+    if (t >= "1901-01-01" && t <= "2099-12-31") set(t);
+  }
+  return (
+    <>
+      <div className="bar">
+        <button onClick={() => move(-1)} aria-label="Tháng trước">
+          <ChevronLeft />
+        </button>
+        <h2>
+          Tháng {m} năm {y}
+        </h2>
+        <button onClick={() => move(1)} aria-label="Tháng sau">
+          <ChevronRight />
+        </button>
+      </div>
+      <div className="month">
+        {"T2 T3 T4 T5 T6 T7 CN".split(" ").map((w) => (
+          <b key={w}>{w}</b>
+        ))}
+        {Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => {
+          const s = day.slice(0, 8) + String(i + 1).padStart(2, "0"),
+            a = toLunar(s, vi);
+          return (
+            <button
+              key={s}
+              style={!i ? { gridColumnStart: start + 1 } : {}}
+              aria-pressed={i + 1 === d}
+              onClick={() => set(s)}
+            >
+              {i + 1}
+              <small>
+                {a.day === 1 || !i
+                  ? a.day + "/" + a.month + (a.leap ? "N" : "")
+                  : a.day}
+              </small>
+            </button>
+          );
+        })}
+      </div>
+      <small>Số nhỏ là ngày âm. N chỉ tháng nhuận.</small>
+      <DateChoice day={day} set={set} />
+      <h2>
+        {l.day}/{l.month}
+        {l.leap ? " nhuận" : ""} âm lịch · {l.yearName}
+      </h2>
+      <p>
+        Ngày {l.dayName}, tháng {l.monthName} · {dp.naYin} · Tiết {l.solarTerm}
+      </p>
+      <h3>Ngày {hoang ? "hoàng đạo" : "hắc đạo"} · Giờ hoàng đạo</h3>
+      <Pairs
+        items={hours
+          .filter((x) => x.auspicious)
+          .map((h) => [h.branch + " · " + h.spirit, h.range])}
+      />
+      <small>
+        Phân ngày theo vòng 12 thần của tháng âm lịch. Thời gian tính theo
+        UTC+7.
+      </small>
+    </>
+  );
+}
+export function Personal({ id, d }: { id: string; d: Data }) {
+  const { z, g, p, num: n, nap, bz, luck: l, day } = d;
+  const [heading, H] = useState(90),
+    [name, N] = useState(p.name),
+    [filter, F] = useState(elements.indexOf(nap.naYinElement));
+  const idx = elements.indexOf(nap.naYinElement),
+    dir = g.directions.find((x) =>
+      x.from > x.to
+        ? heading >= x.from || heading < x.to
+        : heading >= x.from && heading < x.to,
+    )!;
+  if (id === "han") {
+    const a = toLunar(day, vi),
+      month = l.months[a.month - 1],
+      daily = z.palaces[(month.index + a.day - 1) % 12];
+    return (
+      <>
+        <h2>
+          {l.yearPillar} · {l.age} tuổi mụ
+        </h2>
+        <Pairs
+          items={[
+            [
+              "Đại hạn",
+              l.decade
+                ? l.decade.palace +
+                  " · " +
+                  l.decade.fromAge +
+                  "–" +
+                  l.decade.toAge
+                : "Chưa vào đại hạn",
+            ],
+            ["Tiểu hạn", l.minorLimit.palace],
+            ["Lưu niên", l.yearPalace.palace],
+            ["Tháng " + a.month + " âm", month.palace],
+            ["Ngày " + a.day + " âm", daily.name],
+          ]}
+        />
+        <small>
+          Nhật hạn đếm thuận từ cung tháng, mùng một ở chính cung đó. Tháng
+          nhuận dùng cùng số tháng.
+        </small>
+        <p>{explain(d, l.minorLimit.index)}</p>
+        <h3>Tứ Hóa lưu niên</h3>
+        <Pairs
+          items={l.transformations.map((x) => [
+            x.type,
+            x.star + " · " + x.palace,
+          ])}
+        />
+        <details>
+          <summary>Sao lưu</summary>
+          <Pairs items={yearlyStars(z).map((s) => [s.name, s.palace])} />
+        </details>
+        <details>
+          <summary>12 tháng âm lịch</summary>
+          <Pairs
+            items={l.months.map((x) => [
+              "Tháng " + x.month,
+              x.palace + " · " + x.branch,
+            ])}
+          />
+        </details>
+        <details>
+          <summary>Các đại hạn</summary>
+          <Pairs
+            items={decadeLuck(z).map((x) => [
+              x.fromYear + "–" + x.toYear,
+              x.palace,
+            ])}
+          />
+        </details>
+      </>
+    );
+  }
+  if (id === "battu")
+    return (
+      <>
+        <h2>
+          Nhật chủ {bz.dayMaster.stem} · {bz.dayMaster.yinYang}{" "}
+          {bz.dayMaster.element}
+        </h2>
+        <div className="pillars">
+          {d.pillars.map((t, i) => (
+            <article key={i}>
+              <small>Trụ {["năm", "tháng", "ngày", "giờ"][i]}</small>
+              <h3>{t.label}</h3>
+              {t.tenGod}
+              <p>{t.naYin}</p>
+              <small>
+                Tàng can {t.hiddenStems.map((x) => x.stem).join(", ")}
+              </small>
+            </article>
+          ))}
+        </div>
+        <h3>Ngũ hành trong tám chữ</h3>
+        {elements.map((e, i) => (
+          <div key={e} className="meter">
+            {e}
+            <div>
+              <div
+                style={{ background: tones[i], width: d.count[i] * 12.5 + "%" }}
+              />
+            </div>
+            {d.count[i]}
+          </div>
+        ))}
+        <p>
+          Hành vắng mặt trên bề mặt tứ trụ ·{" "}
+          {elements.filter((_, i) => !d.count[i]).join(", ") || "Không có"}
+        </p>
+        <details>
+          <summary>Ước tính dụng thần và hỷ thần</summary>
+          <p>
+            Có {d.support}/8 can chi cùng hành hoặc sinh cho nhật chủ. Theo cách
+            đếm đơn giản, có thể thử xét {d.helpful} làm dụng thần và {d.second}{" "}
+            làm hỷ thần.
+          </p>
+          <small>
+            Từ 4 chữ hỗ trợ trở lên, ưu tiên tiết và hao. Dưới 4, ưu tiên sinh
+            và trợ. Cách minh họa này chưa xét trọng số mùa, tàng can hay cách
+            đặc biệt.
+          </small>
+        </details>
+        <h3>Đại vận Bát Tự</h3>
+        <p>{bz.luck.explanation}</p>
+        <Pairs
+          items={bz.luck.pillars.map((t) => [
+            t.fromYear + "–" + t.toYear,
+            t.label + " · " + t.tenGod,
+          ])}
+        />
+      </>
+    );
+  if (id === "menh" || id === "phongthuy")
+    return (
+      <>
+        <h2>
+          {nap.naYin} · {nap.label}
+        </h2>
+        <Pairs
+          items={[
+            ["Mệnh nạp âm", nap.naYinElement],
+            ["Cung Mệnh Tử Vi", z.palaces[z.lifePalace].stemBranch],
+            ["Cung Thân", z.palaces[z.bodyPalace].stemBranch],
+            ["Cục", z.bureau.name],
+            ["Cung phi Bát Trạch", g.trigram.name + " · " + g.element],
+            ["Quái số " + g.number, g.groupName],
+          ]}
+        />
+        <p>
+          Nạp âm dựa vào năm âm lịch. Cung phi còn xét giới tính, còn vị trí
+          cung Mệnh trên lá số phụ thuộc tháng và giờ sinh.
+        </p>
+        <div className="chips">
+          {elements.map((e) => (
+            <span key={e}>{relation(nap.naYinElement, e)}</span>
+          ))}
+        </div>
+        <h3>Màu sắc và vật phẩm theo nạp âm</h3>
+        <p>
+          Bản hành · {colors[idx]}
+          <br />
+          Hành sinh trợ · {colors[(idx + 4) % 5]}
+        </p>
+        <h3>Tra hướng nhà · Bát Trạch</h3>
+        <label>
+          {heading}° · {dir.directionName} · {dir.starName}
+          <input
+            type="range"
+            min="0"
+            max="359"
+            value={heading}
+            onChange={(e) => H(+e.target.value)}
+          />
+        </label>
+        <small>
+          Đo theo chiều kim đồng hồ từ hướng Bắc. Tính cung phi theo năm âm
+          lịch, đổi năm dịp Tết.
+        </small>
+        <Pairs
+          items={g.directions.map((x) => [
+            x.directionName,
+            x.starName + " · " + (x.favorable ? "Thuận" : "Cân nhắc"),
+          ])}
+        />
+      </>
+    );
+  if (id === "nghe")
+    return (
+      <>
+        {["Quan Lộc", "Tài Bạch", "Nô Bộc", "Thiên Di"].map((k) => {
+          const a = z.palaces.find((x) => x.name === k)!;
+          return (
+            <section key={k}>
+              <h2>
+                {k} · {a.branch}
+              </h2>
+              <p>{explain(d, a.index)}</p>
+            </section>
+          );
+        })}
+        <h3>Gợi ý trao đổi khi hợp tác</h3>
+        <p>
+          Thử thống nhất quyền quyết định, cách chia việc và thời điểm xem lại
+          mục tiêu. Dùng các chủ đề trên để tự đánh giá trải nghiệm thực tế.
+        </p>
+      </>
+    );
+  if (id === "so")
+    return (
+      <>
+        <h2>Đường đời {n.lifePath}</h2>
+        {!p.name && <p>Thêm họ tên để xem sứ mệnh, linh hồn và nhân cách.</p>}
+        {[
+          n.lifePath,
+          n.birthday,
+          n.attitude,
+          n.personalYear,
+          n.personalMonth,
+          n.personalDay,
+          ...(p.name
+            ? [n.expression, n.soulUrge, n.personality, n.maturity]
+            : []),
+        ].map((v, i) => (
+          <article className="line" key={i}>
+            <strong>
+              {
+                [
+                  "Đường đời",
+                  "Ngày sinh",
+                  "Thái độ",
+                  "Năm cá nhân",
+                  "Tháng cá nhân",
+                  "Ngày cá nhân",
+                  "Sứ mệnh",
+                  "Linh hồn",
+                  "Nhân cách",
+                  "Trưởng thành",
+                ][i]
+              }{" "}
+              · {v}
+            </strong>
+            <p>{lore(v)}</p>
+          </article>
+        ))}
+      </>
+    );
+  if (id === "ten") {
+    const end = name.trim().split(/\s+/).pop() || "",
+      j = names.findIndex((ns) =>
+        ns.some((u) => u.toLowerCase() === end.toLowerCase()),
+      ),
+      ok = /[a-zđ]/i.test(name.normalize("NFD")),
+      v = ok ? soSuMenh(name) : 0;
+    return (
+      <>
+        <label>
+          Họ và tên dự định
+          <input
+            value={name}
+            onChange={(e) => N(e.target.value)}
+            maxLength={64}
+          />
+        </label>
+        {!!v && (
+          <>
+            <h2>Sứ mệnh {v}</h2>
+            <p>{lore(v)}</p>
+            <p>
+              {j >= 0
+                ? end +
+                  " gợi hành " +
+                  elements[j] +
+                  ". " +
+                  relation(nap.naYinElement, elements[j]) +
+                  "."
+                : "Tên này chưa có trong nhóm ý nghĩa mẫu."}
+            </p>
+          </>
+        )}
+        <h3>Chọn tên theo hành</h3>
+        <p>
+          Bản mệnh {nap.naYinElement}, hành sinh trợ {elements[(idx + 4) % 5]}.
+          Nhóm tên dưới đây dựa trên liên tưởng về nghĩa tiếng Việt.
+        </p>
+        <div className="chips">
+          {elements.map((e, i) => (
+            <button key={e} aria-pressed={i === filter} onClick={() => F(i)}>
+              {e}
+            </button>
+          ))}
+        </div>
+        <div className="chips">
+          {names[filter].map((x) => (
+            <button
+              key={x}
+              onClick={() =>
+                N([...name.trim().split(/\s+/).slice(0, -1), x].join(" "))
+              }
+            >
+              {x}
+            </button>
+          ))}
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      <h2>Bầu trời tại {p.place}</h2>
+      <p>
+        {vn(p.date)} · {p.time} UTC+7 · Hoàng đạo nhiệt đới
+      </p>
+      <svg className="sky" viewBox="-160 -160 320 320">
+        {zodiac.map((s, i) => (
+          <g key={s} transform={"rotate(" + i * 30 + ")"}>
+            <path
+              stroke="currentColor"
+              fill="none"
+              d="M0 -52V-150M0 -150A150 150 0 0 1 75 -129.9"
+            />
+            <text
+              fill="currentColor"
+              textAnchor="middle"
+              fontSize="9"
+              transform="rotate(15)"
+              y="-130"
+            >
+              {s}
+            </text>
+          </g>
+        ))}
+        {d.astro.map((a, i) => (
+          <g key={i} transform={"rotate(" + a.deg + ")"}>
+            <circle
+              cy={-115 + i * 6}
+              r="3"
+              fill={i < 3 ? "#eab356" : "#54bbe9"}
+            />
+            <text fill="currentColor" y={-110 + i * 6} x="5" fontSize="9">
+              {i + 1}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <Pairs
+        items={d.astro.map((x, i) => [
+          i + 1 + ". " + x.name,
+          x.sign + " " + x.angle,
+        ])}
+      />
+      <small>
+        Vòng ngoài bắt đầu ở 0° Bạch Dương, kinh độ tăng theo chiều kim đồng hồ.
+        Mặt Trời gắn với cách thể hiện bản thân, Mặt Trăng với cảm xúc, cung Mọc
+        với cách tiếp xúc thế giới.
+      </small>
+    </>
+  );
+}
+export function Match({ a, list }: { a: Data; list: Person[] }) {
+  const [b, B] = useState<Data>(),
+    [pick, P] = useState(-1);
+  if (!b)
+    return (
+      <>
+        <h2>Hồ sơ thứ hai</h2>
+        {list.length > 0 && (
+          <select value={pick} onChange={(e) => P(+e.target.value)}>
+            <option value="-1">Nhập mới</option>
+            {list.map((x, i) => (
+              <option value={i} key={i}>
+                {x.name} · {vn(x.date)}
+              </option>
+            ))}
+          </select>
+        )}
+        <Birth
+          key={pick}
+          start={list[pick] || initial}
+          label="So sánh hai lá số"
+          submit={(p) => B(analyze(p))}
+        />
+      </>
+    );
+  return (
+    <>
+      <h2>
+        {a.p.name || "Hồ sơ 1"} và {b.p.name || "Hồ sơ 2"}
+      </h2>
+      <Pairs
+        items={compare(a, b).map((x, i) => [
+          ["Địa chi", "Nạp âm", "Bát Trạch", "Du niên"][i],
+          x,
+        ])}
+      />
+      {[a, b].map((d, i) => (
+        <article key={i}>
+          <h3>
+            {d.p.name || vn(d.p.date)} · {d.nap.naYin}
+          </h3>
+          {["Phu Thê", "Nô Bộc"].map((k) => (
+            <p key={k}>
+              {explain(
+                d,
+                d.z.palaces.findIndex((x) => x.name === k),
+              )}
+            </p>
+          ))}
+        </article>
+      ))}
+      <p>
+        Đây là các góc nhìn văn hóa để cùng trao đổi. Sự đồng thuận, cách giao
+        tiếp và giá trị chung quan trọng hơn điểm hợp tuổi.
+      </p>
+      <button onClick={() => B(undefined)}>Đổi hồ sơ thứ hai</button>
+    </>
+  );
+}
+export function Oracle({ tarot }: { tarot: boolean }) {
+  const [cards, C] = useState<ReturnType<typeof draw>>(),
+    [cast, S] = useState<ReturnType<typeof castCoins>>(),
+    [num, N] = useState(0),
+    [q, Q] = useState("");
+  const h = num ? hexagram(num, vi) : cast?.primary;
+  return (
+    <>
+      <label>
+        Điều bạn đang suy ngẫm
+        <input
+          value={q}
+          onChange={(e) => Q(e.target.value)}
+          placeholder="Viết một câu hỏi (tùy chọn)"
+          maxLength={300}
+        />
+      </label>
+      {tarot ? (
+        <>
+          <div className="cards">
+            {["Hoàn cảnh", "Điều cần nhìn lại", "Bước tiếp theo"].map(
+              (v, i) => {
+                const c = cards?.[i];
+                return (
+                  <article key={v}>
+                    <div className="back">
+                      <span>{c ? ["☾", "✧", "☼"][i] : "✦"}</span>
+                      {c?.name}
+                    </div>
+                    <strong>{v}</strong>
+                    {c && (
+                      <p>
+                        {c.reverse ? "Ngược · Đâu là trở ngại? " : "Xuôi · "}
+                        {c.text}
+                      </p>
+                    )}
+                  </article>
+                );
+              },
+            )}
+          </div>
+          <button className="primary" onClick={() => C(draw())}>
+            <RefreshCw />
+            {cards ? "Trải lại" : "Rút 3 lá trong bộ 78 lá"}
+          </button>
+        </>
+      ) : (
+        <>
+          <button
+            className="primary"
+            onClick={() => {
+              N(0);
+              S(castCoins(vi));
+            }}
+          >
+            <Dices />
+            Gieo sáu hào bằng ba đồng xu
+          </button>
+          <label>
+            Tra cứu 64 quẻ
+            <select
+              value={num}
+              onChange={(e) => {
+                N(+e.target.value);
+                S(undefined);
+              }}
+            >
+              <option value="0">Chọn quẻ</option>
+              {advice.map((_, i) => (
+                <option value={i + 1} key={i}>
+                  {i + 1}. {hexagram(i + 1, vi).name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {h && (
+            <>
+              <h2>
+                {h.symbol} {h.number}. {h.name}
+              </h2>
+              <p>
+                {h.upper.image} trên {h.lower.image} · {advice[h.number - 1]}.
+              </p>
+              {[...h.lines].reverse().map((x, i) => (
+                <div className="hex" key={i}>
+                  Hào {6 - i}
+                  <b>{x ? "━━━━━━" : "━━　━━"}</b>
+                  {cast?.moving.includes(6 - i) ? "Động" : ""}
+                </div>
+              ))}
+              {cast?.changed && cast.moving.length > 0 && (
+                <p>
+                  Quẻ biến · {cast.changed.name}.{" "}
+                  {advice[cast.changed.number - 1]}.
+                </p>
+              )}
+            </>
+          )}
+        </>
+      )}
+      <p>
+        Gợi ý tự suy ngẫm theo biểu tượng. Bạn có thể hỏi AI về kết quả vừa xem.
+      </p>
+    </>
+  );
+}

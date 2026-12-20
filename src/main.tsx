@@ -1,0 +1,475 @@
+import { useEffect, useState, useMemo } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  BookOpen,
+  Sun,
+  Moon,
+  CalendarDays,
+  UsersRound,
+  Orbit,
+  Compass,
+  Flower2,
+  HeartHandshake,
+  BriefcaseBusiness,
+  Hash,
+  ScrollText,
+  Layers,
+  BookType,
+  Sparkles,
+  ArrowLeft,
+  ChevronRight,
+  GalleryVerticalEnd,
+  LayoutGrid,
+  Save,
+  Share2,
+  FileDown,
+  X,
+  Clock,
+  Stars,
+  History,
+  Menu,
+} from "lucide-react";
+import {
+  analyze,
+  valid,
+  calendar,
+  facts,
+  initial,
+  sample,
+  today,
+  vn,
+  type Person,
+} from "./engine";
+import { Birth, Wheel } from "./Widget";
+import { Almanac, Personal, Match, Oracle, Palaces, DateChoice } from "./Views";
+import { Assistant, Profiles, exportChart, readList, native } from "./services";
+import "@fontsource/lora/latin-500.css";
+import "@fontsource/lora/vietnamese-500.css";
+import "@fontsource/be-vietnam-pro/latin-400.css";
+import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/latin-600.css";
+import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+import "./theme.css";
+const tools = [
+  ["tuvi", "Lá số Tử Vi", "12 cung và chính tinh", Orbit],
+  ["battu", "Bát Tự", "Tứ trụ và ngũ hành", Layers],
+  ["menh", "Cung mệnh", "Nạp âm và cung phi", Flower2],
+  ["han", "Vận hạn", "Đại hạn và lưu niên", History],
+  ["phongthuy", "Phong thủy", "Bát Trạch và hướng nhà", Compass],
+  ["hop", "Tình duyên", "So sánh hai lá số", HeartHandshake],
+  ["nghe", "Sự nghiệp", "Công việc và tài vận", BriefcaseBusiness],
+  ["lich", "Lịch vạn niên", "Ngày âm và giờ hoàng đạo", CalendarDays],
+  ["so", "Thần số học", "Đường đời và sứ mệnh", Hash],
+  ["dich", "Kinh Dịch", "Gieo và tra 64 quẻ", ScrollText],
+  ["sao", "Bản đồ sao", "Hoàng đạo và cung Mọc", Stars],
+  ["tarot", "Tarot", "Trải bài ba lá", GalleryVerticalEnd],
+  ["ten", "Đặt tên", "Xem nghĩa và gợi ý tên", BookType],
+  ["ai", "Hỏi AI", "Trò chuyện về lá số", Sparkles],
+  ["hoso", "Hồ sơ", "Lưu và đồng bộ", UsersRound],
+] as const;
+const routes = ["home", "khampha", "new", "privacy", ...tools.map((x) => x[0])];
+const route = () =>
+  routes.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+function read() {
+  try {
+    return readList(JSON.parse(localStorage.getItem("profiles") || "[]"));
+  } catch {
+    return [];
+  }
+}
+function App() {
+  const [page, P] = useState(route),
+    [person, A] = useState<Person>(),
+    [day, D] = useState(today),
+    [list, L] = useState(read),
+    [light, S] = useState(localStorage.getItem("theme") === "light"),
+    [menu, M] = useState(false),
+    [help, H] = useState<string | null>(null),
+    [info, T] = useState("");
+  const current = tools.find((x) => x[0] === page),
+    personal =
+      !!current && !["lich", "tarot", "dich", "ai", "hoso"].includes(page),
+    d = useMemo(
+      () => person && analyze(person, day < person.date ? today() : day),
+      [person, day],
+    );
+  const now = today(),
+    { l } = calendar(now);
+  function go(id: string) {
+    M(false);
+    T("");
+    H(null);
+    if (page !== id) location.hash = id;
+    window.scrollTo(0, 0);
+  }
+  useEffect(() => {
+    const change = () => {
+      P(route());
+      M(false);
+      H(null);
+      T("");
+      window.scrollTo(0, 0);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        M(false);
+        H(null);
+      }
+    };
+    window.addEventListener("hashchange", change);
+    window.addEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("keydown", esc);
+    };
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("light", light);
+    localStorage.setItem("theme", light ? "light" : "dark");
+  }, [light]);
+  useEffect(() => {
+    if (native)
+      import("@capacitor/app").then(({ App }) =>
+        App.addListener("backButton", ({ canGoBack }) => {
+          if (document.querySelector(".drawer")) H(null);
+          else if (canGoBack) history.back();
+          else App.minimizeApp();
+        }),
+      );
+  }, []);
+  function update(v: Person[]) {
+    localStorage.setItem("profiles", JSON.stringify(readList(v)));
+    L(v);
+  }
+  function submit(p: Person, where = "tuvi") {
+    analyze(p);
+    A(p);
+    D(today());
+    go(where);
+    if (native)
+      import("@capacitor/haptics")
+        .then((m) => m.Haptics.selectionChanged())
+        .catch(() => {});
+  }
+  function save() {
+    if (person) {
+      if (list.length >= 80)
+        return T("Đã có 80 hồ sơ. Hãy xóa hồ sơ cũ trước.");
+      update([
+        person,
+        ...list.filter((x) => JSON.stringify(person) !== JSON.stringify(x)),
+      ]);
+      T("Đã lưu vào Hồ sơ trên máy.");
+    }
+  }
+  function ai() {
+    const ctx =
+      document.querySelector<HTMLElement>(".context")?.innerText || "";
+    H(
+      (personal && d ? facts(d) + "\n" : "") +
+        (page === "tuvi"
+          ? document.querySelector(".context > h2")?.textContent || ""
+          : ctx
+        ).slice(0, 3000),
+    );
+  }
+  const home = page === "home",
+    catalog = page === "khampha",
+    newP = page === "new";
+  const grid = (
+    <div className="grid">
+      {tools.map(([id, title, desc, Icon], i) => (
+        <button className="tile" key={id} onClick={() => go(id)}>
+          <i>
+            <Icon />
+          </i>
+          <span>
+            {title}
+            <small>{desc}</small>
+          </span>
+          <ChevronRight />
+        </button>
+      ))}
+    </div>
+  );
+  return (
+    <>
+      <header>
+        <div className="wrap bar">
+          <button className="brand" onClick={() => go("home")}>
+            <Wheel mini />
+            Mệnh Đồ
+          </button>
+          <nav className={menu ? "open" : ""}>
+            {[
+              ["home", "Trang chủ"],
+              ["khampha", "Khám phá"],
+              ["lich", "Lịch Việt"],
+              ["hoso", "Hồ sơ"],
+            ].map(([id, title]) => (
+              <button
+                key={id}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => go(id)}
+              >
+                {title}
+              </button>
+            ))}
+          </nav>
+          <div className="actions">
+            <button
+              className="plain"
+              aria-label={light ? "Giao diện tối" : "Giao diện sáng"}
+              onClick={() => S(!light)}
+            >
+              {light ? <Moon /> : <Sun />}
+            </button>
+            <button className="ask" onClick={() => go("ai")}>
+              <Sparkles />
+              Hỏi AI
+            </button>
+            <button
+              className="plain burger"
+              aria-expanded={menu}
+              aria-label="Menu"
+              onClick={() => M(!menu)}
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+      </header>
+      {home ? (
+        <main>
+          <div className="hero">
+            <div className="wrap scene">
+              <div className="art">
+                <Wheel />
+              </div>
+              <div className="intro">
+                <button className="today" onClick={() => go("lich")}>
+                  <Moon />
+                  {l.day} tháng {l.month}
+                  {l.leap ? " nhuận" : ""} năm {l.yearName} <span>·</span>{" "}
+                  {vn(now)}
+                </button>
+                <h1>Lập lá số Tử Vi</h1>
+                <p>Khám phá 12 cung, bản mệnh và vận hạn của bạn.</p>
+                <Birth
+                  key={JSON.stringify(person)}
+                  start={person || initial}
+                  submit={(p) => submit(p)}
+                  extra={
+                    <button
+                      type="button"
+                      className="sample"
+                      onClick={() => submit(sample)}
+                    >
+                      <BookOpen />
+                      Xem lá số mẫu
+                    </button>
+                  }
+                />
+              </div>
+            </div>
+          </div>
+          <section className="wrap explore">
+            <div className="bar">
+              <h2>Khám phá Mệnh Đồ</h2>
+              <button className="plain" onClick={() => go("khampha")}>
+                Tất cả công cụ <LayoutGrid />
+              </button>
+            </div>
+            {grid}
+          </section>
+        </main>
+      ) : (
+        <main className="inside">
+          <div className={"wrap " + (catalog ? "" : "sheet")}>
+            <button
+              className="plain"
+              onClick={() => go(catalog ? "home" : "khampha")}
+            >
+              <ArrowLeft />
+              {catalog ? "Trang chủ" : "Khám phá"}
+            </button>
+            <h1>
+              {current?.[1] ||
+                (newP
+                  ? "Thông tin ngày sinh"
+                  : catalog
+                    ? "Tất cả công cụ"
+                    : "Quyền riêng tư")}
+            </h1>
+            {catalog ? (
+              grid
+            ) : page === "privacy" ? (
+              <>
+                <p>
+                  Mệnh Đồ do yuDDuc phát triển. Dữ liệu hồ sơ chỉ được lưu khi
+                  chọn Lưu. Bản trên máy nằm trong bộ nhớ trình duyệt hoặc ứng
+                  dụng và có thể được xóa từ Hồ sơ. Đăng xuất không xóa bản trên
+                  máy.
+                </p>
+                <p>
+                  Đồng bộ thủ công lưu tệp hồ sơ riêng trên ChatGPT Sites theo
+                  mã tài khoản. Dùng nút xóa bản trên cloud để xóa tệp đó. Mã
+                  ghép cấp quyền đồng bộ trong 10 phút. Không chia sẻ mã.
+                </p>
+                <p>
+                  API chỉ nhận nội dung bạn chủ động gửi, qua kết nối trực tiếp
+                  tới nhà cung cấp đã chọn. ChatGPT nhận nội dung bạn dán hoặc
+                  thông tin bạn cung cấp khi gọi plugin. Không có quảng cáo hoặc
+                  SDK theo dõi. Không gửi dữ liệu người khác khi chưa được đồng
+                  ý.
+                </p>
+                <a href="/notices.txt">Giấy phép và nguồn dữ liệu</a>
+              </>
+            ) : page === "hoso" ? (
+              <Profiles
+                list={list}
+                update={update}
+                choose={(p) => submit(p)}
+                add={() => {
+                  A(undefined);
+                  go("new");
+                }}
+              />
+            ) : page === "ai" ? (
+              <Assistant context={d ? facts(d) : ""} />
+            ) : newP || (personal && !d) ? (
+              <>
+                <p>
+                  Nhập thông tin để xem {newP ? "lá số" : current?.[1]} hoặc
+                  chọn một hồ sơ đã lưu.
+                </p>
+                <Birth
+                  start={person || initial}
+                  submit={(p) => submit(p, newP ? "tuvi" : page)}
+                />
+                <div className="chips">
+                  {list.map((p, i) => (
+                    <button
+                      key={i}
+                      onClick={() => submit(p, newP ? "tuvi" : page)}
+                    >
+                      {p.name} {vn(p.date)}
+                    </button>
+                  ))}
+                  <button onClick={() => submit(sample, newP ? "tuvi" : page)}>
+                    Xem mẫu
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                {personal && d && (
+                  <>
+                    <div className="bar">
+                      <strong>
+                        {person?.name || "Cá nhân"} · {vn(d.p.date)} ·{" "}
+                        {d.p.time}
+                      </strong>
+                      <button className="plain" onClick={() => go("new")}>
+                        Sửa
+                      </button>
+                    </div>
+                    <div className="chips">
+                      <button onClick={save}>
+                        <Save />
+                        Lưu
+                      </button>
+                      {[false, true].map((pdf) => (
+                        <button
+                          key={String(pdf)}
+                          onClick={() =>
+                            exportChart(d, pdf).catch((e) => {
+                              if (e.name !== "AbortError")
+                                T(
+                                  "Không xuất được lá số. Hãy thử trình duyệt khác.",
+                                );
+                            })
+                          }
+                        >
+                          {pdf ? <FileDown /> : <Share2 />}
+                          {pdf ? "PDF lá số" : "Ảnh lá số"}
+                        </button>
+                      ))}
+                      <button onClick={ai}>
+                        <Sparkles />
+                        Hỏi AI
+                      </button>
+                    </div>
+                    <p role="status">{info}</p>
+                    <select
+                      aria-label="Chuyển công cụ"
+                      value={page}
+                      onChange={(e) => go(e.target.value)}
+                    >
+                      {tools.map(([id, t]) => (
+                        <option key={id} value={id}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                    {["han", "so"].includes(page) && (
+                      <DateChoice day={d.day} min={d.p.date} set={D} />
+                    )}
+                  </>
+                )}
+                <div className="context" key={page + JSON.stringify(person)}>
+                  {page === "lich" ? (
+                    <Almanac day={day} set={D} />
+                  ) : page === "tarot" || page === "dich" ? (
+                    <Oracle tarot={page === "tarot"} />
+                  ) : (
+                    d &&
+                    (page === "tuvi" ? (
+                      <Palaces d={d} />
+                    ) : page === "hop" ? (
+                      <Match a={d} list={list} />
+                    ) : (
+                      <Personal id={page} d={d} />
+                    ))
+                  )}
+                </div>
+                <button className="ask" onClick={ai}>
+                  <Sparkles />
+                  Hỏi AI về kết quả
+                </button>
+              </>
+            )}
+          </div>
+        </main>
+      )}
+      <footer className="wrap">
+        <small>Mệnh Đồ · Nội dung tham khảo văn hóa và tự suy ngẫm.</small>
+        <button className="plain" onClick={() => go("privacy")}>
+          Quyền riêng tư và giấy phép
+        </button>
+      </footer>
+      {help !== null && (
+        <div className="overlay" onClick={() => H(null)}>
+          <section
+            className="drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Hỏi AI"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bar">
+              <h2>Hỏi AI</h2>
+              <button aria-label="Đóng" onClick={() => H(null)}>
+                <X />
+              </button>
+            </div>
+            <Assistant context={help} />
+          </section>
+        </div>
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
+if (import.meta.env.PROD && !native && "serviceWorker" in navigator)
+  navigator.serviceWorker.register("/sw.js").catch(() => {});

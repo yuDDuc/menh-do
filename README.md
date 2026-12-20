@@ -1,0 +1,34 @@
+# Mệnh Đồ
+
+Ứng dụng tiếng Việt cho web, Android và iOS. Phần tính toán chạy trên thiết bị. Chọn **Xem lá số mẫu** để thử mà không cần cung cấp ngày sinh.
+
+## Chức năng
+
+- Tử Vi Đẩu Số với bàn 12 cung thu gọn và mở rộng, 14 chính tinh, phụ tinh, Tuần Triệt, Tứ Hóa và cách cục. Chọn từng cung để xem tam hợp, đối cung và diễn giải. Xuất lá số PNG, PDF.
+- Đại hạn, tiểu hạn, sao lưu, tháng và ngày. Mệnh nạp âm, cung phi, Bát Trạch, hướng, màu sắc và vật phẩm gợi ý.
+- Bát Tự, nhật chủ, tàng can, đại vận, ngũ hành, so sánh hai người, công việc và tài vận.
+- Lịch âm Việt Nam, giờ hoàng đạo, bản đồ sao nhiệt đới, thần số học, gợi ý tên, 64 quẻ và Tarot 78 lá.
+- Hồ sơ trên máy, đồng bộ bản sao thủ công qua ChatGPT Sites, hỏi AI theo dữ liệu đang xem. Đọc chính sách trong mục Quyền riêng tư ở chân trang.
+
+## Chạy dự án
+
+Dùng Node.js 24 và npm. Cài bằng `npm ci`, chạy `npm run dev` hoặc `npm run build` rồi `npm run preview`. Bản tĩnh ở dist/client hoạt động độc lập, có bộ nhớ đệm ngoại tuyến sau lần tải đầu. Đăng nhập, ghép máy, đồng bộ và MCP cần Worker chạy trên Sites. Máy chủ preview tĩnh không có các dịch vụ này.
+
+- `npm test` kiểm thử dữ liệu lịch, lá số, chiêm tinh, các API mô phỏng và MCP.
+- `node scripts/qa.mjs` sau build kiểm tra giao diện bằng Edge trên Windows hoặc Chromium của Playwright trên hệ khác. Ảnh kiểm tra nằm trong test-results.
+- `npm run mobile` tạo bản web, Worker và đồng bộ Capacitor. Mở dự án bằng `npx cap open android` hoặc `npx cap open ios`. Xem [hướng dẫn phát hành](RELEASE.md).
+- `node scripts/art.mjs` tạo lại biểu tượng native và màn hình khởi động từ public/mark.svg.
+
+## Dịch vụ và quyền riêng tư
+
+ChatGPT cá nhân dùng cách xem trước, sao chép và dán vào hội thoại. Sau khi kết nối plugin Sites, ChatGPT có thể gọi công cụ chỉ đọc lap_la_so qua POST /mcp. Bốn chế độ API trực tiếp cần khóa của chính người dùng và có phí theo nhà cung cấp. Khóa chỉ giữ trong bộ nhớ trong lúc mở màn hình hỏi đáp. Có thể sửa tên model nếu tài khoản không có quyền dùng model mặc định. Không đặt khóa chung vào frontend.
+
+Nếu tự triển khai, thay host trong src/services.tsx bằng URL của bạn trước khi build mobile. Khai báo .openai/hosting.json với project_id của Site mới, r2 đặt là BUCKET và capabilities gồm mcp. Chỉ triển khai phần đồng bộ sau lớp xác thực Sites đặt và bảo vệ header oai-authenticated-user-id. Không tin header do người dùng tự nhập khi đưa Worker lên máy chủ khác. Bản sao hồ sơ là tệp JSON riêng theo người dùng. Mã ghép cấp quyền trong 10 phút. Không dùng tài khoản chung cho dữ liệu cá nhân.
+
+## Cơ sở và giới hạn
+
+Ngày sinh từ 1901, giờ UTC+7 cố định. Tọa độ dùng cho cung Mọc. Ngày 23 giờ theo quy ước của thư viện. Nhật hạn đếm thuận từ cung tháng. Cách gợi ý dụng thần, hỷ thần chỉ đếm tám chữ, chưa xét đầy đủ mùa hoặc cách cục. Phần tên đối chiếu nghĩa trong 30 tên mẫu. Nội dung mang tính tham khảo văn hóa, không phải dự báo đã được kiểm chứng.
+
+Mã nguồn Mệnh Đồ theo [MIT](LICENSE). Thư viện [Nhật Nguyệt](https://github.com/Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology) 0.4.0 và [Astronomy Engine](https://github.com/cosinekitty/astronomy) dùng MIT. Dữ liệu tham chiếu và phân đoạn cổ văn © [Nhật Nguyệt](https://nhatnguyet.org), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), được chọn và trình bày lại. Không nhập các bộ readings hoặc knowledge giới hạn phi thương mại. Lora và Be Vietnam Pro theo OFL. Giữ notices.txt sinh khi build cùng bản phân phối. Tranh nền tạo cho Mệnh Đồ bằng OpenAI.
+
+Bảng màu gốc dùng xanh vực sâu #050F24, xanh đại dương #103A68, lam tinh vân #58C9E9, vàng trăng #F3D596 và trắng sương #EEF5FF.
