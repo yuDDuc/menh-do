@@ -1,0 +1,44 @@
+name: Android WebView verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/app/src/androidTest/**"
+      - ".github/workflows/android-input.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vietnamese:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Prepare Android 15 emulator
+        run: |
+          if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          sdkmanager "emulator" "system-images;android-35;google_apis;x86_64" > /dev/null
+          echo no | avdmanager create avd -n menhdo -k "system-images;android-35;google_apis;x86_64"
+          "$ANDROID_HOME/emulator/emulator" -avd menhdo -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 180 adb wait-for-device || { tail -50 "$RUNNER_TEMP/emulator.log"; exit 1; }
+      - run: npm ci && npm run mobile
+      - name: Verify Vietnamese composition and chart clipboard in the app
+        working-directory: android
+        run: |
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb shell input keyevent 82
+          bash gradlew :app:connectedDebugAndroidTest --no-daemon --console=plain
+      - if: always()
+        run: |
+          find android/app/build/outputs/androidTest-results -name '*.xml' -exec head -c 3200 {} \; || true
+          adb emu kill || true

@@ -2,6 +2,10 @@ name: Mệnh Đồ mobile
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'android/app/src/androidTest/**'
+      - '.github/workflows/android-input.yml'
+      - '.github/workflows/mobile.yml'
   workflow_dispatch:
 permissions:
   contents: read
