@@ -1,3 +1,4 @@
+import { timeLayers, periodReading } from "./periods";
 import { Reading } from "./Reading";
 import { palace, spread, roles } from "./interpret";
 import waite from "./waite.json";
@@ -269,13 +270,13 @@ export function Personal({ id, d }: { id: string; d: Data }) {
         : heading >= x.from && heading < x.to,
     )!;
   if (id === "han") {
-    const a = toLunar(day, vi),
+    const a = d.viewLunar,
       month = l.months[a.month - 1],
       daily = z.palaces[(month.index + a.day - 1) % 12];
     return (
       <>
         <h2>
-          {l.yearPillar} · {l.age} tuổi mụ
+          {l.yearPillar} ({l.year}) · {l.age} tuổi mụ
         </h2>
         <Pairs
           items={[
@@ -291,36 +292,25 @@ export function Personal({ id, d }: { id: string; d: Data }) {
             ],
             ["Tiểu hạn", l.minorLimit.palace],
             ["Lưu niên", l.yearPalace.palace],
-            ["Tháng " + a.month + " âm", month.palace],
+            [
+              "Tháng " + a.month + (a.leap ? " nhuận" : "") + " âm",
+              month.palace,
+            ],
             ["Ngày " + a.day + " âm", daily.name],
           ]}
         />
         <small>
-          Nhật hạn đếm thuận từ cung tháng, mùng một ở chính cung đó. Tháng
-          nhuận dùng cùng số tháng.
+          Năm hạn đổi vào Tết âm lịch. Nhật hạn đếm thuận từ cung tháng, mùng
+          một ở chính cung đó. Tháng nhuận dùng cùng số tháng.
         </small>
-        <details>
-          <summary>Luận tiểu hạn · {l.minorLimit.palace}</summary>
-          <Reading d={d} rows={palace(d, l.minorLimit.index)} />
-        </details>
-        <details>
-          <summary>
-            Luận tháng {a.month} · {month.palace}
-          </summary>
-          <Reading d={d} rows={palace(d, month.index)} />
-        </details>
-        {l.decade && (
-          <details>
-            <summary>Luận đại hạn · {l.decade.palace}</summary>
-            <Reading
-              d={d}
-              rows={palace(
-                d,
-                z.palaces.findIndex((c) => c.name === l.decade?.palace),
-              )}
-            />
+        {timeLayers(d).map((layer) => (
+          <details key={layer.key}>
+            <summary>
+              Luận {layer.label} · {z.palaces[layer.index].name}
+            </summary>
+            <Reading rows={periodReading(d, layer.key)} d={d} compact />
           </details>
-        )}
+        ))}
         <h3>Tứ Hóa lưu niên</h3>
         <Pairs
           items={l.transformations.map((x) => [
@@ -834,9 +824,11 @@ export function Oracle({ tarot }: { tarot: boolean }) {
                   <strong>{v}</strong>
                   {c && (
                     <p>
-                      {c.reverse
-                        ? "Ngược · " + (meta?.down || "Chưa đủ căn cứ")
-                        : "Xuôi · " + meta?.up}
+                      {!meta?.verified || meta.system !== "Waite"
+                        ? "Chưa đủ căn cứ"
+                        : c.reverse
+                          ? "Ngược · " + (meta?.down || "Chưa đủ căn cứ")
+                          : "Xuôi · " + meta?.up}
                     </p>
                   )}
                 </article>

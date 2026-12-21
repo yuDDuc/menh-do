@@ -6,9 +6,11 @@ import type { Data } from "./engine";
 export function Reading({
   rows,
   d,
+  compact = false,
 }: {
   rows: ReturnType<typeof infer>;
   d?: Data;
+  compact?: boolean;
 }) {
   const [level, L] = useState(1);
   const parts = [
@@ -18,6 +20,7 @@ export function Reading({
     "Hoàn cảnh",
     "Điều cần nhìn lại",
     "Bước tiếp theo",
+    "Theo chủ đề",
     "Liên kết",
     "Cách cục",
     "Bổ trợ và cản trở",
@@ -75,7 +78,7 @@ export function Reading({
           </section>
         );
       })}
-      {d && (
+      {d && !compact && (
         <details>
           <summary>Tổng hợp 12 cung theo chủ đề</summary>
           {d.z.palaces.map((c) => (
@@ -108,7 +111,7 @@ export function Reading({
           Waite (1910), phần III, mục 2–5.{" "}
           {rows.some((r) => r.rule.type === "Liên kết")
             ? ""
-            : "Chưa có tổ hợp lặp đủ điều kiện để luận riêng. "}
+            : "Chưa có tổ hợp đủ điều kiện để luận riêng. "}
           Không tự gán nguyên tố, cát hung hay thời điểm ứng nghiệm. Câu hỏi
           chiêm nghiệm dựa vào vai trò từng vị trí.
         </p>

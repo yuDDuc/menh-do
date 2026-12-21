@@ -90,7 +90,7 @@ export async function mcp(req: Request) {
     return answer({
       protocolVersion: "2025-06-18",
       capabilities: caps,
-      serverInfo: { name: "menh-do", version: "1.3.0" },
+      serverInfo: { name: "menh-do", version: "1.4.0" },
     });
   if (method === "notifications/initialized")
     return new Response(null, { status: 202 });

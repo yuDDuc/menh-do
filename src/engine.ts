@@ -156,7 +156,7 @@ export function sky(p: Person) {
 }
 export function analyze(p: Person, day = today()) {
   if (!valid(p)) throw Error("Kiểm tra ngày, giờ và nơi sinh.");
-  const viewYear = Number(day.slice(0, 4)),
+  const viewLunar=toLunar(day,vi),viewYear=viewLunar.year,
     o = { date: p.date, time: p.time, gender: p.gender, ...vi };
   const z = castZiWei({ ...o, name: p.name, viewYear }),
     bz = castBaZi(o),
@@ -211,6 +211,7 @@ export function analyze(p: Person, day = today()) {
     helpful,
     second,
     luck,
+    viewLunar,
     patterns,
     astro,
     p,
@@ -258,7 +259,7 @@ export function compare(a: Data, b: Data) {
   ];
 }
 export function facts(d: Data) {
-  const { z, bz, nap, num, g, p, day, astro, luck, patterns } = d;
+  const { z, num, g, p, astro, patterns } = d;
   return [
     "Cục " + z.bureau.name,
     ...z.palaces.map((c) =>

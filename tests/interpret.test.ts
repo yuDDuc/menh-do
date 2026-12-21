@@ -85,13 +85,21 @@ test("Waite deck, positions, direction and repeated ranks", () => {
   assert(read(22, 36).some((x) => x.rule.id === "W.repeat"));
   assert(!read(22, 36, true).some((x) => x.rule.id === "W.repeat"));
   assert.notDeepEqual(read(22, 36), read(36, 22));
-  assert(read(22, 37, true).some((x) => x.status === "Ngoại lệ"));
+  assert(
+    read(22, 37, true).some(
+      (x) =>
+        x.rule.id === "W.at1" &&
+        x.rule.source.includes("III.4") &&
+        x.text.includes("đam mê"),
+    ),
+  );
   for (let i = 0; i < 78; i++)
     assert(
       read(i === 0 ? 1 : 0, i, true).some(
         (x) =>
           x.rule.id === "W.at1" &&
-          (x.status === "Ngoại lệ" || x.text.includes(waite.cards[i].down)),
+          x.status !== "Ngoại lệ" &&
+          x.text.includes(waite.cards[i].down),
       ),
     );
 });

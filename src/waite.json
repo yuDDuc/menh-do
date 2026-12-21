@@ -1,5 +1,5 @@
 {
-  "version": "1910.1",
+  "version": "1910.2",
   "source": "A. E. Waite · The Pictorial Key to the Tarot (1910)",
   "cards": [
     {
@@ -10,7 +10,16 @@
       "up": "bốc đồng",
       "down": "sơ suất",
       "symbol": "vách núi",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "bốc đồng",
+        "sơ suất"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-1",
@@ -20,7 +29,16 @@
       "up": "khéo léo",
       "down": "mất uy tín",
       "symbol": "bàn dụng cụ",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "khéo léo",
+        "mất uy tín"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-2",
@@ -30,7 +48,16 @@
       "up": "bí mật",
       "down": "tự phụ",
       "symbol": "cuộn sách",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "bí mật",
+        "tự phụ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-3",
@@ -40,7 +67,16 @@
       "up": "sáng kiến",
       "down": "sáng tỏ",
       "symbol": "đồng lúa",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "sáng kiến",
+        "sáng tỏ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-4",
@@ -50,7 +86,16 @@
       "up": "ổn định",
       "down": "lòng trắc ẩn",
       "symbol": "ngai đá",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "ổn định",
+        "lòng trắc ẩn"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-5",
@@ -60,7 +105,16 @@
       "up": "liên minh",
       "down": "đồng thuận",
       "symbol": "hai chìa khóa",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "liên minh",
+        "đồng thuận"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-6",
@@ -70,7 +124,16 @@
       "up": "gắn bó",
       "down": "dự định thiếu vững vàng",
       "symbol": "thiên thần",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "gắn bó",
+        "dự định thiếu vững vàng"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-7",
@@ -80,7 +143,16 @@
       "up": "chiến thắng",
       "down": "tranh chấp",
       "symbol": "đôi nhân sư",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "chiến thắng",
+        "tranh chấp"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-8",
@@ -90,7 +162,16 @@
       "up": "can đảm",
       "down": "lạm quyền",
       "symbol": "sư tử",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "can đảm",
+        "lạm quyền"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-9",
@@ -100,7 +181,16 @@
       "up": "thận trọng",
       "down": "che giấu",
       "symbol": "đèn lồng",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "thận trọng",
+        "che giấu"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-10",
@@ -110,7 +200,16 @@
       "up": "vận may",
       "down": "dư thừa",
       "symbol": "bánh xe",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "vận may",
+        "dư thừa"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-11",
@@ -120,7 +219,16 @@
       "up": "công bằng",
       "down": "rắc rối pháp lý",
       "symbol": "cán cân",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "công bằng",
+        "rắc rối pháp lý"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-12",
@@ -130,7 +238,16 @@
       "up": "hy sinh",
       "down": "tư lợi",
       "symbol": "tư thế treo",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "hy sinh",
+        "tư lợi"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-13",
@@ -140,7 +257,16 @@
       "up": "kết thúc",
       "down": "trì trệ",
       "symbol": "cờ đen",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "kết thúc",
+        "trì trệ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-14",
@@ -150,7 +276,16 @@
       "up": "điều độ",
       "down": "xung đột lợi ích",
       "symbol": "hai cốc",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "điều độ",
+        "xung đột lợi ích"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-15",
@@ -160,7 +295,16 @@
       "up": "nỗ lực quá mức",
       "down": "sự yếu đuối",
       "symbol": "xiềng xích",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "nỗ lực quá mức",
+        "sự yếu đuối"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-16",
@@ -170,7 +314,16 @@
       "up": "nghịch cảnh",
       "down": "sự giam hãm",
       "symbol": "tia sét",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "nghịch cảnh",
+        "sự giam hãm"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-17",
@@ -180,7 +333,16 @@
       "up": "hy vọng hoặc thiếu thốn",
       "down": "kiêu ngạo",
       "symbol": "ngôi sao",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "hy vọng hoặc thiếu thốn",
+        "kiêu ngạo"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-18",
@@ -190,7 +352,16 @@
       "up": "điều bị che khuất",
       "down": "bất ổn",
       "symbol": "hai tháp",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "điều bị che khuất",
+        "bất ổn"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-19",
@@ -200,7 +371,16 @@
       "up": "mãn nguyện",
       "down": "niềm vui giảm bớt",
       "symbol": "hướng dương",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "mãn nguyện",
+        "niềm vui giảm bớt"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-20",
@@ -210,7 +390,16 @@
       "up": "đổi mới",
       "down": "do dự",
       "symbol": "tiếng kèn",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "đổi mới",
+        "do dự"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W0-21",
@@ -220,7 +409,16 @@
       "up": "thành công",
       "down": "đứng yên",
       "symbol": "vòng lá",
-      "section": "III.3"
+      "section": "III.3",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.3",
+      "keywords": [
+        "thành công",
+        "đứng yên"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-0",
@@ -230,7 +428,16 @@
       "up": "khởi sự",
       "down": "sa sút",
       "symbol": "chồi non",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "khởi sự",
+        "sa sút"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-1",
@@ -240,7 +447,16 @@
       "up": "sở hữu đi cùng bất an",
       "down": "bất ngờ",
       "symbol": "quả địa cầu",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "sở hữu đi cùng bất an",
+        "bất ngờ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-2",
@@ -250,7 +466,16 @@
       "up": "mở rộng giao thương",
       "down": "hết trở ngại",
       "symbol": "đoàn thuyền",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "mở rộng giao thương",
+        "hết trở ngại"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-3",
@@ -260,7 +485,16 @@
       "up": "hòa hợp",
       "down": "hòa hợp",
       "symbol": "vòng hoa",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "hòa hợp",
+        "hòa hợp"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-4",
@@ -270,7 +504,16 @@
       "up": "cạnh tranh",
       "down": "tranh chấp",
       "symbol": "gậy giao nhau",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "cạnh tranh",
+        "tranh chấp"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-5",
@@ -280,7 +523,16 @@
       "up": "thắng lợi",
       "down": "lo sợ",
       "symbol": "vòng nguyệt quế",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "thắng lợi",
+        "lo sợ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-6",
@@ -290,7 +542,16 @@
       "up": "giữ vững lập trường",
       "down": "lưỡng lự",
       "symbol": "đồi cao",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "giữ vững lập trường",
+        "lưỡng lự"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-7",
@@ -300,7 +561,16 @@
       "up": "tiến nhanh",
       "down": "bất hòa",
       "symbol": "gậy bay",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "tiến nhanh",
+        "bất hòa"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-8",
@@ -310,7 +580,16 @@
       "up": "sức chống đỡ",
       "down": "trở lực",
       "symbol": "băng đầu",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "sức chống đỡ",
+        "trở lực"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-9",
@@ -320,7 +599,16 @@
       "up": "gánh nặng",
       "down": "khó khăn",
       "symbol": "bó gậy",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "gánh nặng",
+        "khó khăn"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-10",
@@ -330,7 +618,16 @@
       "up": "tin tức",
       "down": "tin bất lợi",
       "symbol": "gậy dựng",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "tin tức",
+        "tin bất lợi"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-11",
@@ -340,7 +637,16 @@
       "up": "rời đi",
       "down": "gián đoạn",
       "symbol": "ngựa chồm",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "rời đi",
+        "gián đoạn"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-12",
@@ -350,7 +656,16 @@
       "up": "thân thiện",
       "down": "tiết kiệm",
       "symbol": "mèo đen",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "thân thiện",
+        "tiết kiệm"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W1-13",
@@ -360,7 +675,22 @@
       "up": "trung thực",
       "down": "nghiêm khắc",
       "symbol": "kỳ giông",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "trung thực",
+        "nghiêm khắc"
+      ],
+      "topicNotes": {
+        "up.Tình cảm": {
+          "meaning": "hôn nhân hòa hợp",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W2-0",
@@ -370,7 +700,16 @@
       "up": "niềm vui",
       "down": "thay đổi",
       "symbol": "nước tràn",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "niềm vui",
+        "thay đổi"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W2-1",
@@ -378,9 +717,34 @@
       "rank": 2,
       "element": null,
       "up": "đồng điệu",
-      "down": "",
+      "down": "đam mê",
       "symbol": "hai cốc",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.4",
+      "keywords": [
+        "đồng điệu",
+        "đam mê"
+      ],
+      "topicNotes": {
+        "up.Tài chính": {
+          "meaning": "sự sung túc",
+          "source": "III.4",
+          "verified": true
+        },
+        "up.Công việc": {
+          "meaning": "hợp tác làm ăn thuận lợi",
+          "source": "III.4",
+          "verified": true
+        },
+        "up.Tình cảm": {
+          "meaning": "sự hòa hợp trong tình yêu",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W2-2",
@@ -390,7 +754,16 @@
       "up": "hoàn tất vui vẻ",
       "down": "khẩn trương",
       "symbol": "ba người",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "hoàn tất vui vẻ",
+        "khẩn trương"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W2-3",
@@ -400,7 +773,16 @@
       "up": "chán chường",
       "down": "điều mới",
       "symbol": "cốc được trao",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "chán chường",
+        "điều mới"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W2-4",
@@ -410,7 +792,32 @@
       "up": "mất mát",
       "down": "liên kết mới",
       "symbol": "cốc đổ",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "mất mát",
+        "liên kết mới"
+      ],
+      "topicNotes": {
+        "up.Gia đình": {
+          "meaning": "gia sản và quà tặng",
+          "source": "III.4",
+          "verified": true
+        },
+        "up.Công việc": {
+          "meaning": "thành quả của một dự án",
+          "source": "III.4",
+          "verified": true
+        },
+        "down.Gia đình": {
+          "meaning": "sự trở về của người thân xa cách",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W2-5",
@@ -420,7 +827,22 @@
       "up": "ký ức",
       "down": "đổi mới",
       "symbol": "hoa trong cốc",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "ký ức",
+        "đổi mới"
+      ],
+      "topicNotes": {
+        "up.Gia đình": {
+          "meaning": "ký ức dễ chịu",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W2-6",
@@ -430,7 +852,16 @@
       "up": "ảo ảnh",
       "down": "quyết tâm",
       "symbol": "mây",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "ảo ảnh",
+        "quyết tâm"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W2-7",
@@ -440,7 +871,16 @@
       "up": "rời bỏ",
       "down": "niềm vui lớn",
       "symbol": "đường núi",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "rời bỏ",
+        "niềm vui lớn"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W2-8",
@@ -450,7 +890,22 @@
       "up": "hài lòng",
       "down": "trung thành",
       "symbol": "hàng cốc",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "hài lòng",
+        "trung thành"
+      ],
+      "topicNotes": {
+        "down.Công việc": {
+          "meaning": "công việc kinh doanh thuận lợi",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W2-9",
@@ -460,7 +915,22 @@
       "up": "yên ấm",
       "down": "bất hòa",
       "symbol": "cầu vồng",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "yên ấm",
+        "bất hòa"
+      ],
+      "topicNotes": {
+        "down.Gia đình": {
+          "meaning": "bất đồng đáng kể",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W2-10",
@@ -470,7 +940,16 @@
       "up": "suy ngẫm",
       "down": "quyến luyến",
       "symbol": "con cá",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "suy ngẫm",
+        "quyến luyến"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W2-11",
@@ -480,7 +959,22 @@
       "up": "lời mời",
       "down": "mánh khóe",
       "symbol": "cốc trên tay",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "lời mời",
+        "mánh khóe"
+      ],
+      "topicNotes": {
+        "up.Tài chính": {
+          "meaning": "nguồn tiền bất ngờ qua bạn bè",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W2-12",
@@ -490,7 +984,16 @@
       "up": "tận tâm",
       "down": "khó tin cậy",
       "symbol": "cốc có nắp",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "tận tâm",
+        "khó tin cậy"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W2-13",
@@ -500,7 +1003,22 @@
       "up": "trách nhiệm",
       "down": "hai mặt",
       "symbol": "ngai giữa biển",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "trách nhiệm",
+        "hai mặt"
+      ],
+      "topicNotes": {
+        "down.Tài chính": {
+          "meaning": "mất mát",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W3-0",
@@ -510,7 +1028,16 @@
       "up": "thắng thế",
       "down": "quá đà",
       "symbol": "vương miện",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "thắng thế",
+        "quá đà"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-1",
@@ -520,7 +1047,16 @@
       "up": "cân bằng",
       "down": "giả dối",
       "symbol": "khăn bịt mắt",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "cân bằng",
+        "giả dối"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-2",
@@ -530,7 +1066,16 @@
       "up": "chia cách",
       "down": "rối trí",
       "symbol": "tim xuyên kiếm",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "chia cách",
+        "rối trí"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-3",
@@ -540,7 +1085,16 @@
       "up": "nghỉ lui",
       "down": "quản lý thận trọng",
       "symbol": "tượng nằm",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "nghỉ lui",
+        "quản lý thận trọng"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-4",
@@ -550,7 +1104,22 @@
       "up": "tổn thất",
       "down": "tổn thất",
       "symbol": "kiếm thu lại",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "tổn thất",
+        "tổn thất"
+      ],
+      "topicNotes": {
+        "up.Tài chính": {
+          "meaning": "nguy cơ hao hụt tài sản",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W3-5",
@@ -560,7 +1129,16 @@
       "up": "hành trình",
       "down": "lời thú nhận",
       "symbol": "thuyền",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "hành trình",
+        "lời thú nhận"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-6",
@@ -570,7 +1148,16 @@
       "up": "kế hoạch",
       "down": "lời khuyên",
       "symbol": "lều trại",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "kế hoạch",
+        "lời khuyên"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-7",
@@ -580,7 +1167,16 @@
       "up": "bị ràng buộc",
       "down": "chống đối",
       "symbol": "dây trói",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "bị ràng buộc",
+        "chống đối"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-8",
@@ -590,7 +1186,16 @@
       "up": "thất vọng",
       "down": "nghi ngờ",
       "symbol": "giường ngủ",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "thất vọng",
+        "nghi ngờ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-9",
@@ -600,7 +1205,16 @@
       "up": "đau buồn",
       "down": "lợi thế nhất thời",
       "symbol": "bình minh",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "đau buồn",
+        "lợi thế nhất thời"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-10",
@@ -610,7 +1224,16 @@
       "up": "cảnh giác",
       "down": "bất ngờ",
       "symbol": "gió mạnh",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "cảnh giác",
+        "bất ngờ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-11",
@@ -620,7 +1243,16 @@
       "up": "quả cảm",
       "down": "thiếu thận trọng",
       "symbol": "ngựa phi",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "quả cảm",
+        "thiếu thận trọng"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-12",
@@ -630,7 +1262,16 @@
       "up": "xa cách",
       "down": "thành kiến",
       "symbol": "kiếm dựng",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "xa cách",
+        "thành kiến"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W3-13",
@@ -640,7 +1281,16 @@
       "up": "quyền phán xét",
       "down": "khắc nghiệt",
       "symbol": "ngai bướm",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "quyền phán xét",
+        "khắc nghiệt"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-0",
@@ -650,7 +1300,16 @@
       "up": "sung túc",
       "down": "mặt trái của của cải",
       "symbol": "cổng vườn",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "sung túc",
+        "mặt trái của của cải"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-1",
@@ -660,7 +1319,16 @@
       "up": "vui chơi",
       "down": "gượng vui",
       "symbol": "vòng vô cực",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "vui chơi",
+        "gượng vui"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-2",
@@ -670,7 +1338,16 @@
       "up": "tay nghề",
       "down": "làm việc qua loa",
       "symbol": "mái vòm",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "tay nghề",
+        "làm việc qua loa"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-3",
@@ -680,7 +1357,16 @@
       "up": "giữ của",
       "down": "trì hoãn",
       "symbol": "đồng tiền ôm sát",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "giữ của",
+        "trì hoãn"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-4",
@@ -690,7 +1376,22 @@
       "up": "thiếu thốn",
       "down": "rối ren",
       "symbol": "cửa kính",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "thiếu thốn",
+        "rối ren"
+      ],
+      "topicNotes": {
+        "down.Tình cảm": {
+          "meaning": "trục trặc trong tình yêu",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W4-5",
@@ -700,7 +1401,16 @@
       "up": "quà tặng",
       "down": "ganh tỵ",
       "symbol": "cán cân",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "quà tặng",
+        "ganh tỵ"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-6",
@@ -710,7 +1420,16 @@
       "up": "tiền bạc",
       "down": "lo về tiền",
       "symbol": "giàn cây",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "tiền bạc",
+        "lo về tiền"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-7",
@@ -720,7 +1439,22 @@
       "up": "rèn nghề",
       "down": "hư danh",
       "symbol": "bàn thợ",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "rèn nghề",
+        "hư danh"
+      ],
+      "topicNotes": {
+        "down.Tài chính": {
+          "meaning": "rắc rối liên quan đến cho vay",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W4-8",
@@ -730,7 +1464,16 @@
       "up": "an toàn",
       "down": "lừa dối",
       "symbol": "chim ưng",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "an toàn",
+        "lừa dối"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-9",
@@ -740,7 +1483,22 @@
       "up": "gia sản",
       "down": "mất mát",
       "symbol": "cổng thành",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "gia sản",
+        "mất mát"
+      ],
+      "topicNotes": {
+        "up.Gia đình": {
+          "meaning": "nhà ở và không gian sinh hoạt",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W4-10",
@@ -750,7 +1508,16 @@
       "up": "học tập",
       "down": "hoang phí",
       "symbol": "đồng tiền nâng cao",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "học tập",
+        "hoang phí"
+      ],
+      "topicNotes": {}
     },
     {
       "id": "W4-11",
@@ -760,7 +1527,22 @@
       "up": "hữu ích",
       "down": "ì ạch",
       "symbol": "ngựa đứng",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "hữu ích",
+        "ì ạch"
+      ],
+      "topicNotes": {
+        "down.Công việc": {
+          "meaning": "tình trạng chưa có việc",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W4-12",
@@ -770,7 +1552,22 @@
       "up": "rộng lượng",
       "down": "nghi ngờ",
       "symbol": "thỏ",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "rộng lượng",
+        "nghi ngờ"
+      ],
+      "topicNotes": {
+        "up.Gia đình": {
+          "meaning": "quà tặng từ họ hàng",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     },
     {
       "id": "W4-13",
@@ -780,7 +1577,27 @@
       "up": "năng lực kinh doanh",
       "down": "yếu đuối",
       "symbol": "ngai đầu bò",
-      "section": "III.2"
+      "section": "III.2",
+      "system": "Waite",
+      "type": "card",
+      "verified": true,
+      "downSection": "III.2",
+      "keywords": [
+        "năng lực kinh doanh",
+        "yếu đuối"
+      ],
+      "topicNotes": {
+        "up.Học tập": {
+          "meaning": "hình ảnh người thầy",
+          "source": "III.4",
+          "verified": true
+        },
+        "up.Công việc": {
+          "meaning": "hình ảnh người làm kinh doanh",
+          "source": "III.4",
+          "verified": true
+        }
+      }
     }
   ],
   "repeats": [

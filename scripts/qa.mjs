@@ -118,6 +118,24 @@ try {
     await page.waitForTimeout(180);
     if (!["privacy", "khampha"].includes(id))
       assert.equal(await page.getByLabel("Chuyển công cụ").inputValue(), id);
+    if (id === "han") {
+      const day = page.getByLabel("Ngày xem", { exact: true });
+      await day.fill("2026-02-16");
+      await page
+        .getByText(/Ất Tỵ \(2025\)/)
+        .first()
+        .waitFor();
+      await page
+        .locator("summary")
+        .filter({ hasText: "Luận Lưu niên" })
+        .click();
+      await page.locator("details[open] .reading").first().waitFor();
+      await day.fill("2026-02-17");
+      await page
+        .getByText(/Bính Ngọ \(2026\)/)
+        .first()
+        .waitFor();
+    }
     if (id === "dich") {
       assert.equal(await page.locator(".hexList button").count(), 64);
       await page.locator(".hexList button").nth(1).click();

@@ -1,5 +1,3 @@
-import { toLunar } from "@nhatnguyet/am-lich";
-import { vi } from "./engine";
 import { infer, type Facts, type Rule } from "./infer";
 import { type Data, relation } from "./engine";
 import { chi, masters, transits } from "./chart";
@@ -165,7 +163,7 @@ export function palace(d: Data, i: number) {
     .filter((pair) => pair.every((s) => onAxis.has(s)))
     .map((pair) => pair.map((s) => s + " ở " + onAxis.get(s)).join(" và "))
     .join(" · ");
-  const lunar = toLunar(d.day, vi);
+  const lunar = d.viewLunar;
   if (lunar.year === l.year && String(lunar.month) === f.month)
     f.thisMonth = "Tháng âm " + lunar.month;
   f.annualHits = annual.map((t) => t.star + " (" + t.type + ")").join(", ");
@@ -231,20 +229,55 @@ export function spread(
     ? tarot.lens[topic as keyof typeof tarot.lens]
     : tarot.lens["Tổng quát"];
   const f: Facts = { topic, period, lens, action };
-  const picks = cards.map((c) => ({
-    ...waite.cards[deck.findIndex((x) => x.name === c.name)],
-    ...c,
-  }));
+  const picks = cards.map((c) => {
+    const meta = waite.cards[deck.findIndex((x) => x.name === c.name)];
+    return { ...meta, name: c.name, reverse: c.reverse };
+  });
+  const extra: Rule[] = [];
   const counts = new Map<string, number>();
   picks.forEach((c, i) => {
     const k = "card" + i,
-      meaning = c.reverse ? c.down : c.up;
+      meaning =
+        c.verified && c.system === "Waite" ? (c.reverse ? c.down : c.up) : "";
     f[k] = c.name + (c.reverse ? " ngược" : " xuôi");
     f[k + "symbol"] = c.symbol;
     f[k + "meaning"] = meaning || "chưa có nghĩa riêng";
     if (!meaning) {
       f.gap = "mục " + c.section + " chưa nêu nghĩa riêng cho " + f[k];
       f[k + "missing"] = f.gap;
+    }
+    if (!meaning) return;
+    const notes: Record<
+      string,
+      { verified: boolean; source: string; meaning: string } | undefined
+    > = c.topicNotes;
+    const note = notes[(c.reverse ? "down." : "up.") + topic];
+    if (note?.verified && note.source && note.meaning) {
+      const key = k + "topic";
+      f[key] = note.meaning;
+      extra.push({
+        id: "W.topic." + c.id + "." + i,
+        system: "Waite",
+        type: "Theo chủ đề",
+        verified: true,
+        source: waite.source + " · " + note.source + " · " + c.id,
+        all: ["at" + i, "topic", k, key],
+        none: [],
+        support: [],
+        obstacles: [],
+        exceptions: [],
+        result: {
+          key: "byTopic" + i,
+          value: c.id,
+          template:
+            roles[i] +
+            " · {" +
+            k +
+            "}. Với chủ đề {topic}, mục bổ sung gợi hình ảnh “{" +
+            key +
+            "}”. Đây là một cách đọc để đối chiếu với hoàn cảnh thực tế.",
+        },
+      });
     }
     const token = c.id + "." + (c.reverse ? "down" : "up");
     f[token] = f["p" + i + "." + token] = f[k];
@@ -264,7 +297,7 @@ export function spread(
       source:
         waite.source +
         " · " +
-        card.section +
+        (card.reverse ? card.downSection : card.section) +
         " · " +
         card.id +
         " / " +
@@ -272,16 +305,24 @@ export function spread(
     };
   });
   for (const c of picks) {
-    if (c.suit === "Ẩn chính") continue;
+    if (!c.verified || c.system !== "Waite" || c.suit === "Ẩn chính") continue;
     const matches = picks
       .map((x, i) =>
-        x.suit !== "Ẩn chính" && x.rank === c.rank && x.reverse === c.reverse
+        x.verified &&
+        x.system === "Waite" &&
+        x.suit !== "Ẩn chính" &&
+        x.rank === c.rank &&
+        x.reverse === c.reverse
           ? i
           : -1,
       )
       .filter((i) => i >= 0);
     const same = picks.filter(
-      (x) => x.suit !== "Ẩn chính" && x.rank === c.rank,
+      (x) =>
+        x.verified &&
+        x.system === "Waite" &&
+        x.suit !== "Ẩn chính" &&
+        x.rank === c.rank,
     );
     if (same.length === 2 && matches.length === 1)
       f.mixed = same.map((x) => x.name).join(", ");
@@ -293,5 +334,5 @@ export function spread(
     f.positions = matches.map((i) => roles[i]).join(" và ");
     f.repeated = matches.map((i) => f["card" + i]).join(", ");
   }
-  return infer("Waite", f, rs);
+  return infer("Waite", f, [...rs, ...extra]);
 }

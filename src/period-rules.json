@@ -1,0 +1,314 @@
+[
+  {
+    "id": "HAN.intro",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Tổng quan",
+    "all": [
+      "period",
+      "place",
+      "topic"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.intro",
+      "value": "intro",
+      "template": "{period} ở cung {place}. Chủ đề để đối chiếu là {topic}."
+    }
+  },
+  {
+    "id": "HAN.natal",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Bản cung",
+    "all": [
+      "place",
+      "natal"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.natal",
+      "value": "natal",
+      "template": "Cung {place} có {natal} trên lá số gốc. Những vị trí này giữ nguyên khi đổi ngày xem."
+    }
+  },
+  {
+    "id": "HAN.borrow",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Bản cung",
+    "all": [
+      "place",
+      "opposite",
+      "borrowed"
+    ],
+    "none": [
+      "natal"
+    ],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.borrow",
+      "value": "borrow",
+      "template": "Cung {place} vô chính diệu. Cần phân biệt chính tinh {borrowed} ở cung đối diện {opposite} với sao tọa thủ."
+    }
+  },
+  {
+    "id": "HAN.time",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Liên kết",
+    "all": [
+      "period.intro",
+      "other"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.time",
+      "value": "time",
+      "template": "Đối chiếu với các lớp khác trong cùng ngày xem — {other}."
+    }
+  },
+  {
+    "id": "HAN.transit",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Thời vận",
+    "all": [
+      "period",
+      "year",
+      "moving"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.transit",
+      "value": "transit",
+      "template": "Trong năm {year}, các sao lưu liên hệ với cung của {period} gồm {moving}."
+    }
+  },
+  {
+    "id": "HAN.four",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Thời vận",
+    "all": [
+      "year",
+      "links"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.four",
+      "value": "four",
+      "template": "Tứ Hóa của năm {year} trong tam phương tứ chính — {links}."
+    }
+  },
+  {
+    "id": "HAN.constant",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Liên kết",
+    "all": [
+      "constantStars",
+      "year"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.constant",
+      "value": "constant",
+      "template": "Hai lớp trùng nhau ở {constantStars}. Sao mang cùng một Hóa trong lá số gốc và năm {year}, không nhân đôi ý nghĩa."
+    }
+  },
+  {
+    "id": "HAN.different",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Liên kết",
+    "all": [
+      "differentStars"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.different",
+      "value": "different",
+      "template": "Cần tách hai lớp trên cùng một sao — {differentStars}. Chúng thuộc các thời điểm khác nhau."
+    }
+  },
+  {
+    "id": "HAN.shared",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Kết luận",
+    "all": [
+      "period.intro",
+      "same",
+      "point"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.shared",
+      "value": "shared",
+      "template": "{same} cùng đi qua {point}. Đây là sự trùng vị trí. Chưa đủ dữ liệu để suy ra một sự kiện."
+    }
+  },
+  {
+    "id": "HAN.distinct",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Kết luận",
+    "all": [
+      "period.intro",
+      "period",
+      "topic",
+      "side"
+    ],
+    "none": [
+      "same"
+    ],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.distinct",
+      "value": "distinct",
+      "template": "Khi xem {period}, hãy đối chiếu {topic} với {side}. Không có lớp hạn khác cùng tọa tại cung đang xét."
+    }
+  },
+  {
+    "id": "HAN.cross",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Bổ trợ và cản trở",
+    "all": [
+      "plus",
+      "minus"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.cross",
+      "value": "cross",
+      "template": "Bản cung có cả nhóm cát tinh ({plus}) và sát tinh ({minus}). Không dùng sao lưu để thay đổi phân loại hai nhóm gốc."
+    }
+  },
+  {
+    "id": "HAN.plus",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Bổ trợ và cản trở",
+    "all": [
+      "plus"
+    ],
+    "none": [
+      "minus"
+    ],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.plus",
+      "value": "plus",
+      "template": "Nhóm cát tinh gốc tại cung này gồm {plus}."
+    }
+  },
+  {
+    "id": "HAN.minus",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Bổ trợ và cản trở",
+    "all": [
+      "minus"
+    ],
+    "none": [
+      "plus"
+    ],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.minus",
+      "value": "minus",
+      "template": "Nhóm sát tinh gốc tại cung này gồm {minus}."
+    }
+  },
+  {
+    "id": "HAN.neutral",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Bổ trợ và cản trở",
+    "all": [
+      "place"
+    ],
+    "none": [
+      "plus",
+      "minus"
+    ],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.neutral",
+      "value": "neutral",
+      "template": "Không có cát tinh hay sát tinh theo hai nhóm được phân loại ở {place}. Chưa đủ căn cứ để xác định thuận hay nghịch."
+    }
+  },
+  {
+    "id": "HAN.block",
+    "system": "NN.period",
+    "verified": true,
+    "type": "Bổ trợ và cản trở",
+    "all": [
+      "barrier"
+    ],
+    "none": [],
+    "support": [],
+    "obstacles": [],
+    "exceptions": [],
+    "source": "Nhật Nguyệt 0.4.0 · yearlyLuck, yearlyStars, decadeLuck / Mệnh Đồ · tháng hạn từ tiểu hạn",
+    "result": {
+      "key": "period.block",
+      "value": "block",
+      "template": "Có {barrier} trên lá số gốc. Không áp dụng một kết luận phá cách chung cho mọi sao."
+    }
+  }
+]
