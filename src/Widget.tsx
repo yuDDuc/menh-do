@@ -1,9 +1,7 @@
 import { Telex } from "./Telex";
 import { useState } from "react";
-import { toSolar, toLunar } from "@nhatnguyet/am-lich";
+import { BirthPicker } from "./BirthPicker";
 import {
-  CalendarDays,
-  Clock3,
   MapPin,
   Sparkles,
   UserRound,
@@ -12,7 +10,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-import { locations, valid, today, type Person, vi, vn } from "./engine";
+import { locations, valid, type Person } from "./engine";
 export function Wheel({ mini = false }: { mini?: boolean }) {
   const id = mini ? "emblem" : "gold";
   const group = (n: number, content: (i: number) => React.ReactNode) =>
@@ -122,36 +120,12 @@ export function Birth({
   extra?: React.ReactNode;
 }) {
   const [p, set] = useState(start),
-    [lunar, L] = useState(false),
-    [leap, J] = useState(false),
     [err, E] = useState(""),
     [more, M] = useState(false);
   const patch = (a: Partial<Person>) => {
     set({ ...p, ...a });
     E("");
   };
-  const [y, m, d] = p.date.split("-").map(Number);
-  const solar = () =>
-    lunar ? toSolar({ year: y, month: m, day: d, leap }).date : p.date;
-  function change(on: boolean) {
-    if (on === lunar) return;
-    try {
-      if (p.date) {
-        if (on) {
-          const l = toLunar(p.date, vi);
-          J(l.leap);
-          patch({
-            date: [l.year, l.month, l.day]
-              .map((n) => String(n).padStart(2, "0"))
-              .join("-"),
-          });
-        } else patch({ date: solar() });
-      }
-      L(on);
-    } catch {
-      E("Ngày âm không hợp lệ. Hãy sửa ngày hoặc tháng nhuận.");
-    }
-  }
   return (
     <form
       className="birth"
@@ -160,7 +134,7 @@ export function Birth({
         try {
           const result = {
             ...p,
-            date: solar(),
+
             name: String(new FormData(e.currentTarget).get("birthName") || "")
               .normalize("NFC")
               .trim(),
@@ -217,79 +191,8 @@ export function Birth({
           </div>
         </fieldset>
       </div>
-      <div className="row">
-        <label>
-          Ngày sinh
-          {!lunar ? (
-            <span className="field">
-              <CalendarDays />
-              <input
-                aria-label="Ngày sinh"
-                type="date"
-                min="1901-01-01"
-                max={today()}
-                value={p.date}
-                onChange={(e) => patch({ date: e.target.value })}
-                required
-              />
-            </span>
-          ) : (
-            <span className="field">
-              <input
-                aria-label="Ngày âm"
-                type="text"
-                inputMode="numeric"
-                placeholder="dd/mm/yyyy"
-                key="lunar"
-                defaultValue={p.date ? vn(p.date) : ""}
-                maxLength={10}
-                required
-                onChange={(e) => {
-                  const v = e.target.value.replace(/\D/g, "").slice(0, 8);
-                  patch({
-                    date:
-                      v.length === 8
-                        ? v.slice(4) + "-" + v.slice(2, 4) + "-" + v.slice(0, 2)
-                        : "",
-                  });
-                }}
-              />
-            </span>
-          )}
-        </label>
-        <label>
-          Giờ sinh
-          <span className="field">
-            <Clock3 />
-            <input
-              aria-label="Giờ sinh"
-              type="time"
-              value={p.time}
-              onChange={(e) => patch({ time: e.target.value })}
-              required
-            />
-          </span>
-        </label>
-      </div>
+      <BirthPicker start={start} patch={patch} />
       <div className="opts">
-        <label>
-          <input type="radio" checked={!lunar} onChange={() => change(false)} />
-          Dương lịch
-        </label>
-        <label>
-          <input type="radio" checked={lunar} onChange={() => change(true)} />
-          Âm lịch
-        </label>
-        {lunar && (
-          <label>
-            <input
-              type="checkbox"
-              checked={leap}
-              onChange={(e) => J(e.target.checked)}
-            />
-            Nhuận
-          </label>
-        )}
         <button type="button" onClick={() => M(!more)}>
           <MapPin />
           {p.place}

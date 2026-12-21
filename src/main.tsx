@@ -50,6 +50,7 @@ import "@fontsource/be-vietnam-pro/vietnamese-400.css";
 import "@fontsource/be-vietnam-pro/latin-600.css";
 import "@fontsource/be-vietnam-pro/vietnamese-600.css";
 import "./theme.css";
+import { ToolPicker } from "./ToolPicker";
 const tools = [
   ["tuvi", "Lá số Tử Vi", "12 cung và chính tinh", Orbit],
   ["battu", "Bát Tự", "Tứ trụ và ngũ hành", Layers],
@@ -204,17 +205,12 @@ function App() {
     target = editing ? page.slice(5) : personal ? page : "tuvi",
     destination = tools.find(([id]) => id === target)!;
   const switcher = (
-    <select
-      aria-label="Chuyển công cụ"
-      value={entry ? target : page}
-      onChange={(e) => go(e.target.value)}
-    >
-      {tools.map(([id, t]) => (
-        <option key={id} value={id}>
-          {t}
-        </option>
-      ))}
-    </select>
+    <ToolPicker
+      key={page}
+      tools={tools}
+      current={entry ? target : page}
+      choose={go}
+    />
   );
   const openProfile = (p: Person) => submit(p, target);
   const grid = (
@@ -309,7 +305,7 @@ function App() {
                     ? "Khám phá 12 cung, bản mệnh và vận hạn của bạn."
                     : destination[2]}
                 </p>
-                {!home && <div className="entryTools">{switcher}</div>}
+                <div className="entryTools">{switcher}</div>
                 <Birth
                   key={JSON.stringify(person)}
                   start={person || initial}

@@ -191,7 +191,10 @@ try {
     await page.goto(url + "#" + id);
     await page.waitForTimeout(180);
     if (!["privacy", "khampha"].includes(id))
-      assert.equal(await page.getByLabel("Chuyển công cụ").inputValue(), id);
+      assert.equal(
+        await page.getByLabel("Chuyển công cụ").getAttribute("value"),
+        id,
+      );
     if (id === "han") {
       const day = page.getByLabel("Ngày xem", { exact: true });
       await day.fill("2026-02-16");
@@ -278,7 +281,10 @@ try {
   const entry = async (target = "tuvi") => {
     await page.locator(".hero .scene .intro .birth").waitFor();
     assert.equal(await page.locator("form.birth").count(), 1);
-    assert.equal(await page.getByLabel("Chuyển công cụ").inputValue(), target);
+    assert.equal(
+      await page.getByLabel("Chuyển công cụ").getAttribute("value"),
+      target,
+    );
     assert(
       await page.evaluate(() => document.body.scrollWidth <= window.innerWidth),
     );
@@ -307,10 +313,12 @@ try {
   await click("Lưu");
   await click("Sửa");
   await entry();
-  assert(await page.getByLabel("Ngày sinh", { exact: true }).inputValue());
+  assert(await page.getByLabel("Ngày giờ sinh", { exact: true }).inputValue());
   await click("Lập lá số");
   await board();
-  await page.getByLabel("Chuyển công cụ").selectOption("sao");
+  await page.getByLabel("Chuyển công cụ").click();
+  await page.getByLabel("Tìm công cụ").fill("ban do");
+  await page.keyboard.press("Enter");
   await page.waitForURL("**/#sao");
   await click("Sửa");
   await entry("sao");
@@ -321,7 +329,7 @@ try {
   await click("Thêm hồ sơ");
   await entry();
   assert.equal(
-    await page.getByLabel("Ngày sinh", { exact: true }).inputValue(),
+    await page.getByLabel("Ngày giờ sinh", { exact: true }).inputValue(),
     "",
   );
   await page.locator(".entryProfiles summary").click();
@@ -334,7 +342,37 @@ try {
   await page.reload();
   await entry();
   await shot("entry1360");
-  await page.getByLabel("Chuyển công cụ").selectOption("han");
+  const quick = page.getByLabel("Ngày giờ sinh", { exact: true });
+  await quick.fill("150819950930");
+  await click("Chọn ngày trên lịch");
+  await shot("quickCalendar");
+  await page
+    .locator(".dateGrid")
+    .getByRole("button", { name: "16", exact: true })
+    .click();
+  assert.equal(await quick.inputValue(), "16/08/1995 09:30");
+  await click("Âm lịch");
+  assert.equal(await quick.inputValue(), "21/07/1995 09:30");
+  await click("Dương lịch");
+  assert.equal(await quick.inputValue(), "16/08/1995 09:30");
+  await page.getByLabel("Chuyển công cụ").click();
+  await shot("toolPicker");
+  await page.keyboard.press("Escape");
+  await quick.fill("220320230930");
+  await click("Âm lịch");
+  assert.equal(await quick.inputValue(), "01/02/2023 09:30");
+  assert.ok(
+    await page.getByLabel("Tháng 2 nhuận", { exact: true }).isChecked(),
+  );
+  await click("Chọn ngày trên lịch");
+  await click("Tháng sau");
+  await click("Dương lịch");
+  assert.equal(await quick.inputValue(), "22/03/2023 09:30");
+  await click("Chọn ngày trên lịch");
+  await quick.fill("");
+  await page.keyboard.press("Control+k");
+  await page.getByLabel("Tìm công cụ").fill("van han");
+  await page.getByRole("option", { name: /Vận hạn/ }).click();
   await entry("han");
   await click("Xem mẫu");
   await page.waitForURL("**/#han");
