@@ -1,4 +1,3 @@
-import { basis, citation } from "./evidence";
 import { useState } from "react";
 import type { infer } from "./infer";
 import { palace } from "./interpret";
@@ -50,42 +49,13 @@ export function Reading({
             {group.slice(0, level ? undefined : 1).map((x) => (
               <div key={x.rule.id}>
                 <p>{x.text}</p>
-                {level > 0 && (
-                  <details open={level === 2}>
-                    <summary>Vì sao có nhận định này?</summary>
-                    <small>Nguồn · {citation(x.rule)}</small>
-                    <p>{basis(x)}</p>
-                    {x.dependencies.length > 0 && (
-                      <p>
-                        Dựa trên phần{" "}
-                        {Array.from(
-                          new Set(
-                            x.dependencies.map(
-                              (id) =>
-                                rows.find((item) => item.rule.id === id)?.rule
-                                  .type || "đối chiếu trước đó",
-                            ),
-                          ),
-                        ).join(", ")}
-                        .
-                      </p>
-                    )}
-                    {x.exceptions.length > 0 && (
-                      <p>Ngoại lệ · {x.exceptions.join(", ")}</p>
-                    )}
-                    {x.conflicts.length > 0 && (
-                      <p>
-                        Các cách đọc cho kết quả khác nhau nên chưa thể kết
-                        luận.
-                      </p>
-                    )}
-                    {x.support.length > 0 && (
-                      <p>Bổ trợ · {x.support.join(", ")}</p>
-                    )}
-                    {x.obstacles.length > 0 && (
-                      <p>Cần xét thêm · {x.obstacles.join(", ")}</p>
-                    )}
-                  </details>
+                {level === 2 && x.exceptions.length > 0 && (
+                  <p>Ngoại lệ · {x.exceptions.join(", ")}</p>
+                )}
+                {level === 2 && x.conflicts.length > 0 && (
+                  <p>
+                    Các cách đọc cho kết quả khác nhau nên chưa thể kết luận.
+                  </p>
                 )}
               </div>
             ))}

@@ -1279,8 +1279,7 @@ button.telex {
 .palaceDepth section {max-width:78ch;margin:.25rem 0 1.4rem}
 .palaceDepth h4 {margin:0;font-size:1.02rem}
 .palaceDepth section p {white-space:pre-line}
-.palaceDepth .reason {border-left:2px solid #5686a7;padding-left:1rem}
-.palaceDepth a,.palaceDepth .reason summary {color:var(--aqua)}
+.palaceDepth a {color:var(--aqua)}
 
 
 
@@ -1334,4 +1333,27 @@ body:has(.toolPicker dialog[open]){overflow:hidden}
 .starReader .chips button:last-child{color:var(--aqua)}
 .starReader section:first-child h4{color:var(--gold);font:500 1.25rem var(--display)}
 .starReader section+section{border-top:1px solid var(--line);padding-top:1rem}
+
+
+.starReader{scroll-margin-top:64px}
+.palaceModes,.lookup{display:none}
+@media(min-width:900px){
+ .cellRead{width:min(100%,max(260px,calc((100dvh - 235px)*.78)));max-height:calc(100dvh - 42px);overflow:auto;scrollbar-width:thin}
+ .cellRead>svg.hideOnWide{display:none}
+ .palaceModes{display:flex;align-items:center;gap:2px;padding:7px;background:var(--panel);border-bottom:1px solid var(--line)}
+ .palaceModes button{flex:auto;min-height:34px;border-radius:7px;padding:4px 2px;font-size:13px;white-space:nowrap;border-color:transparent;color:var(--muted)}
+ .palaceModes button:is(:hover,[aria-pressed=true]){color:var(--gold);background:var(--soft)}
+ .lookup{display:grid;gap:7px;padding:14px;border-bottom:1px solid var(--line)}
+ .lookup h3{font:500 19px var(--display);margin:0 0 6px;color:var(--gold)}
+ .lookup button{font-size:14px;padding:7px 9px}
+ .lookup small{font-size:12px;color:var(--muted)}
+ .lookup .switch{height:40px;margin:0 0 4px}
+ .lookup .switch button{white-space:nowrap;padding:0}
+ .houseJump{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .houseJump button,.lookupRow{display:grid;justify-content:normal;text-align:left;gap:1px}
+ .lookupRow span{display:flex;justify-content:space-between;align-items:center;gap:6px}
+ .lookupRow span small{color:var(--aqua)}
+ .lookupRow:hover,.houseJump button:hover{background:var(--soft)}
+}
+@media(min-width:900px) and (max-width:1099px){.palaceModes button{font-size:12px}}
 

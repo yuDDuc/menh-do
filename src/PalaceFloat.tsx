@@ -1,15 +1,40 @@
 import { useEffect, useRef, useState, useMemo } from "react";
+import { graph } from "./interpret";
+import type { Data } from "./engine";
 import { ArrowUp, BookOpen } from "lucide-react";
 
 export function PalaceFloat({
   svg,
   index,
-  name,
+  d,
+  jump,
 }: {
   svg: string;
   index: number;
-  name: string;
+  d: Data;
+  jump: (index: number, star?: string) => void;
 }) {
+  const [mode, setMode] = useState(0);
+  const [annual, setAnnual] = useState(false);
+  const cells = d.z.palaces,
+    name = cells[index].name,
+    g = graph(index);
+  const changes = annual
+    ? d.luck.transformations
+    : cells.flatMap((c) =>
+        c.stars.flatMap((s) =>
+          s.transformation
+            ? [
+                {
+                  star: s.name,
+                  type: s.transformation,
+                  palaceIndex: c.index,
+                  palace: c.name,
+                },
+              ]
+            : [],
+        ),
+      );
   const ref = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState({
     label: "Tổng quan",
@@ -91,12 +116,133 @@ export function PalaceFloat({
       className="cellRead"
       aria-label={"Cung đang xem · " + name}
     >
+      <div className="palaceModes" role="group" aria-label="Tra cứu lá số">
+        {["Ô cung", "12 cung", "Liên cung", "Tứ Hóa"].map((label, i) => (
+          <button
+            type="button"
+            key={label}
+            aria-pressed={i === mode}
+            onClick={() => setMode(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <svg
+        className={mode === 0 ? "" : "hideOnWide"}
         viewBox="0 0 320 410"
         fontFamily="Times New Roman, Noto Serif, serif"
         aria-hidden="true"
         dangerouslySetInnerHTML={{ __html: cell }}
       />
+      {mode > 0 && (
+        <div className="lookup">
+          <h3>
+            {mode === 1
+              ? "Chuyển cung"
+              : mode === 2
+                ? "Tam phương tứ chính"
+                : "Tứ Hóa"}
+          </h3>
+          {mode === 1 && (
+            <div className="houseJump">
+              {Array.from(
+                { length: 12 },
+                (_, i) => cells[(d.z.lifePalace + i) % 12],
+              ).map((c) => (
+                <button
+                  type="button"
+                  key={c.index}
+                  aria-pressed={c.index === index}
+                  onClick={() => {
+                    setMode(0);
+                    jump(c.index);
+                  }}
+                >
+                  {c.name}
+                  <small>
+                    {c.branch}
+                    {c.isBody ? " · Thân" : ""}
+                  </small>
+                </button>
+              ))}
+            </div>
+          )}
+          {mode === 2 &&
+            [index, ...g.triangle, g.opposite].map((i, j) => {
+              const c = cells[i];
+              return (
+                <button
+                  className="lookupRow"
+                  type="button"
+                  key={i}
+                  aria-pressed={i === index}
+                  onClick={() => {
+                    setMode(0);
+                    jump(i);
+                  }}
+                >
+                  <span>
+                    {c.name}
+                    <small>
+                      {["Bản cung", "Tam hợp", "Tam hợp", "Xung chiếu"][j]}
+                    </small>
+                  </span>
+                  <small>
+                    {c.stars
+                      .filter((s) => s.kind === "major")
+                      .map((s) => s.name)
+                      .join(" · ") || "Vô chính diệu"}
+                  </small>
+                </button>
+              );
+            })}
+          {mode === 3 && (
+            <>
+              <div className="switch">
+                {[false, true].map((on) => (
+                  <button
+                    key={String(on)}
+                    type="button"
+                    aria-pressed={annual === on}
+                    onClick={() => setAnnual(on)}
+                  >
+                    {on ? "Năm " + d.luck.year : "Năm sinh"}
+                  </button>
+                ))}
+              </div>
+              {["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"].map((type) => {
+                const c = changes.find((v) => v.type === type);
+                const dest = c?.palaceIndex;
+                return c && dest != null ? (
+                  <button
+                    className="lookupRow"
+                    type="button"
+                    key={type}
+                    onClick={() => {
+                      setMode(0);
+                      jump(dest, annual ? undefined : c.star);
+                    }}
+                  >
+                    <span>
+                      {type}
+                      <small>{c.palace}</small>
+                    </span>
+                    <small>{c.star}</small>
+                  </button>
+                ) : (
+                  <small key={type}>{type} · Chưa đủ dữ liệu</small>
+                );
+              })}
+              <small>
+                {annual
+                  ? "Chọn để đến cung có sao lưu. Phần luận chính vẫn theo lá số gốc."
+                  : "Chọn để đọc lời luận của sao mang dấu Hóa."}
+              </small>
+            </>
+          )}
+        </div>
+      )}
       <div className="followInfo">
         <div>
           <BookOpen size={16} />

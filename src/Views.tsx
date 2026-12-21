@@ -1,6 +1,6 @@
 import { PalaceFloat } from "./PalaceFloat";
 import { PalaceReading } from "./PalaceReading";
-import { citation } from "./evidence";
+
 import { timeLayers, periodReading } from "./periods";
 import { Reading } from "./Reading";
 import { palace, spread, roles } from "./interpret";
@@ -38,11 +38,6 @@ function Note({ system, facts }: { system: string; facts: Facts }) {
   return x ? (
     <section className="reading">
       <p data-summary={system === "hop" ? undefined : true}>{x.text}</p>
-      <details>
-        <summary>Vì sao có nhận định này?</summary>
-        <small>Nguồn · {citation(x.rule)}</small>
-        <p>{Object.values(x.inputs).join(" · ")}</p>
-      </details>
     </section>
   ) : (
     <small>Chưa đủ dữ liệu để đối chiếu.</small>
@@ -64,16 +59,27 @@ export function Palaces({ d }: { d: Data }) {
   const [index, I] = useState(d.z.lifePalace);
 
   const svg = useMemo(() => chart(d, index, true), [d, index]);
+  const [focusStar, setFocusStar] = useState<{ name: string; serial: number }>({
+    name: "",
+    serial: 0,
+  });
+  function jump(next: number, star = "") {
+    I(next);
+    setFocusStar((prev) => ({ name: star, serial: prev.serial + 1 }));
+    requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>(
+        star ? ".starReader" : ".palaceLayout",
+      );
+      target?.scrollIntoView({ block: "start" });
+      if (star)
+        target
+          ?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')
+          ?.focus({ preventScroll: true });
+    });
+  }
   function select(t: EventTarget) {
     const el = (t as Element).closest("[data-cell]");
-    if (el) {
-      I(Number(el.getAttribute("data-cell")));
-      requestAnimationFrame(() =>
-        document
-          .querySelector(".palaceLayout")
-          ?.scrollIntoView({ block: "start" }),
-      );
-    }
+    if (el) jump(Number(el.getAttribute("data-cell")));
   }
   return (
     <>
@@ -95,12 +101,7 @@ export function Palaces({ d }: { d: Data }) {
         />
       </div>
       <div className="palaceLayout">
-        <PalaceFloat
-          key={index}
-          svg={svg}
-          index={index}
-          name={d.z.palaces[index].name}
-        />
+        <PalaceFloat key={index} svg={svg} index={index} d={d} jump={jump} />
         <div className="palaceText">
           <small>
             Tháng hạn tính từ tiểu hạn, đếm nghịch tháng sinh rồi thuận giờ
@@ -108,7 +109,7 @@ export function Palaces({ d }: { d: Data }) {
             khảo. Chỉ ghi độ sáng khi có dữ liệu. Cân lượng theo bảng Việt,
             tháng nhuận dùng cùng số tháng.
           </small>
-          <PalaceReading d={d} index={index} />
+          <PalaceReading d={d} index={index} focusStar={focusStar} />
         </div>
       </div>
     </>

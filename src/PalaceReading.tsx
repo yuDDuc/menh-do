@@ -3,7 +3,15 @@ import type { Data } from "./engine";
 
 import { deepReading, type Claim } from "./palace-depth";
 
-export function PalaceReading({ d, index }: { d: Data; index: number }) {
+export function PalaceReading({
+  d,
+  index,
+  focusStar,
+}: {
+  d: Data;
+  index: number;
+  focusStar: { name: string; serial: number };
+}) {
   const [level, setLevel] = useState(1);
   const reading = useMemo(() => deepReading(d, index), [d, index]);
   const {
@@ -27,7 +35,10 @@ export function PalaceReading({ d, index }: { d: Data; index: number }) {
           </button>
         ))}
       </div>
-      <article className="palaceDepth" key={index + "-" + level}>
+      <article
+        className="palaceDepth"
+        key={index + "-" + level + "-" + focusStar.serial}
+      >
         {blocks.map(({ title, items }, i) => (
           <details
             key={title}
@@ -45,7 +56,11 @@ export function PalaceReading({ d, index }: { d: Data; index: number }) {
               </h3>
             </summary>
             {i === 1 ? (
-              <StarReader reading={reading} expanded={level === 2} />
+              <StarReader
+                reading={reading}
+                expanded={level === 2}
+                initial={focusStar.name}
+              />
             ) : (
               <Claims rows={items} />
             )}
@@ -79,11 +94,6 @@ function Claims({ rows }: { rows: Claim[] }) {
         <section key={row.id}>
           <h4>{row.title}</h4>
           <p>{row.text}</p>
-          <details className="reason">
-            <summary>Vì sao có nhận định này?</summary>
-            <p>{row.because}</p>
-            <small>Nguồn · {row.source}</small>
-          </details>
         </section>
       ))}
     </>
@@ -93,7 +103,9 @@ function Claims({ rows }: { rows: Claim[] }) {
 function StarReader({
   reading,
   expanded,
+  initial,
 }: {
+  initial: string;
   reading: ReturnType<typeof deepReading>;
   expanded: boolean;
 }) {
@@ -102,7 +114,7 @@ function StarReader({
     byStar,
     x: { p },
   } = reading;
-  const [choice, setChoice] = useState(expanded ? "all" : "");
+  const [choice, setChoice] = useState(initial || (expanded ? "all" : ""));
   const items = blocks[1].items;
   const extras = items.filter(
     (c) =>

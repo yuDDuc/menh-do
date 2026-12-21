@@ -171,6 +171,38 @@ try {
     .locator("article")
     .screenshot({ path: "test-results/palace-desktop.png" });
   const float = page.locator(".cellRead");
+  await click("12 cung");
+  assert.equal(await float.locator(".houseJump button").count(), 12);
+  await float
+    .locator(".houseJump button")
+    .filter({ hasText: "Điền Trạch" })
+    .click();
+  await page
+    .locator(".reading > h2")
+    .filter({ hasText: "Điền Trạch" })
+    .waitFor();
+  await click("Liên cung");
+  assert.equal(await float.locator(".lookupRow").count(), 4);
+  await float.locator(".lookupRow").last().click();
+  await page.locator(".reading > h2").filter({ hasText: "Tử Tức" }).waitFor();
+  await click("Tứ Hóa");
+  await float.locator(".switch button").last().click();
+  assert.equal(await float.locator(".lookupRow").count(), 4);
+  await float.locator(".switch button").first().click();
+  const loc = float.locator(".lookupRow").first();
+  const star = await loc.locator(":scope > small").innerText();
+  await loc.click();
+  await picker.locator("button[aria-pressed=true]").waitFor();
+  assert.ok(
+    (await picker.locator("button[aria-pressed=true]").innerText()).includes(
+      star,
+    ),
+  );
+  await click("Tứ Hóa");
+  await page.screenshot({path:"test-results/tu-hoa.png",animations:"disabled"});
+  await click("12 cung");
+  await float.locator(".houseJump button").filter({ hasText: "Mệnh" }).click();
+  await page.locator(".reading > h2").filter({ hasText: "Mệnh" }).waitFor();
   const fifth = reading.locator("article > details").nth(4);
   await fifth.evaluate((el) => el.scrollIntoView({ block: "start" }));
   await page.waitForFunction(
@@ -216,9 +248,8 @@ try {
     "12 offline palace selections, ten sections and zero API requests passed",
   );
   await click("Chuyên sâu");
-  const why = reading.locator("article .reason").first();
-  await why.locator("summary").click();
-  assert.ok(await why.locator("p").isVisible());
+  assert.equal(await reading.locator(".reason").count(), 0);
+  assert.doesNotMatch(await reading.textContent(), /Vì sao có nhận định này/);
   assert.equal(
     await page
       .getByText(
