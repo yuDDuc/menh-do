@@ -95,6 +95,44 @@ try {
   );
   await click("Đóng");
   console.log("Clipboard and context match");
+  const calls = [];
+  const observe = (req) => {
+    if (["fetch", "xhr"].includes(req.resourceType())) calls.push(req.url());
+  };
+  page.on("request", observe);
+  const reading = page.getByRole("region", {
+    name: "Luận giải cung đang chọn",
+  });
+  const seenNames = new Set();
+  for (let i = 0; i < 12; i++) {
+    const cell = page.locator('.board [data-cell="' + i + '"]');
+    const title = (await cell.getAttribute("aria-label")).split(" · ")[0];
+    await cell.click();
+    await page.waitForFunction(
+      (t) => document.querySelector(".reading>h2")?.textContent.startsWith(t),
+      title,
+    );
+    assert.equal(await cell.getAttribute("aria-pressed"), "true");
+    const article = reading.locator("article");
+    assert.equal(await article.locator("h3").count(), 5);
+    assert.match(await article.innerText(), /Lời khuyên/);
+    assert.equal(await page.evaluate(() => document.body.scrollWidth), 390);
+    seenNames.add(title);
+    if (title === "Tật Ách")
+      await article.screenshot({ path: "test-results/palace-small.png" });
+  }
+  assert.equal(seenNames.size, 12);
+  page.off("request", observe);
+  assert.deepEqual(calls, []);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator(".board [aria-label^='Mệnh ·']").click();
+  await reading
+    .locator("article")
+    .screenshot({ path: "test-results/palace-desktop.png" });
+  await page.setViewportSize({ width: 390, height: 860 });
+  console.log(
+    "12 offline palace selections, five sections and zero API requests passed",
+  );
   await click("Chuyên sâu");
   await page.getByText("Tổng hợp 12 cung theo chủ đề", { exact: true }).click();
   assert.doesNotMatch(

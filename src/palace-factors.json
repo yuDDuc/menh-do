@@ -1,0 +1,101 @@
+{
+  "supports": [
+    [
+      "Tả Phù|Hữu Bật",
+      "người sẵn lòng chia việc",
+      "Khi có người cùng nhận một phần trách nhiệm, bạn dễ dành sức cho việc mình làm tốt nhất. Điều quan trọng là để họ được tự chọn cách làm."
+    ],
+    [
+      "Văn Xương|Văn Khúc",
+      "học hỏi và diễn đạt",
+      "Bạn có thể biến điều đang nghĩ thành một ví dụ, vài dòng ghi chú hoặc một cách giải thích dễ hiểu. Nhờ đó người khác có thể góp ý vào đúng chỗ bạn còn phân vân."
+    ],
+    [
+      "Thiên Khôi|Thiên Việt",
+      "sự chỉ dẫn của người có kinh nghiệm",
+      "Một cuộc trao đổi với người từng ở hoàn cảnh tương tự có thể giúp bạn thấy một lối đi còn bỏ ngỏ. Hỏi về một việc cụ thể thường có ích hơn xin lời khuyên chung."
+    ],
+    [
+      "Lộc Tồn",
+      "khả năng giữ lại một phần dự trữ",
+      "Bạn có thể thấy thoải mái hơn khi còn một phần thời gian hoặc tiền bạc chưa dùng đến. Khoảng dự phòng ấy cho phép bạn cân nhắc thay vì phải nhận ngay lời đề nghị đầu tiên."
+    ],
+    [
+      "Thiên Mã",
+      "khả năng tìm cơ hội khi thay đổi môi trường",
+      "Đổi nơi gặp, thử một lịch khác hoặc tiếp xúc với người ngoài nhóm quen có thể giúp bạn nhìn ra một cách làm phù hợp hơn."
+    ]
+  ],
+  "pressures": [
+    [
+      "Địa Không|Địa Kiếp",
+      "kế hoạch có thể bị gián đoạn",
+      "Hãy để ý những việc đang phụ thuộc hoàn toàn vào một người hoặc một điều kiện. Một thay đổi bất ngờ ở đó có thể khiến phần còn lại cũng phải làm lại."
+    ],
+    [
+      "Kình Dương|Đà La",
+      "va chạm hoặc vướng mắc kéo dài",
+      "Khi hai bên đều muốn giữ cách làm riêng, một khác biệt nhỏ cũng có thể kéo dài. Nên tách điều thực sự cần bảo vệ khỏi phần bạn có thể nhường."
+    ],
+    [
+      "Hỏa Tinh|Linh Tinh",
+      "phản ứng trong lúc căng thẳng",
+      "Lúc bị thúc phải trả lời ngay, bạn có thể nói hoặc làm mạnh hơn ý định ban đầu. Xin thêm một chút thời gian có thể tránh được việc phải đính chính sau đó."
+    ],
+    [
+      "Đại Hao|Tiểu Hao",
+      "sự hao hụt",
+      "Những việc phát sinh tưởng nhỏ có thể lấy mất phần thời gian hoặc công sức bạn đã dành cho việc khác. Hãy cộng thử chúng lại sau một tuần."
+    ],
+    [
+      "Thiên Khốc|Thiên Hư",
+      "tâm trạng khi kỳ vọng hụt đi",
+      "Một lời hẹn không thành có thể khiến bạn nghĩ mãi về điều đáng lẽ đã xảy ra. Hãy hỏi lại điều gì đã đổi trước khi tự tìm lý do."
+    ],
+    [
+      "Tang Môn|Bạch Hổ",
+      "sức nặng của chuyện khiến mình bận lòng",
+      "Khi có chuyện buồn hoặc lời qua tiếng lại, thử để mình bình tâm trước khi nhận thêm việc khó."
+    ]
+  ],
+  "changes": {
+    "Hóa Lộc": [
+      "cơ hội và lợi ích",
+      "Bạn thường để ý nơi đôi bên đều được lợi. Chẳng hạn, một việc bạn vốn đã làm tốt có thể hữu ích cho người khác nếu bạn chủ động chia sẻ."
+    ],
+    "Hóa Quyền": [
+      "quyền quyết định và trách nhiệm",
+      "Bạn dễ thấy thoải mái khi được tự quyết phần mình chịu trách nhiệm. Nếu nhiều người cùng tham gia, nói rõ ai có quyền thay đổi kế hoạch sẽ giúp bạn bớt phải can thiệp từng bước."
+    ],
+    "Hóa Khoa": [
+      "học hỏi và sự công nhận",
+      "Bạn có thể muốn được ghi nhận qua điều mình hiểu và làm được. Khi chưa chắc, bạn thường muốn tìm ví dụ hoặc hỏi người có kinh nghiệm trước khi đưa ra ý kiến."
+    ],
+    "Hóa Kỵ": [
+      "điều dễ khiến bạn vướng bận",
+      "Một chỗ chưa rõ có thể khiến bạn quay đi quay lại với cùng một câu hỏi. Hãy phân biệt điều bạn thực sự cần hỏi thêm với điều bạn chỉ có thể biết sau khi thử."
+    ]
+  },
+  "brightness": {
+    "Miếu": "vị trí rất thuận cho đặc điểm này bộc lộ",
+    "Vượng": "đặc điểm thường được thể hiện rõ",
+    "Đắc": "có điều kiện phát huy khi dùng đúng chỗ",
+    "Bình": "cần xét thêm hoàn cảnh cụ thể",
+    "Bình hòa": "cần xét thêm hoàn cảnh cụ thể",
+    "Hãm": "cần thận trọng vì điểm mạnh có thể khó phát huy"
+  },
+  "cycle": {
+    "Tràng Sinh": "khởi đầu",
+    "Mộc Dục": "làm quen với thay đổi",
+    "Quan Đới": "chuẩn bị nhận vai trò mới",
+    "Lâm Quan": "đảm đương công việc",
+    "Đế Vượng": "giai đoạn phát triển mạnh",
+    "Suy": "giảm nhịp",
+    "Bệnh": "cần được chăm chút",
+    "Tử": "khép lại một giai đoạn",
+    "Mộ": "thu xếp và lưu giữ",
+    "Tuyệt": "dừng điều không còn phù hợp",
+    "Thai": "hình thành ý tưởng mới",
+    "Dưỡng": "nuôi dưỡng điều còn non"
+  }
+}

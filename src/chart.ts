@@ -37,7 +37,7 @@ export function transits(z: Data["z"]) {
 const palette: Record<string, string> = {
   Kim: "#606874",
   Mộc: "#067137",
-  Thủy: "#131b2a",
+  Thủy: "#065BC4",
   Hỏa: "#bd2026",
   Thổ: "#a45900",
 };
@@ -146,6 +146,7 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
     anchor = "start",
     bold = false,
     max = 300,
+    colorWater = false,
   ) {
     const len =
       Array.from(v).reduce(
@@ -178,7 +179,12 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
           ? 'textLength="' + max + '" lengthAdjust="spacingAndGlyphs"'
           : "") +
         ">" +
-        escape(v) +
+        (colorWater
+          ? escape(v).replaceAll(
+              "Thủy",
+              `<tspan fill="${palette.Thủy}">Thủy</tspan>`,
+            )
+          : escape(v)) +
         "</text>",
     );
   }
@@ -282,7 +288,13 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
       "end",
       true,
     );
-    txt(10, 55, (i % 2 ? "−" : "+") + chi[i], 17);
+    txt(
+      10,
+      55,
+      (i % 2 ? "−" : "+") + chi[i],
+      17,
+      chi[i] === "Thủy" ? palette.Thủy : navy,
+    );
     txt(
       310,
       55,
@@ -427,7 +439,17 @@ export function chart(d: Data, selected = d.z.lifePalace, interactive = false) {
       ];
   rows.forEach(([k, v], j) => {
     txt(376, 636 + j * 39, k, 22, "#526073");
-    txt(563, 636 + j * 39, v, 23, navy, "start", true, 360);
+    txt(
+      563,
+      636 + j * 39,
+      v,
+      23,
+      navy,
+      "start",
+      true,
+      360,
+      ["Bản mệnh", "Mệnh và Cục", "Cục"].includes(k),
+    );
   });
   txt(
     14,

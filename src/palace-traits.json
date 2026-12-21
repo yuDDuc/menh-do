@@ -1,0 +1,192 @@
+{
+  "Tử Vi": {
+    "style": "lead",
+    "trait": "nhìn toàn cảnh, xác định việc quan trọng nhất rồi đứng ra nhận trách nhiệm",
+    "risk": "cho rằng mình phải có câu trả lời cho tất cả mọi người"
+  },
+  "Thiên Cơ": {
+    "style": "plan",
+    "trait": "nghĩ trước vài khả năng và sẵn sàng đổi cách làm khi có thông tin mới",
+    "risk": "mải tìm phương án tốt hơn dù cách đang có đã đủ dùng"
+  },
+  "Thái Dương": {
+    "style": "speak",
+    "trait": "nói rõ điều mình tin và chủ động chia sẻ những gì mình biết",
+    "risk": "vội giải thích khi người đối diện còn chưa kể hết câu chuyện"
+  },
+  "Vũ Khúc": {
+    "style": "keep",
+    "trait": "đánh giá một lựa chọn qua công sức bỏ ra và kết quả có thể kiểm tra",
+    "risk": "bỏ sót những đóng góp khó đo đếm bằng con số"
+  },
+  "Thiên Đồng": {
+    "style": "care",
+    "trait": "tìm cách để mọi người thấy dễ chịu và giữ được sự gần gũi",
+    "risk": "gác lại chuyện cần nói chỉ vì ngại làm mất vui"
+  },
+  "Liêm Trinh": {
+    "style": "lead",
+    "trait": "xác định điều mình có thể chấp nhận và bảo vệ nguyên tắc ấy khi bị chất vấn",
+    "risk": "giữ một quy định quá lâu sau khi lý do đặt ra nó đã thay đổi"
+  },
+  "Thiên Phủ": {
+    "style": "keep",
+    "trait": "muốn chắc rằng những gì đang có đủ để dùng lâu dài trước khi nhận thêm việc",
+    "risk": "giữ lại cả những thứ đã ít dùng vì nghĩ sẽ có lúc cần"
+  },
+  "Thái Âm": {
+    "style": "care",
+    "trait": "quan sát những thay đổi nhỏ và âm thầm chăm chút cho điều mình coi trọng",
+    "risk": "mong người khác tự hiểu điều mình chưa từng nói ra"
+  },
+  "Tham Lang": {
+    "style": "change",
+    "trait": "tìm cảm hứng trong trải nghiệm mới và những cuộc trò chuyện bất ngờ",
+    "risk": "mở thêm nhiều hướng cùng lúc rồi khó dành đủ thời gian cho từng việc"
+  },
+  "Cự Môn": {
+    "style": "speak",
+    "trait": "đặt câu hỏi cho đến khi hiểu rõ lý do đằng sau một lời đề nghị",
+    "risk": "khiến người nghe tưởng mình đang bắt lỗi dù chỉ muốn hiểu cho đúng"
+  },
+  "Thiên Tướng": {
+    "style": "care",
+    "trait": "để ý xem ai đang chịu phần thiệt và tìm cách sắp xếp cho công bằng",
+    "risk": "đứng giữa giải quyết bất đồng quá lâu đến mức quên mất nhu cầu riêng"
+  },
+  "Thiên Lương": {
+    "style": "care",
+    "trait": "dùng kinh nghiệm của mình để giúp người khác tránh một khó khăn từng gặp",
+    "risk": "đưa lời khuyên trước khi biết người kia muốn được giúp thế nào"
+  },
+  "Thất Sát": {
+    "style": "lead",
+    "trait": "tự quyết khá nhanh khi tình thế khó và sẵn sàng chịu phần trách nhiệm của mình",
+    "risk": "khép lại việc bàn bạc khi người khác vẫn còn điều quan trọng muốn nói"
+  },
+  "Phá Quân": {
+    "style": "change",
+    "trait": "sẵn lòng bỏ cách làm quen thuộc khi thấy nó không còn giải quyết được vấn đề",
+    "risk": "dỡ bỏ cách cũ trước khi biết cách mới có hoạt động ổn định hay không"
+  },
+  "Thiên Tướng+Tử Vi": {
+    "style": "lead",
+    "trait": "đứng ra điều phối nhưng vẫn để ý xem mỗi người có được giao phần việc hợp sức hay không",
+    "risk": "ôm luôn phần khó của người khác để giữ cho mọi thứ đúng với tiêu chuẩn mình đặt ra"
+  },
+  "Thiên Phủ+Tử Vi": {
+    "style": "keep",
+    "trait": "nhận trách nhiệm chung bằng cách giữ cho con người, thời gian và tiền bạc được dùng đúng chỗ",
+    "risk": "muốn giữ quyền duyệt cả những việc nhỏ mà người khác đã đủ sức tự quyết"
+  },
+  "Tham Lang+Tử Vi": {
+    "style": "lead",
+    "trait": "tập hợp người có sở trường khác nhau quanh một ý tưởng khiến mình hào hứng",
+    "risk": "đồng ý với quá nhiều đề nghị hấp dẫn rồi phải tự xoay xở để giữ lời"
+  },
+  "Thất Sát+Tử Vi": {
+    "style": "lead",
+    "trait": "chủ động chọn hướng đi khi mọi người còn ngần ngại và nhận trách nhiệm về quyết định đó",
+    "risk": "khó đổi ý sau khi đã công khai đứng ra bảo vệ một lựa chọn"
+  },
+  "Phá Quân+Tử Vi": {
+    "style": "change",
+    "trait": "muốn tự tay sắp xếp lại những việc đang rối và chịu trách nhiệm cho cách làm mới",
+    "risk": "đánh giá thấp thời gian người khác cần để quen với thay đổi"
+  },
+  "Thiên Cơ+Thái Âm": {
+    "style": "plan",
+    "trait": "quan sát những tín hiệu kín đáo rồi lặng lẽ chuẩn bị sẵn vài phương án",
+    "risk": "tự suy đoán quá nhiều từ một thay đổi nhỏ mà chưa hỏi lại"
+  },
+  "Cự Môn+Thiên Cơ": {
+    "style": "plan",
+    "trait": "tìm lỗ hổng trong một phương án bằng cách thử đặt câu hỏi từ nhiều phía",
+    "risk": "liên tục mở lại chuyện đã thống nhất mỗi khi nghĩ ra thêm một ngoại lệ"
+  },
+  "Thiên Cơ+Thiên Lương": {
+    "style": "plan",
+    "trait": "rút kinh nghiệm từ chuyện đã qua để tìm một cách ít rủi ro hơn cho những người liên quan",
+    "risk": "dùng bài học của mình cho hoàn cảnh của người khác khi chưa hiểu hết khác biệt"
+  },
+  "Thái Dương+Thái Âm": {
+    "style": "care",
+    "trait": "cân nhắc điều nên nói công khai và điều tốt hơn nên trao đổi riêng",
+    "risk": "mất nhiều thời gian lựa lời vì vừa muốn rõ ràng vừa muốn giữ thể diện cho đôi bên"
+  },
+  "Cự Môn+Thái Dương": {
+    "style": "speak",
+    "trait": "đưa điều mọi người còn nghi ngại ra bàn và giải thích bằng lý lẽ cụ thể",
+    "risk": "biến một buổi trao đổi thành cuộc tranh luận xem ai đúng"
+  },
+  "Thiên Lương+Thái Dương": {
+    "style": "speak",
+    "trait": "sẵn lòng đứng ra giải thích và bảo vệ người chưa có cơ hội nói lên ý kiến",
+    "risk": "nói thay người khác trước khi biết họ có muốn mình can thiệp hay không"
+  },
+  "Thiên Phủ+Vũ Khúc": {
+    "style": "keep",
+    "trait": "so sánh kết quả trước mắt với lượng dự trữ cần giữ cho chặng sau",
+    "risk": "chờ mọi con số thật chắc mới dám thử một thay đổi nhỏ"
+  },
+  "Tham Lang+Vũ Khúc": {
+    "style": "change",
+    "trait": "nhanh nhận ra cơ hội trong những mối quen biết và muốn thử xem nó có đem lại kết quả thực tế",
+    "risk": "quá chú ý phần lợi nhìn thấy ngay mà quên chi phí duy trì về sau"
+  },
+  "Thiên Tướng+Vũ Khúc": {
+    "style": "keep",
+    "trait": "muốn công sức và quyền lợi của từng người được ghi nhận theo tiêu chí rõ ràng",
+    "risk": "đòi mọi phần đóng góp phải bằng nhau dù hoàn cảnh mỗi bên khác nhau"
+  },
+  "Thất Sát+Vũ Khúc": {
+    "style": "lead",
+    "trait": "dựa vào kết quả đo được để quyết định dứt khoát khi nguồn lực có hạn",
+    "risk": "cắt bỏ quá nhanh một việc chưa kịp cho thấy giá trị"
+  },
+  "Phá Quân+Vũ Khúc": {
+    "style": "change",
+    "trait": "sẵn lòng thay cách sử dụng thời gian và tiền bạc khi cách cũ tốn nhiều mà hiệu quả thấp",
+    "risk": "chưa tính hết công sức chuyển từ cách này sang cách khác"
+  },
+  "Thiên Đồng+Thái Âm": {
+    "style": "care",
+    "trait": "nhận ra lúc người khác cần được ở bên và tạo cảm giác an tâm qua những việc nhỏ",
+    "risk": "nhường nhịn đến khi chính mình thấy hụt hẫng"
+  },
+  "Cự Môn+Thiên Đồng": {
+    "style": "speak",
+    "trait": "muốn nói cho ra lẽ một chuyện khúc mắc để đôi bên lại thấy thoải mái với nhau",
+    "risk": "lựa lời quá lâu rồi trút nhiều băn khoăn trong cùng một lần nói"
+  },
+  "Thiên Lương+Thiên Đồng": {
+    "style": "care",
+    "trait": "kiên nhẫn ở bên người đang bối rối để họ bình tâm rồi mới cùng tìm lối ra",
+    "risk": "làm hộ phần việc mà người kia cần cơ hội tự học"
+  },
+  "Liêm Trinh+Thiên Phủ": {
+    "style": "keep",
+    "trait": "giữ những thỏa thuận lâu dài bằng cách quy định rõ ai được dùng gì và tới mức nào",
+    "risk": "khó linh động khi có một nhu cầu hợp lý nằm ngoài dự tính"
+  },
+  "Liêm Trinh+Tham Lang": {
+    "style": "change",
+    "trait": "thích khám phá điều mới nhưng vẫn muốn tự xác định giới hạn cho mình",
+    "risk": "lúc hào hứng nhận lời rồi lại thấy vướng với nguyên tắc mình đã đặt ra"
+  },
+  "Liêm Trinh+Thiên Tướng": {
+    "style": "lead",
+    "trait": "muốn người có tiếng nói nhất cũng phải tuân theo thỏa thuận như mọi người",
+    "risk": "mải phân xử đúng sai mà chưa hỏi mỗi bên cần gì để tiếp tục"
+  },
+  "Liêm Trinh+Thất Sát": {
+    "style": "lead",
+    "trait": "dám đặt giới hạn rõ ràng và hành động ngay khi nhận thấy giới hạn ấy bị vượt qua",
+    "risk": "phản ứng quá dứt khoát với một việc có thể chỉ là hiểu nhầm"
+  },
+  "Liêm Trinh+Phá Quân": {
+    "style": "change",
+    "trait": "muốn thay hẳn một quy định khi thấy nó đi ngược mục đích ban đầu",
+    "risk": "để sự bực bội với một điểm bất hợp lý dẫn đến việc gạt bỏ cả phần còn hữu ích"
+  }
+}

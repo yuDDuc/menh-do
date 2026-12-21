@@ -1,3 +1,4 @@
+import { PalaceReading } from "./PalaceReading";
 import { citation } from "./evidence";
 import { timeLayers, periodReading } from "./periods";
 import { Reading } from "./Reading";
@@ -123,10 +124,7 @@ export function Palaces({ d }: { d: Data }) {
         ghi độ sáng khi có dữ liệu. Cân lượng theo bảng Việt, tháng nhuận dùng
         cùng số tháng.
       </small>
-      <h2>
-        {c.name} · {c.stemBranch}
-      </h2>
-      <Reading rows={palace(d, index)} d={d} />
+      <PalaceReading d={d} index={index} />
       <div className="chips">
         {c.stars.map((s) => (
           <span key={s.name}>
