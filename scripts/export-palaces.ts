@@ -127,6 +127,6 @@ Vị trí và nhận diện dùng [Nhật Nguyệt](https://nhatnguyet.org). Đ�
 
 ## Kiểm thử
 
-29 kiểm thử đạt. Bộ depth.test.ts kiểm tra 119 lá số cùng các ca thay từng yếu tố độc lập. Bao gồm đổi cung, chính tinh, phụ tinh, Tuần, Triệt, Tứ Hóa, vô chính diệu, cát sát đồng cung, đổi đối cung, đổi Thân cư và thiếu dữ liệu. Edge mở 12 cung ngoại tuyến, đủ 10 mục, mở được căn cứ, không gọi API. Đã kiểm tra lại đường vào lá số, hồ sơ và sao chép.
+30 kiểm thử đạt. Đã kiểm tra tình huống và cách cục hiển thị đúng cung đang chọn. Bộ depth.test.ts kiểm tra 119 lá số cùng các ca thay từng yếu tố độc lập. Bao gồm đổi cung, chính tinh, phụ tinh, Tuần, Triệt, Tứ Hóa, vô chính diệu, cát sát đồng cung, đổi đối cung, đổi Thân cư và thiếu dữ liệu. Edge mở 12 cung ngoại tuyến, đủ 10 mục, mở được căn cứ, không gọi API. Đã kiểm tra lại đường vào lá số, hồ sơ và sao chép.
 `;
 writeFileSync("../Bao-cao-5-tang.md", report);

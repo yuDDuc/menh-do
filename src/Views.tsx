@@ -134,14 +134,6 @@ export function Palaces({ d }: { d: Data }) {
           </span>
         ))}
       </div>
-      <h3>Tứ Hóa năm sinh</h3>
-      <Pairs
-        items={z.palaces.flatMap((p) =>
-          p.stars
-            .filter((s) => s.transformation)
-            .map((s) => [s.transformation!, s.name + " · " + p.name]),
-        )}
-      />
     </>
   );
 }

@@ -92,7 +92,29 @@ test("Opposite palace, body location and deterministic output", () => {
   assert.deepEqual(orig, get(d, 9, i));
   d.z.palaces[(i + 6) % 12].stars = synthetic(["Tử Vi"]).z.palaces[3].stars;
   assert.notDeepEqual(orig, get(d, 9, i));
-  const links = get(d, 4, i);
-  d.z.bodyPalace = (d.z.bodyPalace + 2) % 12;
-  assert.notDeepEqual(links, get(d, 4, i));
+  const links = get(d, 2, i);
+  d.z.bodyPalace = d.z.bodyPalace === i ? (i + 2) % 12 : i;
+  assert.notDeepEqual(links, get(d, 2, i));
+});
+
+import scenes from "../src/life-scenes.json";
+test("Only the selected palace supplies scenarios and local patterns", () => {
+  const d = make();
+  for (const p of d.z.palaces) {
+    const r = deepReading(d, p.index);
+    const prose = r.blocks
+      .flatMap((b) => b.items.map((c) => c.title + " " + c.text))
+      .join("\n");
+    for (const [name, s] of Object.entries(scenes))
+      assert.equal(prose.includes(s.event), name === p.name);
+    for (const c of r.blocks.flatMap((b) => b.items)) {
+      if (c.id.startsWith("special:"))
+        assert.ok(
+          d.patterns.some(
+            (n) => n.palaceIndex === p.index && "special:" + n.name === c.id,
+          ),
+        );
+      if (c.id === "element") assert.ok(p.isLife);
+    }
+  }
 });

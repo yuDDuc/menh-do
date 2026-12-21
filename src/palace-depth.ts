@@ -12,7 +12,7 @@ import {
 import scenes from "./life-scenes.json";
 import stars from "./companion-stars.json";
 import profiles from "./palace-traits.json";
-import domains from "./palace-topics.json";
+
 type Cell = Result["p"];
 type Style = NonNullable<Result["style"]>;
 export type Claim = {
@@ -28,7 +28,7 @@ const titles = [
   "Tổng quan",
   "Luận giải từng thành phần",
   "Phân tích các tổ hợp sao",
-  "Ảnh hưởng từ những cung liên quan",
+  "Góc nhìn đối chiếu",
   "Biểu hiện trong cuộc sống",
   "Điểm mạnh và tiềm năng",
   "Hạn chế và mâu thuẫn nội tại",
@@ -37,19 +37,12 @@ const titles = [
   "Cơ sở luận giải",
 ];
 const sceneFor = (p: Cell) => scenes[p.name as keyof typeof scenes];
-const topicFor = (p: Cell) => domains[p.name as keyof typeof domains];
+
 const majors = (p: Cell) => p.stars.filter((s) => s.kind === "major");
 const nameList = (p: Cell) =>
   majors(p)
     .map((s) => s.name)
     .join(" và ");
-const traitOf = (p: Cell) =>
-  profiles[
-    majors(p)
-      .map((s) => s.name)
-      .sort()
-      .join("+") as keyof typeof profiles
-  ];
 const otherStar = (name: string) =>
   Object.hasOwn(stars, name) ? stars[name as keyof typeof stars] : undefined;
 const role: Record<
@@ -230,17 +223,24 @@ export function deepReading(d: Data, index: number) {
     .filter(Boolean)
     .join(" · ");
   const axis = conditions + (modifiers ? " · " + modifiers : "");
-  const level = x.borrowed
-    ? "Cách đọc gián tiếp từ " + x.base.name
-    : x.barriers
-      ? "Khi thuận lợi có thể bị ngắt quãng"
-      : p.name;
   add(
     1,
     "local",
-    level,
-    open?.paragraphs.join(" ") || "Chưa đủ dữ kiện để rút ra nét chính.",
-    conditions + " Đọc sao tại cung trước, sau đó mới xét các cung liên quan.",
+    p.name,
+    x.borrowed && trait
+      ? "Cung " +
+          p.name +
+          " vô chính diệu. Khi xét " +
+          topic.link +
+          ", có thể tham khảo " +
+          base +
+          " ở phía đối diện. " +
+          topic.opening +
+          " " +
+          trait.trait +
+          ". Đây là gợi ý gián tiếp, cần đối chiếu với hoàn cảnh thực tế."
+      : open?.paragraphs.join(" ") || "Chưa đủ dữ kiện để rút ra nét chính.",
+    conditions + " Ưu tiên sao tại cung đang xét.",
     src.book,
   );
   const stem = p.stemBranch.split(" ")[0],
@@ -557,28 +557,13 @@ export function deepReading(d: Data, index: number) {
     );
 
   for (const n of d.patterns) {
-    if (
-      n.palaceIndex === null ||
-      !Object.hasOwn(special, n.name) ||
-      ![index, d.z.lifePalace].includes(n.palaceIndex)
-    )
-      continue;
-    const here = n.palaceIndex === index;
+    if (n.palaceIndex !== index || !Object.hasOwn(special, n.name)) continue;
     add(
-      here ? 3 : 4,
+      3,
       "special:" + n.name,
-      n.name + " · " + n.palace,
-      special[n.name] +
-        (here
-          ? ""
-          : " Đây là bối cảnh của cung Mệnh. Khi xét " +
-            topic.link +
-            ", hãy kiểm tra xem bạn còn ứng xử như vậy hay không."),
-      n.condition +
-        ". " +
-        (here
-          ? "Xét đúng cung nhận diện."
-          : "Không chuyển cách cục này sang " + p.name + "."),
+      n.name + " · " + p.name,
+      special[n.name],
+      n.condition + ". Xét đúng cung nhận diện.",
       src.patterns,
     );
   }
@@ -618,144 +603,94 @@ export function deepReading(d: Data, index: number) {
         ". Hãy đọc từng sao riêng trước khi so với cung đối diện.",
       conditions + " Không suy thêm ý nghĩa chỉ vì hai sao đứng gần nhau.",
     );
-  const links = new Map<number, string[]>();
-  function link(i: number, label: string) {
-    if (i !== index) links.set(i, [...(links.get(i) || []), label]);
-  }
-  for (const i of g.triangle) link(i, "tam hợp");
-  link(g.opposite, "xung chiếu");
-  link(g.pair, "nhị hợp");
-  for (const i of g.sides) link(i, "giáp cung");
-  link(d.z.lifePalace, "cung Mệnh");
-  link(d.z.bodyPalace, "Thân cư");
-  for (const c of cells)
-    if (scene.links.includes(c.name)) link(c.index, "cùng chủ đề");
-  const body = cells[d.z.bodyPalace];
+  // Use the selected palace's context even when the evidence comes from another cell.
   const four = [index, ...g.triangle, g.opposite]
     .map((i) => cells[i].name)
     .join(", ");
-  for (const [i, labels] of links) {
-    const q = cells[i],
-      other = traitOf(q),
-      side = sceneFor(q),
-      t = topicFor(q),
-      mirror = x.borrowed && g.opposite === i;
-    const why =
-      conditions +
-      " " +
-      labels.join(", ") +
-      " · " +
-      q.name +
-      " tại " +
-      q.stemBranch +
-      ". " +
-      (nameList(q) || "Không có chính tinh") +
-      ". " +
-      (g.triangle.includes(i) || g.opposite === i
-        ? "Tam phương tứ chính gồm " + four + "."
-        : "Vị trí gợi một phép so sánh, không đủ để khẳng định tác động tốt hay xấu.");
-    let text = t.bridge;
-    if (other && mode) {
-      const s = other.style as Style;
-      const turn = mirror
-        ? "Đây là nơi lấy gợi ý cho cung vô chính diệu. Chỉ nên dùng cách đọc đó nếu bạn cũng nhận ra nó trong " +
-          scene.context +
-          "."
-        : style === s
-          ? "Cả hai phía đều gợi cách " +
-            mode.contrast +
-            ". Hãy xem cách này có giúp bạn đáp ứng được cả hai nhu cầu, " +
-            scene.need +
-            " và " +
-            side.need +
-            ", hay không."
-          : "Ở " +
-            p.name +
-            ", bạn có thể ưu tiên " +
-            scene.need +
-            ". Khi phải tính thêm chuyện " +
-            t.link +
-            ", bạn còn cần " +
-            role[s].goal +
-            ".";
-      text =
-        nameList(q) +
-        " ở " +
-        q.name +
-        " gợi xu hướng " +
-        other.trait +
-        ". " +
-        turn +
-        " Chẳng hạn, " +
-        side.event +
-        " Bạn có thể " +
-        side.actions[s] +
-        ".";
-      if (q.tuan || q.triet)
-        text +=
-          " Vì " +
-          q.name +
-          " gặp " +
-          [q.tuan && "Tuần", q.triet && "Triệt"].filter(Boolean).join(" và ") +
-          ", nên kiểm tra xem ý định ấy có thực hiện được không.";
-    } else if (!majors(q).length)
-      text =
-        "Cung " +
-        q.name +
-        " không có chính tinh để so sánh trực tiếp. Có thể nhìn vào " +
-        t.link +
-        " qua câu hỏi sau. " +
-        t.bridge;
+  const partner = x.linked.find((a) => a.trait && a.trait.style !== style);
+  const alternative = partner?.trait?.style as Style | undefined;
+  if (style && mode && partner && alternative) {
+    const q = partner.cell;
+    const link = partner.isOpposite ? "xung chiếu" : "tam hợp";
     add(
       4,
-      "link:" + i,
-      q.name + " · " + labels.join(", "),
-      text,
-      why,
+      "contrast",
+      "Một cách khác để cân nhắc " + topic.link,
+      "Khi cần " +
+        scene.actions[style] +
+        ", điều bạn quan tâm có thể là " +
+        scene.need +
+        ". Cũng trong tình huống ấy, bạn có thể thử " +
+        scene.actions[alternative] +
+        ". Hãy xem cách nào giúp bạn tránh việc " +
+        scene.risk +
+        ".",
+      conditions +
+        " " +
+        nameList(q) +
+        " ở cung " +
+        q.name +
+        " (" +
+        link +
+        ") gợi cách " +
+        role[alternative].contrast +
+        ". Đây là góc đối chiếu cho " +
+        p.name +
+        ", không chuyển sao giữa hai cung.",
       src.scene,
     );
+  } else if (style && mode) {
+    const similar = x.linked.filter(
+      (a) => a.trait?.style === style && !(x.borrowed && a.isOpposite),
+    );
+    add(
+      4,
+      "compare",
+      "Đối chiếu với trải nghiệm của bạn",
+      scene.question +
+        " Khi nghĩ lại lần gần nhất bạn phải cân nhắc " +
+        topic.link +
+        ", thử nhớ xem mình có muốn " +
+        mode.goal +
+        " hay không.",
+      conditions +
+        (similar.length
+          ? " Cùng xu hướng " +
+            mode.contrast +
+            " cũng gặp ở " +
+            similar
+              .map((a) => a.cell.name + " (" + nameList(a.cell) + ")")
+              .join(", ") +
+            "."
+          : " Chưa có thêm góc nhìn độc lập từ các chính tinh liên quan."),
+      src.scene,
+    );
+  } else
+    add(
+      4,
+      "insufficient",
+      "Giới hạn đối chiếu",
+      "Chưa đủ dữ liệu để đối chiếu riêng cho " + p.name + ".",
+      conditions,
+    );
+  if (p.isLife) {
+    const rel = relation(d.z.bureau.name.split(" ")[0], d.nap.naYinElement);
+    add(
+      4,
+      "element",
+      "Mệnh và Cục",
+      d.nap.naYin +
+        " đi với " +
+        d.z.bureau.name +
+        ". Quan hệ ngũ hành là " +
+        rel +
+        ". Riêng dữ kiện này chưa đủ để suy ra cách bạn ra quyết định.",
+      "Đối chiếu hành của Cục với hành nạp âm bản mệnh.",
+    );
   }
-  const anchor =
-    "Mệnh ở " + cells[d.z.lifePalace].branch + ", Thân cư " + body.name + ".";
-  const bodyTopic = topicFor(body).link;
-  add(
-    4,
-    "bodyLink",
-    "Từ ý định đến việc thực hiện",
-    anchor +
-      " " +
-      (x.body
-        ? "Điều bạn dành thời gian thực hiện cũng là chủ đề đang xét. Hãy nhìn vào lần gần nhất bạn phải gác một việc khác để ưu tiên " +
-          topic.link +
-          "."
-        : "Nếu phải chọn giữa " +
-          topic.link +
-          " và " +
-          bodyTopic +
-          ", điều gì thường được bạn dành thời gian trước? Đây là một cách kiểm tra khoảng cách giữa điều bạn coi trọng và điều bạn thực sự làm."),
-    anchor +
-      " Đọc Mệnh như khuynh hướng, Thân như nơi đối chiếu qua hành động.",
-  );
-  const rel = relation(d.z.bureau.name.split(" ")[0], d.nap.naYinElement);
-  add(
-    4,
-    "element",
-    "Mệnh và Cục",
-    d.nap.naYin +
-      " đi với " +
-      d.z.bureau.name +
-      ". Quan hệ ngũ hành là " +
-      rel +
-      ". Dữ kiện chung này chưa đủ để suy ra thuận lợi hay trở ngại riêng trong " +
-      scene.context +
-      ".",
-    "Đối chiếu hành của Cục với hành nạp âm bản mệnh. Không quy thành điểm số.",
-  );
   if (style && mode && trait) {
     const plus = otherStar(helpers[0]),
       minus = otherStar(pressures[0]);
-    const partner = x.linked.find((a) => a.trait && a.trait.style !== style);
-    const alternative = partner?.trait?.style as Style | undefined;
     const clue = change
       ? focus + " gợi thêm " + transform!.meaning + "."
       : local.length
@@ -800,36 +735,6 @@ export function deepReading(d: Data, index: number) {
       axis + " Đối chiếu với một tình huống khác trong cùng lĩnh vực.",
       src.scene,
     );
-    if (partner && alternative) {
-      const q = partner.cell;
-      add(
-        5,
-        "tension",
-        "Khi hai việc cùng đòi hỏi sự chú ý",
-        "Bạn muốn " +
-          mode.goal +
-          ". Điều gì xảy ra nếu lúc đó bạn còn phải cân nhắc " +
-          partner.topic.link +
-          "? " +
-          nameList(q) +
-          " tại " +
-          q.name +
-          " lại gợi nhu cầu " +
-          role[alternative].goal +
-          ". Nếu bạn dồn sức cho việc thứ hai, điều dễ bị bỏ quên là " +
-          scene.need +
-          ".",
-        axis +
-          " So với " +
-          q.name +
-          " (" +
-          nameList(q) +
-          ") " +
-          (partner.isOpposite ? "đối diện." : "trong tam hợp.") +
-          " Đây là hai ưu tiên có thể khác nhau.",
-        src.scene,
-      );
-    }
     const questions = {
       Mệnh: [
         "Tham vọng và cách dẫn dắt",
@@ -905,7 +810,7 @@ export function deepReading(d: Data, index: number) {
         prompt +
           " Theo cách đọc " +
           base +
-          (x.borrowed ? " từ cung " + x.base.name : "") +
+          (x.borrowed ? " ở phía đối diện" : "") +
           ", bạn có thể " +
           response +
           ". " +
@@ -1052,7 +957,7 @@ export function deepReading(d: Data, index: number) {
           "."
         : "Khi chịu sức ép, bạn có thể " + scene.risk + ".";
     const qualifier =
-      (x.borrowed ? "Đây là gợi ý gián tiếp từ " + x.base.name + ". " : "") +
+      (x.borrowed ? "Đây là gợi ý gián tiếp từ chính tinh đối diện. " : "") +
       (x.barriers
         ? "Có " +
           x.barriers +
@@ -1060,16 +965,7 @@ export function deepReading(d: Data, index: number) {
         : x.strength === "strained" || x.strength === "uneven"
           ? "Khi gấp gáp, cách phản ứng có thể khác hẳn dự tính. "
           : "");
-    const check =
-      alternative && partner
-        ? "Để cân bằng với cách " +
-          role[alternative].contrast +
-          " ở cung " +
-          partner.cell.name +
-          ", lần tới hãy thử " +
-          actions[alternative] +
-          "."
-        : "Lần tới, bạn có thể thử " + actions[style] + ".";
+    const check = "Lần tới, bạn có thể thử " + actions[style] + ".";
     const opening = {
       lead:
         "Khi đứng ra quyết định, bạn có thể đang bảo vệ một điều rất riêng, đó là " +
@@ -1131,15 +1027,6 @@ export function deepReading(d: Data, index: number) {
         (x.mixed && !x.barriers ? "" : scene.question),
       axis +
         " " +
-        anchor +
-        " " +
-        (partner
-          ? "Đối chiếu với " +
-            nameList(partner.cell) +
-            " ở " +
-            partner.cell.name +
-            ". "
-          : "") +
         "Ưu tiên sao tại cung, xét cả trợ lực và trở ngại, giảm mức kết luận khi mượn sao hoặc gặp Tuần, Triệt.",
       src.scene,
     );
@@ -1162,18 +1049,16 @@ export function deepReading(d: Data, index: number) {
     10,
     "basis",
     "Phạm vi áp dụng",
-    "Đã xét " +
-      p.stemBranch +
-      ", các sao tại " +
+    "Đã xét các sao tại cung " +
       p.name +
-      " và các cung " +
-      four.split(", ").slice(1).join(", ") +
-      " trong tam phương tứ chính. " +
+      " (" +
+      p.stemBranch +
+      "). " +
       (missing.length
         ? "Chưa đủ dữ liệu cho " + missing.join(", ") + "."
         : "Các sao gốc trong cung đều có mục đối chiếu.") +
       " Ví dụ đời sống là cách diễn đạt hiện đại để tự kiểm tra, không phải lời dự đoán.",
-    axis + " Sao lưu và vận hạn được tách khỏi tính chất của lá số gốc.",
+    axis + " Tam phương tứ chính gồm " + four + ".",
   );
   return { blocks, x, missing, known: [...knownNames] };
 }

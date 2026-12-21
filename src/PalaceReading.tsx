@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import type { Data } from "./engine";
-import { palaceRules } from "./palace-rules";
+
 import { deepReading } from "./palace-depth";
-import { Reading } from "./Reading";
+
 export function PalaceReading({ d, index }: { d: Data; index: number }) {
   const [level, setLevel] = useState(1);
   const { blocks, x } = useMemo(() => deepReading(d, index), [d, index]);
@@ -61,45 +61,15 @@ export function PalaceReading({ d, index }: { d: Data; index: number }) {
                   và Tử Vi Khảo Luận cho cách đọc sao. Mệnh Đồ biên soạn các
                   tình huống minh họa.
                 </small>
-                <details>
-                  <summary>Xem dữ liệu chi tiết và vận hạn</summary>
-                  <Reading
-                    rows={x.trace.filter((r) => r.rule.type !== "Cách cục")}
-                    d={d}
-                    compact
-                  />
-                </details>
               </>
             )}
           </details>
         ))}
       </article>
-      <details>
-        <summary>Tổng hợp 12 cung theo chủ đề</summary>
-        {d.z.palaces.map((c) =>
-          c.index === index ? (
-            <p key={c.index}>{c.name} · Đang đọc chi tiết ở trên.</p>
-          ) : (
-            <Overview key={c.index} d={d} index={c.index} />
-          ),
-        )}
-      </details>
       <small>
         Tham khảo theo quan niệm Tử Vi truyền thống. Hãy đối chiếu với trải
         nghiệm của bạn.
       </small>
-    </section>
-  );
-}
-function Overview({ d, index }: { d: Data; index: number }) {
-  const x = useMemo(() => palaceRules(d, index), [d, index]);
-  return (
-    <section>
-      <h3>{x.p.name}</h3>
-      <p>
-        {x.trait ? x.topic.opening + " " + x.trait.trait + "." : x.topic.about}
-      </p>
-      {x.borrowed && <small>Tham khảo cung {x.base.name} đối diện.</small>}
     </section>
   );
 }

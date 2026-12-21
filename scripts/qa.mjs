@@ -119,6 +119,14 @@ try {
       10,
     );
     assert.match(await article.innerText(), /Lời khuyên/);
+    assert.equal(await article.locator("h4").first().textContent(), title);
+    if (title === "Điền Trạch") {
+      assert.match(await article.textContent(), /không gian|chỗ ở/);
+      assert.doesNotMatch(
+        await article.textContent(),
+        /kế hoạch của cả nhóm thất bại|Tự đứng ra làm hay tham gia một đội|Tham vọng và cách dẫn dắt/,
+      );
+    }
     assert.equal(await page.evaluate(() => document.body.scrollWidth), 390);
     seenNames.add(title);
     if (title === "Tật Ách")
@@ -140,7 +148,14 @@ try {
   const why = reading.locator("article .reason").first();
   await why.locator("summary").click();
   assert.ok(await why.locator("p").isVisible());
-  await page.getByText("Tổng hợp 12 cung theo chủ đề", { exact: true }).click();
+  assert.equal(
+    await page
+      .getByText(
+        /Tổng hợp 12 cung theo chủ đề|Tứ Hóa năm sinh|Xem dữ liệu chi tiết và vận hạn/,
+      )
+      .count(),
+    0,
+  );
   assert.doesNotMatch(
     await page.locator(".reading").first().textContent(),
     /TV\.|chart\.ts|engine\.ts|castZiWei|yearlyLuck|findPatterns|undefined/,
