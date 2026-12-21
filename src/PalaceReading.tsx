@@ -1,17 +1,11 @@
 import { useState, useMemo } from "react";
 import type { Data } from "./engine";
 import { palaceRules } from "./palace-rules";
-import { composePalace } from "./palace-copy";
+import { deepReading } from "./palace-depth";
 import { Reading } from "./Reading";
-const ringNames: Record<string, string> = {
-  growth: "Tràng Sinh",
-  scholar: "Bác Sỹ",
-  "year-ring": "Thái Tuế",
-};
 export function PalaceReading({ d, index }: { d: Data; index: number }) {
   const [level, setLevel] = useState(1);
-  const x = useMemo(() => palaceRules(d, index), [d, index]);
-  const sections = composePalace(x, level);
+  const { blocks, x } = useMemo(() => deepReading(d, index), [d, index]);
   const { p } = x;
   return (
     <section className="reading" aria-label="Luận giải cung đang chọn">
@@ -30,83 +24,56 @@ export function PalaceReading({ d, index }: { d: Data; index: number }) {
           </button>
         ))}
       </div>
-      <article key={index}>
-        {sections.map((section) => (
-          <section key={section.title}>
-            <h3>{section.title}</h3>
-            {section.paragraphs.map((text) => (
-              <p key={text}>{text}</p>
+      <article className="palaceDepth" key={index + "-" + level}>
+        {blocks.map(({ title, items }, i) => (
+          <details
+            key={title}
+            open={
+              level === 2 ||
+              i === 0 ||
+              i === 8 ||
+              (level === 1 && i >= 4 && i <= 7)
+            }
+          >
+            <summary>
+              <h3>
+                {i + 1}. {title}
+              </h3>
+            </summary>
+            {items.map((row) => (
+              <section key={row.id}>
+                <h4>{row.title}</h4>
+                <p>{row.text}</p>
+                <details className="reason">
+                  <summary>Vì sao có nhận định này?</summary>
+                  <p>{row.because}</p>
+                  <small>Nguồn · {row.source}</small>
+                </details>
+              </section>
             ))}
-          </section>
+            {i === 9 && (
+              <>
+                <small>
+                  Nguồn · Nhật Nguyệt cho vị trí và cách cục,{" "}
+                  <a href="https://zh.wikisource.org/wiki/紫微斗數全書/卷一">
+                    Tử Vi Đẩu Số Toàn Thư
+                  </a>{" "}
+                  và Tử Vi Khảo Luận cho cách đọc sao. Mệnh Đồ biên soạn các
+                  tình huống minh họa.
+                </small>
+                <details>
+                  <summary>Xem dữ liệu chi tiết và vận hạn</summary>
+                  <Reading
+                    rows={x.trace.filter((r) => r.rule.type !== "Cách cục")}
+                    d={d}
+                    compact
+                  />
+                </details>
+              </>
+            )}
+          </details>
         ))}
       </article>
-      <details key={index + "-" + level} open={level === 2}>
-        <summary>Cơ sở luận giải</summary>
-        {sections.map((row) => (
-          <section key={row.title}>
-            <h3>{row.title}</h3>
-            {row.why.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-            <small>Nguồn · {row.sources.join(". ")}.</small>
-          </section>
-        ))}
-        <h3>Những cung được đối chiếu</h3>
-        {x.linked.map(({ cell, major, isOpposite, topic }) => (
-          <p key={cell.index}>
-            {isOpposite ? "Đối diện" : "Cùng nhóm ba cung"} · {cell.name} (
-            {topic.link}).{" "}
-            {major.length
-              ? "Sao chính gồm " + major.map((s) => s.name).join(" và ")
-              : "Không có sao chính"}
-            .
-          </p>
-        ))}
-        {x.patterns.length > 0 && (
-          <>
-            <h3>Tổ hợp được nhận diện</h3>
-            {x.patterns.map((r) => (
-              <p key={r.rule.id}>{r.text}</p>
-            ))}
-          </>
-        )}
-        <h3>Các dấu hiệu khác tại cung {p.name}</h3>
-        <p>
-          {x.rings
-            .map((s) => "Vòng " + ringNames[s.kind] + " · " + s.name)
-            .join(". ")}
-          . Đây là vị trí trong các chu kỳ của lá số. Tên từng giai đoạn không
-          dự báo sức khỏe hay tuổi thọ.
-        </p>
-        {x.stage && level !== 2 && (
-          <p>
-            Trong vòng Tràng Sinh, {x.growth} gợi hình ảnh “{x.stage}”. Chỉ dùng
-            hình ảnh này như một câu hỏi để suy ngẫm.
-          </p>
-        )}
-        <p>
-          Chỉ các yếu tố có cách đọc nêu trên mới được dùng để viết lời luận.
-          Vòng Thái Tuế, Bác Sỹ và những sao chưa có quy tắc riêng được giữ để
-          đối chiếu. Sao theo năm được xét riêng.
-        </p>
-        <small>
-          Nguồn · Nhật Nguyệt (vị trí sao và cách cục),{" "}
-          <a
-            href="https://zh.wikisource.org/wiki/紫微斗數全書/卷一"
-            style={{ color: "var(--aqua)" }}
-          >
-            Tử Vi Đẩu Số Toàn Thư
-          </a>{" "}
-          và Tử Vi Khảo Luận (mục Tứ Hóa, Tuần Triệt và bại tinh). Mệnh Đồ đối
-          chiếu ý nghĩa từng sao để diễn giải theo tình huống hiện đại. Các cặp
-          sao trong bài không mặc nhiên là cách cục cổ. Các ví dụ về nghề nghiệp
-          và ứng xử chỉ để tự suy ngẫm.
-        </small>
-        <details>
-          <summary>Xem dữ liệu chi tiết và vận hạn</summary>
-          <Reading rows={x.trace} d={d} compact />
-        </details>
-      </details>
       <details>
         <summary>Tổng hợp 12 cung theo chủ đề</summary>
         {d.z.palaces.map((c) =>

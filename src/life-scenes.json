@@ -1,0 +1,256 @@
+{
+  "Mệnh": {
+    "context": "một quyết định mà bạn phải tự chịu trách nhiệm",
+    "title": "Khi kế hoạch của cả nhóm thất bại",
+    "event": "Bạn đã đề xuất hướng đi, nhưng tới buổi tổng kết mới biết kết quả kém xa điều đã hứa. Một người muốn đổi ngay người phụ trách.",
+    "actions": {
+      "lead": "chốt việc cần cứu trước và nhận phần mình đã quyết sai",
+      "plan": "lần lại thời điểm cả nhóm bỏ qua dấu hiệu đầu tiên",
+      "care": "hỏi riêng người đang im lặng xem họ ngại nói ra điều gì",
+      "keep": "so lại công sức thực tế với điều cả nhóm đã cam kết",
+      "change": "rủ một người làm lại phần hỏng bằng một cách khác",
+      "speak": "đề nghị mỗi người giải thích vì sao họ từng đồng ý"
+    },
+    "ally": "một người phản biện thẳng thắn",
+    "need": "quyền tự quyết",
+    "risk": "tự buộc mình phải chứng tỏ năng lực sau một lần sai",
+    "question": "Bạn có còn muốn theo đuổi mục tiêu ấy nếu không ai biết đến thành quả?",
+    "links": [
+      "Quan Lộc",
+      "Tài Bạch",
+      "Thiên Di"
+    ]
+  },
+  "Phụ Mẫu": {
+    "context": "lần bạn muốn tự chọn con đường khác cha mẹ",
+    "title": "Khi gia đình muốn bạn chọn phương án an toàn",
+    "event": "Bạn vừa nhận một lời mời hấp dẫn ở xa. Cha mẹ hỏi đi hỏi lại về chi phí và muốn bạn ở lại gần nhà.",
+    "actions": {
+      "lead": "nói rõ việc nào bạn đã quyết và việc nào vẫn cần cha mẹ góp ý",
+      "plan": "chuẩn bị hai phương án cho trường hợp nơi mới không phù hợp",
+      "care": "hỏi cha mẹ lo cho sự an toàn của bạn hay sợ nhà vắng người",
+      "keep": "tính phần nào tự lo được rồi mới bàn chuyện hỗ trợ",
+      "change": "đề nghị một khoảng thử trước khi chuyển đi hẳn",
+      "speak": "kể lý do lựa chọn và mời cha mẹ nói về trải nghiệm của họ"
+    },
+    "ally": "một người thân hiểu cả hai thế hệ",
+    "need": "quyền tự lập trong gia đình",
+    "risk": "nghe mọi lời hỏi han như lời chất vấn",
+    "question": "Có phần nào trong lời khuyên của cha mẹ vẫn hữu ích dù cuối cùng bạn chọn khác?",
+    "links": [
+      "Phúc Đức",
+      "Huynh Đệ"
+    ]
+  },
+  "Phúc Đức": {
+    "context": "cách tìm lại sự yên ổn sau một chuyện buồn",
+    "title": "Khi việc không như ý trùng với dịp họp nhà",
+    "event": "Bạn muốn có một cuối tuần yên tĩnh sau chuyện không vui, trong khi gia đình mong bạn đứng ra lo bữa giỗ như mọi năm.",
+    "actions": {
+      "lead": "nhận một phần việc rõ ràng rồi chia phần còn lại",
+      "plan": "xem có thể rút gọn khâu nào mà vẫn giữ điều cả nhà quý",
+      "care": "tìm một người thân đủ gần để kể thật mình đang mệt",
+      "keep": "giữ lại nghi thức quen thuộc khiến mình dễ chịu nhất",
+      "change": "gợi ý một lần gặp nhỏ, nhẹ nhàng hơn thường lệ",
+      "speak": "nói thẳng điều mình còn làm được thay vì để mọi người đoán"
+    },
+    "ally": "một người biết lắng nghe mà không vội khuyên",
+    "need": "cảm giác thuộc về gia đình",
+    "risk": "tưởng rằng mình phải vui vẻ thì mới được về với người thân",
+    "question": "Sau lần gặp đó, điều gì giúp bạn thấy nhẹ đi và điều gì vẫn khiến bạn mệt?",
+    "links": [
+      "Phụ Mẫu",
+      "Điền Trạch"
+    ]
+  },
+  "Điền Trạch": {
+    "context": "quyết định sửa, thuê hay giữ một chỗ ở",
+    "title": "Khi cần thêm không gian mà chưa muốn chuyển nhà",
+    "event": "Một người bắt đầu làm việc tại nhà. Chiếc bàn duy nhất cũng là chỗ cả nhà ăn cơm. Có người muốn chuyển hẳn sang một căn rộng hơn.",
+    "actions": {
+      "lead": "đứng ra phân lại khu vực và giờ sử dụng",
+      "plan": "thử vẽ hai cách bố trí theo lịch sinh hoạt từng người",
+      "care": "hỏi ai đang bị mất khoảng riêng nhiều nhất",
+      "keep": "so chi phí chuyển nhà với chi phí sửa góc làm việc",
+      "change": "thử đổi công năng một phòng trong hai tuần",
+      "speak": "đề nghị cả nhà thống nhất thế nào mới gọi là đủ chỗ"
+    },
+    "ally": "người trực tiếp dùng chung không gian",
+    "need": "một nơi ở đủ ổn định để tự sắp xếp",
+    "risk": "đồng nhất cảm giác an cư với việc phải sở hữu một căn nhà",
+    "question": "Bạn thực sự cần thêm diện tích, thêm quyền sắp đặt hay chỉ cần một khoảng yên tĩnh?",
+    "links": [
+      "Tài Bạch",
+      "Phúc Đức"
+    ]
+  },
+  "Quan Lộc": {
+    "context": "một công việc cần tự chọn cách thực hiện",
+    "title": "Khi cấp trên bác phương án của bạn",
+    "event": "Một tuần trước hạn bàn giao, người quản lý muốn làm theo lối cũ. Một đồng nghiệp lại có dữ liệu cho thấy cách mới đáng thử.",
+    "actions": {
+      "lead": "xin chịu trách nhiệm về một phần có thể bàn giao độc lập",
+      "plan": "đặt hai cách làm cạnh nhau và tìm phép thử phân biệt chúng",
+      "care": "hỏi từng người xem họ lo nhất chuyện trễ hẹn hay chất lượng",
+      "keep": "tính số giờ phải làm lại nếu phép thử thất bại",
+      "change": "làm một bản thử nhỏ ngoài phần đang vận hành",
+      "speak": "mời hai bên thống nhất tiêu chí trước khi tranh luận tiếp"
+    },
+    "ally": "đồng nghiệp có chuyên môn khác mình",
+    "need": "quyền chọn cách tạo ra kết quả",
+    "risk": "coi một lần bị bác phương án là đánh giá toàn bộ năng lực của mình",
+    "question": "Bạn cần tự làm chủ cả công việc hay chỉ cần được tự quyết phần chuyên môn trong một tổ chức?",
+    "links": [
+      "Mệnh",
+      "Tài Bạch",
+      "Nô Bộc"
+    ]
+  },
+  "Nô Bộc": {
+    "context": "một lần hợp tác với người vốn đã thân",
+    "title": "Khi bạn thân trễ hẹn lần thứ hai",
+    "event": "Một người bạn cùng làm dự án chưa gửi phần đã nhận. Những người khác bắt đầu hỏi liệu có nên giao phần ấy cho người mới.",
+    "actions": {
+      "lead": "đặt lại thời hạn và chọn người thay nếu cần",
+      "plan": "xác định chính xác khâu nào khiến người ấy chậm",
+      "care": "hỏi riêng xem họ đang kẹt việc hay ngại nói mình không làm được",
+      "keep": "chia phần còn lại theo số giờ mỗi người thật sự có",
+      "change": "thử đổi vai trong một đợt làm việc ngắn",
+      "speak": "đề nghị người ấy tự nói với nhóm điều họ có thể cam kết"
+    },
+    "ally": "một cộng sự dám báo tin xấu sớm",
+    "need": "niềm tin dựa trên việc giữ lời",
+    "risk": "để tình thân quyết định thay cho năng lực thực hiện",
+    "question": "Điều gì người ấy cần làm trong lần tới để bạn sẵn lòng giao việc lại?",
+    "links": [
+      "Quan Lộc",
+      "Thiên Di"
+    ]
+  },
+  "Thiên Di": {
+    "context": "cách bạn ứng xử ở một nơi chưa quen",
+    "title": "Khi lịch trình đổi ngay ngày đầu",
+    "event": "Bạn đến một nhóm mới đúng hôm người đón bạn vắng mặt. Không ai rõ bạn nên tham gia phần nào của buổi làm việc.",
+    "actions": {
+      "lead": "xung phong nhận một việc còn bỏ trống",
+      "plan": "quan sát cách mọi người trao đổi rồi tìm đúng đầu mối",
+      "care": "bắt chuyện với một người cũng mới đến",
+      "keep": "kiểm tra lịch và phần việc đã được xác nhận trước",
+      "change": "đi theo một nhóm nhỏ để thử việc mình chưa từng làm",
+      "speak": "tự giới thiệu ngắn và hỏi ai cần mình giúp"
+    },
+    "ally": "một người am hiểu nếp sinh hoạt tại chỗ",
+    "need": "khoảng tự do để thích nghi",
+    "risk": "cố giữ ấn tượng ban đầu đến mức ngại hỏi lại",
+    "question": "Khi về nhà, bạn còn muốn giữ vai trò vừa nhận hay thấy nhẹ nhõm vì có thể bỏ nó xuống?",
+    "links": [
+      "Mệnh",
+      "Nô Bộc"
+    ]
+  },
+  "Tật Ách": {
+    "context": "một ngày bạn phải chia sức cho nhiều việc",
+    "title": "Khi công việc lấn vào giờ nghỉ",
+    "event": "Bạn đã hẹn nghỉ sớm nhưng cuối ngày nhóm lại nhờ xem một việc gấp. Sáng mai bạn cũng có lịch từ sớm.",
+    "actions": {
+      "lead": "quyết định phần thật sự cần xử lý tối đó",
+      "plan": "kiểm tra xem chuyện gì sẽ xảy ra nếu để đến sáng",
+      "care": "hỏi người nhờ đang cần một câu xác nhận hay cần bạn làm thay",
+      "keep": "giữ giờ nghỉ đã hẹn và chỉ nhận phần vừa sức",
+      "change": "thử cách xử lý ngắn hơn để khỏi phải ngồi lại cả tối",
+      "speak": "nói rõ khi nào mình có thể phản hồi đầy đủ"
+    },
+    "ally": "người có thể thay bạn trực một phần việc",
+    "need": "thời gian hồi sức không bị ngắt quãng",
+    "risk": "chỉ nhận ra mình đã quá tải sau khi việc đã xong",
+    "question": "Nếu không có lời nhắc từ người khác, bạn dựa vào dấu hiệu nào trong lịch sinh hoạt để biết đã đến lúc dừng?",
+    "links": [
+      "Quan Lộc",
+      "Phúc Đức"
+    ]
+  },
+  "Tài Bạch": {
+    "context": "cách bạn chia khoản thu và chi phí sinh hoạt",
+    "title": "Khi một khoản thu về muộn",
+    "event": "Một công việc đã hoàn tất nhưng tiền chưa về đúng hẹn. Cùng lúc, bạn nhận lời mời làm thêm có chi phí đi lại khá cao.",
+    "actions": {
+      "lead": "chủ động chốt lại ngày thanh toán trước khi nhận việc mới",
+      "plan": "tính thử hai lịch thu chi nếu khoản tiền về chậm thêm",
+      "care": "trao đổi với người cùng chi tiêu về phần cần ưu tiên",
+      "keep": "tách khoản bắt buộc khỏi khoản còn có thể dời",
+      "change": "tìm một phần việc ngắn có lịch thanh toán rõ hơn",
+      "speak": "hỏi lại điều khoản, chi phí và cách nghiệm thu"
+    },
+    "ally": "người có thể kiểm tra lại các con số cùng bạn",
+    "need": "cảm giác tự chủ về tiền bạc",
+    "risk": "để nỗi lo thiếu tiền khiến mình nhận cả việc có thù lao thấp hơn công sức bỏ ra",
+    "question": "Bao nhiêu thời gian của bạn đã biến thành chi phí mà bảng thu chi chưa ghi nhận?",
+    "links": [
+      "Quan Lộc",
+      "Điền Trạch"
+    ]
+  },
+  "Tử Tức": {
+    "context": "lúc trẻ muốn tự làm theo cách riêng",
+    "title": "Khi trẻ muốn bỏ một lớp học",
+    "event": "Sau nhiều buổi tập, trẻ nói không muốn học nữa. Bạn đã dành thời gian sắp lịch và từng hy vọng trẻ sẽ theo đuổi môn ấy lâu dài.",
+    "actions": {
+      "lead": "cùng trẻ đặt một mốc để chọn tiếp tục hay dừng",
+      "plan": "thử tìm xem trẻ chán môn học hay chỉ vướng một kỹ năng",
+      "care": "lắng nghe điều làm trẻ ngại đến lớp",
+      "keep": "nhìn lại thói quen luyện tập và thời gian trẻ còn được chơi",
+      "change": "cho trẻ thử một cách học khác trước khi quyết định",
+      "speak": "mời trẻ tự giải thích mình muốn thay điều gì"
+    },
+    "ally": "người thường quan sát trẻ trong lúc học",
+    "need": "cơ hội để trẻ tự khám phá sở thích",
+    "risk": "nhầm kỳ vọng của mình với điều trẻ muốn đạt được",
+    "question": "Nếu không phải so kết quả với bạn cùng lớp, bạn sẽ khen nỗ lực nào của trẻ hôm nay?",
+    "links": [
+      "Phụ Mẫu",
+      "Điền Trạch"
+    ]
+  },
+  "Phu Thê": {
+    "context": "một cuộc trao đổi về nhu cầu gần gũi và khoảng riêng",
+    "title": "Khi một cuộc hẹn bị hủy",
+    "event": "Người ấy hủy buổi tối đã hẹn để đi với bạn cũ. Bạn thấy chạnh lòng và bắt đầu tự hỏi mình còn được ưu tiên đến đâu.",
+    "actions": {
+      "lead": "đề nghị hai người chọn lại một khoảng thời gian dành riêng cho nhau",
+      "plan": "nhìn xem đây là lần hiếm hoi hay một chuyện đã lặp nhiều lần",
+      "care": "nói về cảm giác hụt hẫng trước khi hỏi thêm lý do",
+      "keep": "nhắc lại điều hai người đã thống nhất về giờ giấc",
+      "change": "đề nghị thay đổi cách hẹn để cả hai còn thời gian riêng",
+      "speak": "hỏi thẳng điều làm mình bất an thay vì dò xét"
+    },
+    "ally": "một người sẵn lòng nói thật cả khi hai bên bất đồng",
+    "need": "cảm giác được chọn và được tôn trọng",
+    "risk": "lấy cảm giác ghen làm bằng chứng cho điều mình chưa biết",
+    "question": "Nếu sống cùng nhau lâu dài, hai bạn muốn báo trước những thay đổi nào và chuyện nào mỗi người được tự quyết?",
+    "links": [
+      "Phúc Đức",
+      "Điền Trạch"
+    ]
+  },
+  "Huynh Đệ": {
+    "context": "cách anh chị em phân chia trách nhiệm",
+    "title": "Khi việc chăm lo trong nhà dồn vào một người",
+    "event": "Người ở gần thường xuyên đi lại chăm lo cho gia đình. Người ở xa góp tiền nhưng cảm thấy công sức của mình ít được nhắc đến.",
+    "actions": {
+      "lead": "đề nghị luân phiên đứng ra thu xếp từng tháng",
+      "plan": "liệt kê các đầu việc còn chưa ai nhận",
+      "care": "nghe từng người kể phần khó nói trước khi họp chung",
+      "keep": "tính cả giờ đi lại và phần tiền mỗi người đã góp",
+      "change": "đổi thử một phần trách nhiệm cho nhau",
+      "speak": "đề nghị mỗi người nói rõ điều họ thấy chưa công bằng"
+    },
+    "ally": "người hiểu lịch sinh hoạt của cả hai bên",
+    "need": "sự ghi nhận ngang nhau dù cách đóng góp khác nhau",
+    "risk": "biến cuộc bàn việc thành cuộc so sánh xem ai được cha mẹ quý hơn",
+    "question": "Có điều gì bạn muốn nhờ riêng anh chị em nhưng vẫn ngại vì chuyện so bì từ trước?",
+    "links": [
+      "Phụ Mẫu",
+      "Tài Bạch"
+    ]
+  }
+}

@@ -1259,3 +1259,13 @@ button.telex {
 .sheet > select {
   margin-bottom: 20px;
 }
+
+.palaceDepth > details {border-bottom:1px solid var(--line);font-size:1em;margin:0}
+.palaceDepth > details > summary {padding:1rem 0}
+.palaceDepth summary h3 {display:inline;font-size:1.23rem}
+.palaceDepth section {max-width:78ch;margin:.25rem 0 1.4rem}
+.palaceDepth h4 {margin:0;font-size:1.02rem}
+.palaceDepth section p {white-space:pre-line}
+.palaceDepth .reason {border-left:2px solid #5686a7;padding-left:1rem}
+.palaceDepth a,.palaceDepth .reason summary {color:var(--aqua)}
+

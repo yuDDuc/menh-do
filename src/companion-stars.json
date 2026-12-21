@@ -1,0 +1,357 @@
+{
+  "Tả Phù": {
+    "meaning": "cùng gánh trách nhiệm",
+    "plus": "chia một việc khó thành những phần vừa sức",
+    "minus": "ngại giao hẳn quyền cho người đã nhận việc"
+  },
+  "Hữu Bật": {
+    "meaning": "sự giúp đỡ phía sau",
+    "plus": "nhận ra ai đang thiếu một bàn tay",
+    "minus": "làm thay cả việc cần để người khác tập làm"
+  },
+  "Thiên Khôi": {
+    "meaning": "gặp người có thể chỉ đường",
+    "plus": "hỏi đúng người trước một lựa chọn lạ",
+    "minus": "chờ người có uy tín quyết định hộ"
+  },
+  "Thiên Việt": {
+    "meaning": "sự nâng đỡ khi gặp vướng mắc",
+    "plus": "tìm được lời giới thiệu hoặc đầu mối cần thiết",
+    "minus": "coi một lần được giúp là lời hứa lâu dài"
+  },
+  "Lộc Tồn": {
+    "meaning": "giữ phần dự trữ",
+    "plus": "dành lại thời gian hoặc nguồn lực cho lúc phát sinh",
+    "minus": "giữ quá chặt cả khi đã có lý do hợp lý để dùng"
+  },
+  "Thiên Mã": {
+    "meaning": "sự dịch chuyển",
+    "plus": "tìm cơ hội bằng cách đổi nơi hoặc đổi cách tiếp cận",
+    "minus": "di chuyển nhiều mà chưa giải quyết được việc gốc"
+  },
+  "Văn Xương": {
+    "meaning": "học có trình tự",
+    "plus": "ghi lại điều đã hiểu để lần sau làm tốt hơn",
+    "minus": "mải hoàn thiện phần trình bày mà chậm thử"
+  },
+  "Văn Khúc": {
+    "meaning": "khả năng diễn đạt",
+    "plus": "tìm lời phù hợp với người nghe",
+    "minus": "trau chuốt đến mức người nghe khó nhận ra điều bạn thực sự muốn"
+  },
+  "Kình Dương": {
+    "meaning": "sức đối đầu trực diện",
+    "plus": "chỉ ra ranh giới cần bảo vệ",
+    "minus": "đẩy cuộc trao đổi thành đối đầu"
+  },
+  "Đà La": {
+    "meaning": "điểm vướng kéo dài",
+    "plus": "nhận ra một việc bị trì hoãn nhiều lần",
+    "minus": "sa vào tranh cãi cũ mỗi lần định làm tiếp"
+  },
+  "Địa Không": {
+    "meaning": "khoảng cách giữa dự định và thực tế",
+    "plus": "nhìn lại giả định ban đầu",
+    "minus": "bỏ ngang khi kết quả khác mong đợi"
+  },
+  "Địa Kiếp": {
+    "meaning": "nguy cơ mất công vì biến động",
+    "plus": "chuẩn bị trước cách thu xếp nếu một khâu đứt quãng",
+    "minus": "dồn hết nguồn lực vào một phương án"
+  },
+  "Hỏa Tinh": {
+    "meaning": "phản ứng nhanh khi bị thúc ép",
+    "plus": "ra tay ngay khi việc thật sự khẩn",
+    "minus": "đáp lời quá mạnh trong phút bực mình"
+  },
+  "Linh Tinh": {
+    "meaning": "sức căng khó nhận biết",
+    "plus": "nhận ra cảm giác khó chịu tích tụ từ trước",
+    "minus": "để nhiều chuyện nhỏ dồn lại rồi phản ứng đột ngột"
+  },
+  "Thiên Khốc": {
+    "meaning": "chuyện buồn cần được bày tỏ",
+    "plus": "gọi tên điều khiến mình thất vọng",
+    "minus": "kể mãi một chuyện mà chưa nói mình cần gì"
+  },
+  "Thiên Hư": {
+    "meaning": "cảm giác hụt hẫng",
+    "plus": "phân biệt mong đợi với điều đã được hứa",
+    "minus": "diễn giải sự im lặng thành từ chối"
+  },
+  "Cô Thần": {
+    "meaning": "tính độc lập",
+    "plus": "tự xoay xở trong khoảng thời gian cần tập trung",
+    "minus": "ít nói về khó khăn cho tới khi đã quá tải"
+  },
+  "Quả Tú": {
+    "meaning": "nhu cầu giữ khoảng riêng",
+    "plus": "biết lúc nào cần yên tĩnh để hiểu cảm xúc",
+    "minus": "khiến người xung quanh tưởng bạn muốn xa cách"
+  },
+  "Đào Hoa": {
+    "meaning": "sức thu hút khi giao tiếp",
+    "plus": "mở đầu một kết nối tự nhiên",
+    "minus": "ngộ nhận sự chú ý nhất thời là cam kết"
+  },
+  "Hồng Loan": {
+    "meaning": "tình cảm nảy sinh trong sự gần gũi",
+    "plus": "nhận ra cử chỉ quan tâm nhỏ",
+    "minus": "đặt quá nhiều kỳ vọng vào thiện cảm ban đầu"
+  },
+  "Thiên Hỷ": {
+    "meaning": "niềm vui được chia sẻ",
+    "plus": "tạo dịp để người khác thấy mình được đón nhận",
+    "minus": "né điều cần nói vì sợ mất vui"
+  },
+  "Ân Quang": {
+    "meaning": "sự nâng đỡ đến từ tình nghĩa",
+    "plus": "nhớ và đáp lại điều tốt người khác đã làm",
+    "minus": "giúp quá sức vì nghĩ mình mắc nợ"
+  },
+  "Thiên Quý": {
+    "meaning": "thiện ý và sự giúp đỡ",
+    "plus": "nhận ra một lời đề nghị chân thành",
+    "minus": "nhầm thiện ý với khả năng giải quyết toàn bộ vấn đề"
+  },
+  "Thiên Quan": {
+    "meaning": "việc giúp người vì điều mình coi là đúng",
+    "plus": "đứng ra giúp khi người khác thiếu tiếng nói",
+    "minus": "quyết định thay họ điều gì là tốt"
+  },
+  "Thiên Phúc": {
+    "meaning": "sự chăm lo và lòng tốt",
+    "plus": "tạo điều kiện để người khác vượt qua lúc khó",
+    "minus": "hứa nhiều hơn khả năng thực hiện"
+  },
+  "Thiên Đức": {
+    "meaning": "thiện chí khi xảy ra bất đồng",
+    "plus": "nhường một bước để giữ đối thoại",
+    "minus": "xem nhẹ ranh giới cá nhân"
+  },
+  "Nguyệt Đức": {
+    "meaning": "sự khoan dung",
+    "plus": "để người khác có cơ hội sửa sai",
+    "minus": "dễ bỏ qua một việc lặp lại mà chưa cùng tìm nguyên nhân"
+  },
+  "Thiên Giải": {
+    "meaning": "tìm lối tháo gỡ",
+    "plus": "nhận ra một lựa chọn khác ngoài hai hướng đang tranh cãi",
+    "minus": "nghĩ khó khăn sẽ tự qua"
+  },
+  "Địa Giải": {
+    "meaning": "tháo gỡ vướng mắc thực tế",
+    "plus": "điều chỉnh một điều kiện nhỏ để tiếp tục",
+    "minus": "chỉ lo phần trước mắt mà quên nguyên nhân"
+  },
+  "Giải Thần": {
+    "meaning": "khả năng giảng hòa",
+    "plus": "tách vấn đề khỏi người gây ra nó",
+    "minus": "muốn kết thúc tranh cãi trước khi làm rõ trách nhiệm"
+  },
+  "Thiên Hình": {
+    "meaning": "kỷ luật và giới hạn",
+    "plus": "đặt tiêu chí nhất quán khi xử lý sai sót",
+    "minus": "quá nghiêm với một lỗi có thể sửa được"
+  },
+  "Quốc Ấn": {
+    "meaning": "quyền hạn được giao",
+    "plus": "xác định rõ ai có trách nhiệm quyết định",
+    "minus": "coi trọng chức danh hơn người trực tiếp làm"
+  },
+  "Hoa Cái": {
+    "meaning": "sự tinh tế và sở thích riêng",
+    "plus": "giữ được gu riêng giữa nhiều ý kiến",
+    "minus": "khó chấp nhận một cách khác cũng có thể phù hợp"
+  },
+  "Thiên La": {
+    "meaning": "cảm giác bị ràng buộc",
+    "plus": "nhìn ra những điều kiện đang hạn chế mình",
+    "minus": "cho rằng mọi lối đi đều đã đóng"
+  },
+  "Địa Võng": {
+    "meaning": "nhiều ràng buộc đan xen",
+    "plus": "kiểm tra những cam kết có ảnh hưởng lẫn nhau",
+    "minus": "ngại quyết định vì sợ làm phật lòng nhiều phía"
+  },
+  "Thái Tuế": {
+    "meaning": "lập trường công khai",
+    "plus": "nêu điều mình thấy cần bảo vệ",
+    "minus": "để lời qua tiếng lại lấn át mục đích ban đầu"
+  },
+  "Thiếu Dương": {
+    "meaning": "sự nhanh nhạy",
+    "plus": "nhìn thấy cơ hội điều chỉnh sớm",
+    "minus": "chọn đường dễ trước khi xem hệ quả"
+  },
+  "Tang Môn": {
+    "meaning": "điều khiến lòng nặng trĩu",
+    "plus": "nhận ra phần mất mát người khác chưa kịp nói",
+    "minus": "để một chuyện buồn chi phối cả những lựa chọn sau"
+  },
+  "Thiếu Âm": {
+    "meaning": "thái độ mềm mỏng",
+    "plus": "lắng nghe trước khi đưa ý kiến",
+    "minus": "đồng ý dù mình còn băn khoăn"
+  },
+  "Quan Phù": {
+    "meaning": "lý lẽ khi bất đồng",
+    "plus": "đối chiếu điều hai bên từng thỏa thuận",
+    "minus": "chỉ chăm chứng minh ai sai"
+  },
+  "Tử Phù": {
+    "meaning": "ứng xử linh hoạt trước người khác",
+    "plus": "biết lúc nào nên thay cách nói",
+    "minus": "chiều theo tình thế tới mức đánh mất quan điểm riêng"
+  },
+  "Tuế Phá": {
+    "meaning": "khuynh hướng phản biện",
+    "plus": "chỉ ra một quy ước không còn hợp lý",
+    "minus": "phản đối mà chưa đề nghị giải pháp"
+  },
+  "Long Đức": {
+    "meaning": "thái độ hòa nhã",
+    "plus": "giữ cho hai bên còn muốn nói chuyện",
+    "minus": "nhận phần thiệt mà không lên tiếng"
+  },
+  "Bạch Hổ": {
+    "meaning": "sự cứng cỏi khi bảo vệ lập trường",
+    "plus": "dám nói về việc khiến mình bận lòng",
+    "minus": "khiến người kia thấy bị dồn ép"
+  },
+  "Phúc Đức": {
+    "meaning": "sự thuận hòa trong ứng xử",
+    "plus": "chọn cách giải quyết để người khác còn cơ hội sửa sai",
+    "minus": "nhầm việc tránh va chạm với giải quyết xong"
+  },
+  "Điếu Khách": {
+    "meaning": "lời bàn và phản biện",
+    "plus": "đặt câu hỏi về điều chưa thuyết phục",
+    "minus": "kéo thêm người vào chuyện đáng lẽ nên nói riêng"
+  },
+  "Trực Phù": {
+    "meaning": "sự nhẫn nại khi gánh việc",
+    "plus": "theo đến cùng phần ít được chú ý",
+    "minus": "không lên tiếng khi công sức bị xem nhẹ"
+  },
+  "Bác Sỹ": {
+    "meaning": "hiểu biết có thể đem ra dùng",
+    "plus": "giải thích điều khó bằng ví dụ rõ ràng",
+    "minus": "quá tin vào điều từng học"
+  },
+  "Lực Sĩ": {
+    "meaning": "sức thực hiện",
+    "plus": "kiên trì với phần việc tốn công",
+    "minus": "dùng thêm sức thay vì đổi cách"
+  },
+  "Thanh Long": {
+    "meaning": "tin vui và cơ hội thuận lợi",
+    "plus": "đón nhận tín hiệu tích cực để bắt đầu",
+    "minus": "xem tin ban đầu như kết quả chắc chắn"
+  },
+  "Tiểu Hao": {
+    "meaning": "hao hụt từng ít một",
+    "plus": "phát hiện những khoản nhỏ cộng dồn",
+    "minus": "coi nhẹ thời gian mất đi mỗi lần gián đoạn"
+  },
+  "Tướng Quân": {
+    "meaning": "vai trò chỉ huy",
+    "plus": "quyết định khi cả nhóm chờ đợi",
+    "minus": "không để người khác có dịp nhận trách nhiệm"
+  },
+  "Tấu Thư": {
+    "meaning": "trình bày bằng lời và văn bản",
+    "plus": "làm rõ điều hai bên đã thống nhất",
+    "minus": "quá chú tâm câu chữ khi người khác cần hành động"
+  },
+  "Phi Liêm": {
+    "meaning": "tốc độ phản hồi",
+    "plus": "chuyển thông tin kịp lúc",
+    "minus": "gửi lời chưa kiểm tra kỹ"
+  },
+  "Hỷ Thần": {
+    "meaning": "tinh thần vui vẻ",
+    "plus": "tạo một khoảnh khắc nhẹ nhõm giữa lúc bận",
+    "minus": "vội pha trò khi người khác còn khó chịu"
+  },
+  "Bệnh Phù": {
+    "meaning": "sự chậm lại khi mất sức",
+    "plus": "nhận ra việc nào đang kéo dài quá sức",
+    "minus": "để sự mỏi mệt gây trì hoãn thêm"
+  },
+  "Đại Hao": {
+    "meaning": "mức tiêu hao lớn",
+    "plus": "nhìn cả phần công sức phải bỏ ra một lần",
+    "minus": "đánh giá thấp nguồn lực cần để bắt đầu lại"
+  },
+  "Phục Binh": {
+    "meaning": "điều còn khuất trong quan hệ",
+    "plus": "hỏi rõ lợi ích của mỗi bên",
+    "minus": "suy đoán động cơ khi chưa có bằng chứng"
+  },
+  "Quan Phủ": {
+    "meaning": "thủ tục và trách nhiệm chính thức",
+    "plus": "giữ giấy tờ để có thể đối chiếu",
+    "minus": "để việc chậm vì chưa rõ ai cần xác nhận"
+  },
+  "Đường Phù": {
+    "meaning": "phong thái điềm đạm",
+    "plus": "giữ sự chừng mực khi trao đổi",
+    "minus": "im lặng cả lúc cần nói rõ giới hạn"
+  },
+  "Đẩu Quân": {
+    "meaning": "ý thức gìn giữ",
+    "plus": "để dành một phần cho nhu cầu dài hạn",
+    "minus": "giữ nguyên một lựa chọn đã hết phù hợp"
+  },
+  "Thiên Không": {
+    "meaning": "sự tan vỡ của điều tưởng đã chắc",
+    "plus": "nhìn ra phần kỳ vọng thiếu căn cứ",
+    "minus": "bỏ cuộc sau một lần hụt hẫng"
+  },
+  "Thai Phụ": {
+    "meaning": "mong muốn được ghi nhận",
+    "plus": "biết cách cho thấy công sức đã bỏ ra",
+    "minus": "chú ý danh hiệu hơn trải nghiệm thật"
+  },
+  "Phong Cáo": {
+    "meaning": "sự công nhận chính thức",
+    "plus": "làm rõ ai đã có đóng góp",
+    "minus": "bận tâm tới hình thức hơn kết quả"
+  },
+  "Thiên Trù": {
+    "meaning": "niềm vui qua ăn uống",
+    "plus": "dùng một bữa ăn để tạo dịp gần gũi",
+    "minus": "để việc chuẩn bị lấn át thời gian bên nhau"
+  },
+  "Tam Thai": {
+    "meaning": "nhịp sống thư thả",
+    "plus": "biết lúc nào đã đủ để dừng",
+    "minus": "thiếu động lực bắt đầu việc khó"
+  },
+  "Bát Tọa": {
+    "meaning": "ưa sự yên ổn",
+    "plus": "tạo được khoảng lặng cho mình",
+    "minus": "ngại rời nếp quen"
+  },
+  "Kiếp Sát": {
+    "meaning": "phản ứng quyết liệt",
+    "plus": "nhận ra khi cần tự bảo vệ",
+    "minus": "quyết định quá nhanh khi nóng giận"
+  },
+  "Phá Toái": {
+    "meaning": "trở ngại vụn vặt",
+    "plus": "nhìn ra chi tiết làm chậm việc",
+    "minus": "dễ nản khi phải sửa đi sửa lại"
+  },
+  "Lưu Hà": {
+    "meaning": "lời nói lưu loát",
+    "plus": "dùng ví dụ để thuyết phục",
+    "minus": "nói quá lâu mà chưa nghe phản hồi"
+  },
+  "Thiên Diêu": {
+    "meaning": "cảm xúc bị thu hút mạnh",
+    "plus": "nhận biết điều làm mình hứng thú",
+    "minus": "để cảm xúc nhất thời quyết định thay mình"
+  }
+}

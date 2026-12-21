@@ -114,7 +114,10 @@ try {
     );
     assert.equal(await cell.getAttribute("aria-pressed"), "true");
     const article = reading.locator("article");
-    assert.equal(await article.locator("h3").count(), 5);
+    assert.equal(
+      await article.locator(":scope > details > summary > h3").count(),
+      10,
+    );
     assert.match(await article.innerText(), /Lời khuyên/);
     assert.equal(await page.evaluate(() => document.body.scrollWidth), 390);
     seenNames.add(title);
@@ -131,9 +134,12 @@ try {
     .screenshot({ path: "test-results/palace-desktop.png" });
   await page.setViewportSize({ width: 390, height: 860 });
   console.log(
-    "12 offline palace selections, five sections and zero API requests passed",
+    "12 offline palace selections, ten sections and zero API requests passed",
   );
   await click("Chuyên sâu");
+  const why = reading.locator("article .reason").first();
+  await why.locator("summary").click();
+  assert.ok(await why.locator("p").isVisible());
   await page.getByText("Tổng hợp 12 cung theo chủ đề", { exact: true }).click();
   assert.doesNotMatch(
     await page.locator(".reading").first().textContent(),
