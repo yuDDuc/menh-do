@@ -1313,3 +1313,12 @@ body:has(.toolPicker dialog[open]){overflow:hidden}
 .quickBirth [role=alert]{color:var(--gold)}
 @media(max-width:520px){.toolBox{padding:14px}.toolResults button{font-size:14px;gap:8px;padding:9px 6px}.toolResults small{font-size:11px}.quickBirth .switch button{padding:0 7px;font-size:12px}.quickCal{padding:8px}.quickCal select{font-size:15px;padding:4px}.quickBirth .birthHint{font-size:12px;gap:6px}.quickBirth .field input{font-size:19px}}
 
+
+.starReader .chips{gap:8px;margin:12px 0 20px}
+.starReader .chips button{min-height:38px}
+.starReader .chips button:is(:hover,:focus-visible){border-color:var(--aqua);color:var(--aqua)}
+.starReader .chips button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--panel))}
+.starReader .chips button:last-child{color:var(--aqua)}
+.starReader section:first-child h4{color:var(--gold);font:500 1.25rem var(--display)}
+.starReader section+section{border-top:1px solid var(--line);padding-top:1rem}
+

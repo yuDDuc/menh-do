@@ -1,18 +1,21 @@
 import { useState, useMemo } from "react";
 import type { Data } from "./engine";
 
-import { deepReading } from "./palace-depth";
+import { deepReading, type Claim } from "./palace-depth";
 
 export function PalaceReading({ d, index }: { d: Data; index: number }) {
   const [level, setLevel] = useState(1);
-  const { blocks, x } = useMemo(() => deepReading(d, index), [d, index]);
-  const { p } = x;
+  const reading = useMemo(() => deepReading(d, index), [d, index]);
+  const {
+    blocks,
+    x: { p },
+  } = reading;
   return (
     <section className="reading" aria-label="Luận giải cung đang chọn">
       <h2>
         {p.name} · {p.stemBranch}
       </h2>
-      <p>{x.topic.about}.</p>
+      <p>{reading.x.topic.about}.</p>
       <div className="chips">
         {["Ngắn gọn", "Chi tiết", "Chuyên sâu"].map((name, i) => (
           <button
@@ -31,6 +34,7 @@ export function PalaceReading({ d, index }: { d: Data; index: number }) {
             open={
               level === 2 ||
               i === 0 ||
+              i === 1 ||
               i === 8 ||
               (level === 1 && i >= 4 && i <= 7)
             }
@@ -40,17 +44,11 @@ export function PalaceReading({ d, index }: { d: Data; index: number }) {
                 {i + 1}. {title}
               </h3>
             </summary>
-            {items.map((row) => (
-              <section key={row.id}>
-                <h4>{row.title}</h4>
-                <p>{row.text}</p>
-                <details className="reason">
-                  <summary>Vì sao có nhận định này?</summary>
-                  <p>{row.because}</p>
-                  <small>Nguồn · {row.source}</small>
-                </details>
-              </section>
-            ))}
+            {i === 1 ? (
+              <StarReader reading={reading} expanded={level === 2} />
+            ) : (
+              <Claims rows={items} />
+            )}
             {i === 9 && (
               <>
                 <small>
@@ -71,5 +69,86 @@ export function PalaceReading({ d, index }: { d: Data; index: number }) {
         nghiệm của bạn.
       </small>
     </section>
+  );
+}
+
+function Claims({ rows }: { rows: Claim[] }) {
+  return (
+    <>
+      {rows.map((row) => (
+        <section key={row.id}>
+          <h4>{row.title}</h4>
+          <p>{row.text}</p>
+          <details className="reason">
+            <summary>Vì sao có nhận định này?</summary>
+            <p>{row.because}</p>
+            <small>Nguồn · {row.source}</small>
+          </details>
+        </section>
+      ))}
+    </>
+  );
+}
+
+function StarReader({
+  reading,
+  expanded,
+}: {
+  reading: ReturnType<typeof deepReading>;
+  expanded: boolean;
+}) {
+  const {
+    blocks,
+    byStar,
+    x: { p },
+  } = reading;
+  const [choice, setChoice] = useState(expanded ? "all" : "");
+  const items = blocks[1].items;
+  const extras = items.filter(
+    (c) =>
+      c.id === "location" || c.id === "body" || c.id.startsWith("barrier:"),
+  );
+  const buttons = [
+    ...p.stars.map((s) => ({
+      key: s.name,
+      label: [s.name, s.brightness, s.transformation]
+        .filter(Boolean)
+        .join(" · "),
+    })),
+    ...extras.map((c) => ({
+      key: c.id,
+      label: c.id === "location" ? p.stemBranch : c.title,
+    })),
+    { key: "all", label: "Xem tất cả" },
+  ];
+  const rows =
+    choice === "all"
+      ? items
+      : (byStar.get(choice) ?? extras.filter((c) => c.id === choice));
+  return (
+    <div className="starReader">
+      <small>
+        Chọn một sao để xem ý nghĩa và các tổ hợp liên quan tại cung {p.name}.
+      </small>
+      <div
+        className="chips"
+        role="group"
+        aria-label={"Thành phần cung " + p.name}
+      >
+        {buttons.map(({ key, label }) => (
+          <button
+            type="button"
+            key={key}
+            aria-pressed={choice === key}
+            onClick={() => setChoice(choice === key ? "" : key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <Claims key={choice} rows={rows} />
+      </div>
+    </div>
   );
 }

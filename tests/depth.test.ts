@@ -118,3 +118,30 @@ test("Only the selected palace supplies scenarios and local patterns", () => {
     }
   }
 });
+
+test("Star choices keep only their own transformation and participating combinations", () => {
+  const d = synthetic(["Thái Dương", "Thái Âm", "Thiên Y"]);
+  d.z.palaces[3].stars[1].transformation = "Hóa Kỵ";
+  const { byStar } = deepReading(d, 3);
+  const ids = (name: string) => byStar.get(name)!.map((r) => r.id);
+  assert.ok(ids("Thái Dương").some((id) => id.startsWith("pair:")));
+  assert.ok(!ids("Thái Dương").some((id) => id.includes("Hóa Kỵ")));
+  assert.ok(ids("Thái Âm").includes("transform:Hóa Kỵ"));
+  assert.ok(ids("Thái Âm").includes("change:Hóa Kỵ"));
+  assert.deepEqual(ids("Thiên Y"), ["unknown:Thiên Y"]);
+  const triple = deepReading(
+    synthetic(["Tử Vi", "Tả Phù", "Hữu Bật", "Thiên Khôi"]),
+    3,
+  );
+  for (const name of ["Tử Vi", "Tả Phù", "Hữu Bật", "Thiên Khôi"])
+    assert.equal(
+      triple.byStar.get(name)?.some((r) => r.id === "set:supportLead"),
+      name !== "Thiên Khôi",
+    );
+  const real = make();
+  for (const p of real.z.palaces) {
+    const read = deepReading(real, p.index);
+    for (const s of p.stars)
+      assert.ok(read.byStar.get(s.name)?.[0].title.startsWith(s.name));
+  }
+});

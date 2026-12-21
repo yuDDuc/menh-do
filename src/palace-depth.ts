@@ -1060,5 +1060,42 @@ export function deepReading(d: Data, index: number) {
       " Ví dụ đời sống là cách diễn đạt hiện đại để tự kiểm tra, không phải lời dự đoán.",
     axis + " Tam phương tứ chính gồm " + four + ".",
   );
-  return { blocks, x, missing, known: [...knownNames] };
+  // Associate only the participants of matched rules, never mentions in prose.
+  const byStar = new Map<string, Claim[]>();
+  const matched = new Map(local.map((m) => ["set:" + m.id, m.names]));
+  for (const star of p.stars) {
+    const name = star.name;
+    const own = blocks[1].items.filter(
+      ({ id }) =>
+        id === "major:" + name ||
+        id === "minor:" + name ||
+        id === "unknown:" + name ||
+        (star.kind === "growth" && id === "growth") ||
+        (!!star.transformation && id === "change:" + star.transformation),
+    );
+    const related = blocks[2].items.filter(({ id }) => {
+      if (id === "pair:" + signature) return star.kind === "major";
+      if (id.startsWith("set:")) return matched.get(id)?.includes(name);
+      if (id === "mixed")
+        return (
+          helpers.includes(name) ||
+          pressures.includes(name) ||
+          x.changes.some((c) => c.name === name)
+        );
+      if (id === "unknownChange:" + name) return true;
+      if (id.startsWith("transform:"))
+        return (
+          !!star.transformation && id === "transform:" + star.transformation
+        );
+      if (id.endsWith(":TV.CuCo"))
+        return name === "Cự Môn" || name === "Thiên Cơ";
+      return false;
+    });
+    if (star.kind === "major" && trait && x.barriers)
+      related.push(
+        ...blocks[1].items.filter((c) => c.id.startsWith("barrier:")),
+      );
+    byStar.set(name, [...own, ...related]);
+  }
+  return { blocks, x, missing, known: [...knownNames], byStar };
 }

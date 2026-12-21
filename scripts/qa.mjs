@@ -120,6 +120,23 @@ try {
     );
     assert.match(await article.innerText(), /Lời khuyên/);
     assert.equal(await article.locator("h4").first().textContent(), title);
+    const stars = article
+      .locator(":scope > details")
+      .nth(1)
+      .locator(".starReader");
+    assert.equal(await stars.locator("button[aria-pressed=true]").count(), 0);
+    const firstStar = stars.locator("button").first();
+    const starName = (await firstStar.innerText()).split(" · ")[0];
+    await firstStar.click();
+    assert.ok(
+      (await stars.locator("h4").first().innerText()).startsWith(starName),
+    );
+    assert.equal(await firstStar.getAttribute("aria-pressed"), "true");
+    await stars.getByRole("button", { name: "Xem tất cả" }).click();
+    assert.ok((await stars.locator("h4").count()) > 1);
+    await stars.getByRole("button", { name: "Xem tất cả" }).click();
+    assert.equal(await stars.locator("h4").count(), 0);
+    await firstStar.click();
     if (title === "Điền Trạch") {
       assert.match(await article.textContent(), /không gian|chỗ ở/);
       assert.doesNotMatch(
@@ -137,6 +154,9 @@ try {
   assert.deepEqual(calls, []);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.locator(".board [aria-label^='Mệnh ·']").click();
+  const picker = reading.locator(".starReader");
+  await picker.locator("button").first().click();
+  await picker.screenshot({ path: "test-results/star-picker.png" });
   await reading
     .locator("article")
     .screenshot({ path: "test-results/palace-desktop.png" });

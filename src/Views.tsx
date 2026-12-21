@@ -61,8 +61,7 @@ export function Pairs({ items }: { items: (string | number)[][] }) {
 }
 export function Palaces({ d }: { d: Data }) {
   const [index, I] = useState(d.z.lifePalace);
-  const { z } = d,
-    c = z.palaces[index];
+
   const svg = useMemo(() => chart(d, index, true), [d, index]);
   function select(t: EventTarget) {
     const el = (t as Element).closest("[data-cell]");
@@ -125,15 +124,6 @@ export function Palaces({ d }: { d: Data }) {
         cùng số tháng.
       </small>
       <PalaceReading d={d} index={index} />
-      <div className="chips">
-        {c.stars.map((s) => (
-          <span key={s.name}>
-            {[s.name, s.brightness, s.transformation]
-              .filter(Boolean)
-              .join(" · ")}
-          </span>
-        ))}
-      </div>
     </>
   );
 }
