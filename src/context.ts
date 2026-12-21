@@ -25,7 +25,7 @@ export function contextFor(d: Data, page: string, index = d.z.lifePalace) {
       );
       return [
         "Đang đọc cung " + c.name,
-        ...reasons.map((r) => r.rule.id + " · " + r.text),
+        ...reasons.map((r) => r.rule.type + " · " + r.text),
         facts(d),
       ].join("\n");
     }

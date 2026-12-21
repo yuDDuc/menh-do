@@ -1,3 +1,4 @@
+import { basis, citation } from "./evidence";
 import { useState } from "react";
 import type { infer } from "./infer";
 import { palace } from "./interpret";
@@ -51,19 +52,32 @@ export function Reading({
                 <p>{x.text}</p>
                 {level > 0 && (
                   <details open={level === 2}>
-                    <summary>Vì sao · {x.status}</summary>
-                    <small>
-                      {x.rule.id} · {x.rule.source}
-                    </small>
-                    <p>{[...new Set(Object.values(x.inputs))].join(" · ")}</p>
+                    <summary>Vì sao có nhận định này?</summary>
+                    <small>Nguồn · {citation(x.rule)}</small>
+                    <p>{basis(x)}</p>
                     {x.dependencies.length > 0 && (
-                      <p>Luận từ {x.dependencies.join(", ")}</p>
+                      <p>
+                        Dựa trên phần{" "}
+                        {Array.from(
+                          new Set(
+                            x.dependencies.map(
+                              (id) =>
+                                rows.find((item) => item.rule.id === id)?.rule
+                                  .type || "đối chiếu trước đó",
+                            ),
+                          ),
+                        ).join(", ")}
+                        .
+                      </p>
                     )}
                     {x.exceptions.length > 0 && (
                       <p>Ngoại lệ · {x.exceptions.join(", ")}</p>
                     )}
                     {x.conflicts.length > 0 && (
-                      <p>Quy tắc trái chiều · {x.conflicts.join(", ")}</p>
+                      <p>
+                        Các cách đọc cho kết quả khác nhau nên chưa thể kết
+                        luận.
+                      </p>
                     )}
                     {x.support.length > 0 && (
                       <p>Bổ trợ · {x.support.join(", ")}</p>
@@ -91,9 +105,7 @@ export function Reading({
                   ),
                 )
                 .map((r) => (
-                  <p key={r.rule.id}>
-                    {r.text} <small>{r.rule.id}</small>
-                  </p>
+                  <p key={r.rule.id}>{r.text}</p>
                 ))}
             </div>
           ))}
@@ -102,7 +114,7 @@ export function Reading({
       <h3>Căn cứ và giới hạn</h3>
       {d ? (
         <p>
-          Nhật Nguyệt 0.4.0 · dữ liệu an sao và cách cục. Mệnh Đồ tính tháng
+          Nhật Nguyệt cung cấp dữ liệu an sao và cách cục. Mệnh Đồ tính tháng
           hạn. Chưa đủ căn cứ để xác định mọi trường hợp phá cách hoặc dự báo sự
           kiện.
         </p>

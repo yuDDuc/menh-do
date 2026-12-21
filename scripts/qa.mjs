@@ -95,6 +95,21 @@ try {
   );
   await click("Đóng");
   console.log("Clipboard and context match");
+  await click("Chuyên sâu");
+  await page.getByText("Tổng hợp 12 cung theo chủ đề", { exact: true }).click();
+  assert.doesNotMatch(
+    await page.locator(".reading").first().textContent(),
+    /TV\.|chart\.ts|engine\.ts|castZiWei|yearlyLuck|findPatterns|undefined/,
+  );
+  assert.match(
+    await page.locator(".reading").first().innerText(),
+    /Nguồn · Nhật Nguyệt/,
+  );
+  await click("Ngắn gọn");
+  assert.doesNotMatch(
+    await page.locator(".reading").first().innerText(),
+    /TV\./,
+  );
   assert.equal(await page.locator(".date,.cellRead select").count(), 0);
   for (const id of [
     "battu",
@@ -140,7 +155,38 @@ try {
       assert.equal(await page.locator(".hexList button").count(), 64);
       await page.locator(".hexList button").nth(1).click();
       await page.getByText("Luận quẻ", { exact: true }).waitFor();
+      assert.equal(await page.locator(".hexComment>p").count(), 6);
+      await page.getByRole("button", { name: "Hào 1 âm", exact: true }).click();
+      await page
+        .locator(".hexComment section")
+        .getByText(/Địa Lôi Phục/)
+        .first()
+        .waitFor();
+      await page
+        .locator(".hexReading")
+        .screenshot({ path: "test-results/hex390.png" });
+      await page.locator(".hexReading select").selectOption("Gia đình");
+      assert.match(
+        await page.locator(".hexAdvice").innerText(),
+        /Ai trong nhà/,
+      );
+      await page
+        .locator("summary")
+        .filter({ hasText: "Tra cứu 64 quẻ" })
+        .click();
+      await page.locator(".hexList button").first().click();
+      assert.equal(await page.locator(".hexComment>p").count(), 6);
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page
+        .locator(".hexReading")
+        .screenshot({ path: "test-results/hex1280.png" });
+      await page.setViewportSize({ width: 390, height: 860 });
       await click("Gieo sáu hào bằng ba đồng xu");
+      assert.equal(await page.locator(".hexLines button").count(), 6);
+      assert.equal(
+        await page.locator(".hexComment section").count(),
+        (await page.locator(".hexLines [aria-pressed=true]").count()) ? 1 : 0,
+      );
     }
     if (id === "tarot") {
       await page

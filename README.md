@@ -33,6 +33,10 @@ Mã nguồn Mệnh Đồ theo [MIT](LICENSE). Thư viện [Nhật Nguyệt](http
 
 Bảng màu gốc dùng xanh vực sâu #050F24, xanh đại dương #103A68, lam tinh vân #58C9E9, vàng trăng #F3D596 và trắng sương #EEF5FF.
 
+## Luận Kinh Dịch trên web
+
+`src/zhouyi.json` lưu 64 lời quẻ và 384 lời hào, theo thứ tự từ hào dưới cùng lên. Nguyên văn Chu Dịch thuộc phạm vi công cộng. Phân đoạn từ [Nhật Nguyệt](https://nhatnguyet.org) theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mệnh Đồ trích phần chữ Hán, thêm diễn giải tiếng Việt và câu hỏi thực hành. Đây là cách diễn giải hiện đại, không phải bản dịch sát chữ hay dự báo. Khi có nhiều hào động, đọc tất cả và đổi đúng các hào được chọn. Dụng Cửu và Dụng Lục được ghi chú riêng khi cả sáu hào của Càn hoặc Khôn đều động.
+
 ## Luận giải offline 1.4
 
 `src/infer.ts` lọc nguồn, hệ và trạng thái xác minh, duyệt ngược từ đích khi có, rồi suy diễn theo các tiền đề đủ dữ kiện. Các điều kiện loại trừ và ngoại lệ chỉ dùng dữ kiện đầu vào. Chỉ đặt một kết luận vào bộ nhớ khi không có xung đột trong các quy tắc đang thỏa. Không dùng điểm tốt xấu. Mỗi lần sửa kho cần chạy npm test và build lại.

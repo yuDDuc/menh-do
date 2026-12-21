@@ -80,7 +80,9 @@ test("Waite sequence, exceptions and plugin", async () => {
   assert.throws(() => rows(32, 32));
   const cards = [card(42, true), card(38), card(0)];
   assert(
-    (await rpc("luan_tarot", { cards })).content[0].text.includes("W.cups"),
+    (await rpc("luan_tarot", { cards })).content[0].text.includes(
+      "Seven of Cups",
+    ),
   );
   assert(
     (await rpc("luan_tarot", { cards: [card(1), card(1), card(2)] })).isError,

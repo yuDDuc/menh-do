@@ -1,3 +1,5 @@
+import { citation } from "./evidence";
+import meanings from "./zhouyi.json";
 import { changed, hexagram } from "@nhatnguyet/iching";
 import { vi } from "./engine";
 import { advice, deck } from "./readings";
@@ -21,7 +23,7 @@ export const periods = [
   "Năm sau",
 ];
 export const book = advice.map((hint, i) => ({ ...hexagram(i + 1, vi), hint }));
-export function readHex(number: number, moving: number[] = []) {
+export function interpretHex(number: number, moving: number[] = []) {
   if (
     !Number.isInteger(number) ||
     number < 1 ||
@@ -34,14 +36,36 @@ export function readHex(number: number, moving: number[] = []) {
     throw Error("Quẻ từ 1 đến 64. Hào động từ 1 đến 6, không trùng.");
   const h = book[number - 1],
     to = moving.length ? changed(number, moving, vi) : null;
+  const entry = meanings[number - 1];
+  const active = [...moving].sort((a, b) => a - b);
+  const special =
+    active.length === 6 &&
+    (number === 1
+      ? "Dụng Cửu · Đàn rồng không tranh ngôi đầu. Khi mọi vị trí cùng đổi, hãy thử chia sẻ quyền dẫn dắt."
+      : number === 2
+        ? "Dụng Lục · Giữa lúc mọi vị trí cùng đổi, giữ lòng bền bỉ là điều có lợi."
+        : "");
+  return {
+    h,
+    entry,
+    active,
+    to: to ? book[to.number - 1] : null,
+    next: to ? meanings[to.number - 1] : null,
+    special,
+  };
+}
+export function readHex(number: number, moving: number[] = []) {
+  const { h, entry, to, next, special } = interpretHex(number, moving);
   return [
     h.symbol + " " + h.name + " · " + h.upper.name + " trên " + h.lower.name,
+    entry.meaning,
     ...h.lines.map((yang, i) =>
       [
         "Hào " + (i + 1),
         yang ? "Dương" : "Âm",
         h.world === i + 1 ? "Thế" : h.response === i + 1 ? "Ứng" : "",
         moving.includes(i + 1) ? "Động" : "",
+        entry.lines[i],
       ]
         .filter(Boolean)
         .join(" · "),
@@ -53,10 +77,9 @@ export function readHex(number: number, moving: number[] = []) {
       ", đảo " +
       book[h.raw.reverse - 1].name,
     "Gợi ý chiêm nghiệm · " + h.hint,
-    to
-      ? "Quẻ biến " + to.name + " · " + advice[to.number - 1]
-      : "Không có hào động.",
-    "Nguồn cấu trúc · Nhật Nguyệt I Ching 0.4.0. Câu hỏi chiêm nghiệm của Mệnh Đồ.",
+    to ? "Quẻ biến " + to.name + " · " + next?.meaning : "Không có hào động.",
+    ...(special ? [special] : []),
+    "Mệnh Đồ diễn giải từ Chu Dịch, bản phân đoạn của Nhật Nguyệt (CC BY 4.0).",
   ].join("\n");
 }
 export const oracleTools = [
@@ -134,14 +157,7 @@ export function readOracle(name: string, args: unknown) {
   return spread(picks, topic, period)
     .map(
       (row) =>
-        row.rule.type +
-        " · " +
-        row.text +
-        " [" +
-        row.rule.id +
-        " · " +
-        row.rule.source +
-        "]",
+        row.rule.type + " · " + row.text + " [" + citation(row.rule) + "]",
     )
     .join("\n");
 }

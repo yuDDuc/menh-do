@@ -95,7 +95,7 @@ export function infer(
       const text = blocked.length
         ? "Chưa kết luận vì " + blocked.join(", ") + "."
         : conflict
-          ? "Có nhận định trái chiều về " + r.result.key + "."
+          ? "Các nhận định về " + r.type.toLowerCase() + " còn trái chiều."
           : r.result.template.replace(
               /\{([^}]+)\}/g,
               (_, k) => inputs[k] ?? "—",

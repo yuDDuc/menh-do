@@ -1,3 +1,4 @@
+import { citation } from "./evidence";
 import { timeLayers, periodReading } from "./periods";
 import { Reading } from "./Reading";
 import { palace, spread, roles } from "./interpret";
@@ -9,7 +10,7 @@ import { useState, useMemo } from "react";
 import { decadeLuck, yearlyStars } from "@nhatnguyet/tu-vi";
 import { toLunar } from "@nhatnguyet/am-lich";
 import { soSuMenh } from "@nhatnguyet/than-so-hoc";
-import { book, topics, periods } from "./oracles";
+import { book, topics, periods, interpretHex } from "./oracles";
 import { castCoins } from "@nhatnguyet/iching";
 import {
   calendar,
@@ -25,7 +26,7 @@ import {
   type Person,
   type Data,
 } from "./engine";
-import { advice, colors, names, draw, lore, explain } from "./readings";
+import { colors, names, draw, lore, explain } from "./readings";
 import { Birth } from "./Widget";
 import { Dices, RefreshCw, ChevronLeft, ChevronRight } from "lucide-react";
 import other from "./other.json";
@@ -36,10 +37,8 @@ function Note({ system, facts }: { system: string; facts: Facts }) {
     <section className="reading">
       <p data-summary={system === "hop" ? undefined : true}>{x.text}</p>
       <details>
-        <summary>Vì sao · {x.status}</summary>
-        <small>
-          {x.rule.id} · {x.rule.source}
-        </small>
+        <summary>Vì sao có nhận định này?</summary>
+        <small>Nguồn · {citation(x.rule)}</small>
         <p>{Object.values(x.inputs).join(" · ")}</p>
       </details>
     </section>
@@ -742,22 +741,206 @@ export function Match({ a, list }: { a: Data; list: Person[] }) {
   );
 }
 
+const questions: Record<string, string> = {
+  "Tình cảm":
+    "Điều gì hai người đã nói rõ với nhau, điều gì bạn vẫn đang đoán?",
+  "Công việc":
+    "Bạn có thể thử điều này trong phần việc nào và cần thống nhất với ai trước?",
+  "Tài chính": "Khoản nào đã có số liệu chắc chắn, khoản nào mới là kỳ vọng?",
+  "Học tập": "Bài tập nhỏ nào sẽ cho bạn biết mình đã hiểu đến đâu?",
+  "Gia đình": "Ai trong nhà sẽ chịu ảnh hưởng trực tiếp và họ muốn điều gì?",
+  "Tổng quát": "Chi tiết nào trong lời quẻ gần với tình huống của bạn nhất?",
+};
+function HexReading({
+  result,
+  rolled,
+  topic,
+  setTopic,
+  toggle,
+}: {
+  result: ReturnType<typeof interpretHex>;
+  rolled: boolean;
+  topic: string;
+  setTopic: (topic: string) => void;
+  toggle: (n: number) => void;
+}) {
+  const { h, active, entry, to, next, special } = result;
+  return (
+    <article className="reading hexReading">
+      <h2 id="hex-result" tabIndex={-1} data-summary>
+        {h.symbol} {h.number}. {h.name}
+      </h2>
+      <small>
+        {h.upper.name} ({h.upper.image}) trên {h.lower.name} ({h.lower.image}) ·
+        Cung {h.palace.name} · Hành {h.palace.element}
+      </small>
+      <h3>Luận quẻ</h3>
+      <p data-summary>{entry.meaning}</p>
+      <div className="hexAdvice">
+        <strong>{h.hint}.</strong>
+        <label>
+          Liên hệ với
+          <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+            {topics.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+        <p>{questions[topic]}</p>
+      </div>
+      <h3>
+        {active.length
+          ? "Hào động và quẻ biến"
+          : rolled
+            ? "Quẻ tĩnh"
+            : "Giải nghĩa sáu hào"}
+      </h3>
+      {!active.length && (
+        <p>
+          {rolled
+            ? "Lần gieo này không có hào động. Hãy đọc lời quẻ chính. "
+            : ""}
+          Hào 1 ở dưới cùng. Chọn hào để xem khi đổi âm dương, quẻ chuyển ra
+          sao.
+        </p>
+      )}
+      {active.length > 0 && (
+        <p>
+          {rolled ? "Bạn gieo được" : "Bạn đang xét"} hào {active.join(", ")}{" "}
+          động. Đọc từng hào từ dưới lên rồi đối chiếu với quẻ biến.
+        </p>
+      )}
+      <div className={active.length ? "hexBody" : "hexBody allLines"}>
+        <div className="hexLines" role="group" aria-label="Chọn hào động">
+          {[...h.lines].reverse().map((yang, i) => {
+            const n = 6 - i,
+              on = active.includes(n);
+            return (
+              <button
+                className="hex"
+                key={n}
+                aria-pressed={on}
+                aria-label={
+                  "Hào " + n + (yang ? " dương" : " âm") + (on ? " động" : "")
+                }
+                onClick={() => toggle(n)}
+              >
+                <span>Hào {n}</span>
+                <b aria-hidden="true" className={yang ? "solid" : "broken"} />
+                <span>
+                  {yang ? "Dương" : "Âm"}
+                  {h.world === n ? " · Thế" : h.response === n ? " · Ứng" : ""}
+                </span>
+                <strong>{on ? "Động" : "＋"}</strong>
+              </button>
+            );
+          })}
+        </div>
+        <div aria-live="polite" className="hexComment">
+          {entry.lines.map((text, i) =>
+            active.length && !active.includes(i + 1) ? null : (
+              <p
+                key={i}
+                style={active.length ? undefined : { gridRow: 6 - i }}
+                data-summary={active.length ? true : undefined}
+              >
+                <strong>
+                  Hào {i + 1}
+                  {active.length
+                    ? h.lines[i]
+                      ? " · Dương chuyển âm"
+                      : " · Âm chuyển dương"
+                    : ""}
+                </strong>{" "}
+                {text}
+              </p>
+            ),
+          )}
+          {special && <p data-summary>{special}</p>}
+          {to && next && (
+            <section data-summary>
+              <h3>
+                Quẻ biến · {to.symbol} {to.name}
+              </h3>
+              <p>{next.meaning}</p>
+              <p>
+                <strong>
+                  Từ {h.name} sang {to.name}
+                </strong>
+              </p>
+              <p>
+                {to.hint}. Điều gì cần thay đổi để bạn có thể làm được việc này?
+              </p>
+            </section>
+          )}
+        </div>
+      </div>
+      {active.length > 0 && (
+        <details>
+          <summary>Đọc đủ sáu hào của quẻ chính</summary>
+          {entry.lines.map((s, i) => (
+            <p key={i}>
+              Hào {i + 1} · {s}
+            </p>
+          ))}
+        </details>
+      )}
+      <details>
+        <summary>Vì sao có cách đọc này?</summary>
+        <Note
+          system="dich"
+          facts={{
+            upper: h.upper.name + " (" + h.upper.image + ")",
+            lower: h.lower.name + " (" + h.lower.image + ")",
+            yang: String(h.lines.filter(Boolean).length),
+            yin: String(h.lines.filter((x) => !x).length),
+          }}
+        />
+        <p>
+          Hào Thế ở vị trí {h.world}, hào Ứng ở vị trí {h.response}. Quẻ hỗ từ
+          bốn hào giữa là {book[h.raw.mutual - 1].name}. Đổi cả sáu hào được{" "}
+          {book[h.raw.opposite - 1].name}. Đảo thứ tự hào được{" "}
+          {book[h.raw.reverse - 1].name}.
+        </p>
+        <p>
+          Quẻ biến hình thành bằng cách đổi riêng từng hào động. Khi có nhiều
+          hào động, Mệnh Đồ trình bày tất cả để đối chiếu, không chọn một hào
+          làm kết luận.
+        </p>
+        <p lang="zh-Hant">{entry.judgment}</p>
+        {entry.original.map((s, i) => (
+          <p key={i} lang="zh-Hant">
+            {s}
+          </p>
+        ))}
+        {next && <p lang="zh-Hant">{next.judgment}</p>}
+      </details>
+      <small>
+        Mệnh Đồ diễn giải lời quẻ và lời hào theo Chu Dịch. Bản cổ văn do{" "}
+        <a href="https://nhatnguyet.org">Nhật Nguyệt</a> phân đoạn theo{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Câu hỏi và gợi ý áp dụng do Mệnh Đồ biên soạn.
+      </small>
+    </article>
+  );
+}
 export function Oracle({ tarot }: { tarot: boolean }) {
   const [cards, C] = useState<ReturnType<typeof draw>>(),
-    [cast, S] = useState<ReturnType<typeof castCoins>>(),
+    [moving, setMoving] = useState<number[]>([]),
     [num, N] = useState(0),
+    [rolled, setRolled] = useState(false),
     [q, Q] = useState("");
   const [topic, setTopic] = useState(""),
     [period, setPeriod] = useState("");
   const detected = /tình|yêu|hôn nhân/i.test(q)
     ? "Tình cảm"
-    : /việc|nghề|sự nghiệp/i.test(q)
+    : /công việc|việc làm|xin việc|nghề|sự nghiệp|đi làm|thăng chức/i.test(q)
       ? "Công việc"
       : /tiền|tài chính/i.test(q)
         ? "Tài chính"
         : /học|thi cử/i.test(q)
           ? "Học tập"
-          : /gia đình|cha mẹ|anh chị em/i.test(q)
+          : /gia đình|cha mẹ|anh chị em|vợ chồng|con cái/i.test(q)
             ? "Gia đình"
             : "Tổng quát";
   const requested = q
@@ -766,7 +949,13 @@ export function Oracle({ tarot }: { tarot: boolean }) {
     .replace("tới", "sau");
   const windowLabel =
     period || periods.find((p) => p.toLowerCase() === requested) || periods[0];
-  const h = num ? book[num - 1] : cast?.primary;
+  const result = num ? interpretHex(num, moving) : null;
+  function show(n: number, lines: number[] = [], roll = false) {
+    N(n);
+    setMoving(lines);
+    setRolled(roll);
+    requestAnimationFrame(() => document.getElementById("hex-result")?.focus());
+  }
   return (
     <>
       <label>
@@ -848,14 +1037,14 @@ export function Oracle({ tarot }: { tarot: boolean }) {
           <button
             className="primary"
             onClick={() => {
-              N(0);
-              S(castCoins(vi));
+              const roll = castCoins(vi);
+              show(roll.primary.number, roll.moving, true);
             }}
           >
             <Dices />
             Gieo sáu hào bằng ba đồng xu
           </button>
-          <details key={h?.number} open={!h}>
+          <details key={num} open={!num}>
             <summary>Tra cứu 64 quẻ</summary>
             <div className="hexList">
               {book.map((x) => (
@@ -864,13 +1053,7 @@ export function Oracle({ tarot }: { tarot: boolean }) {
                   aria-pressed={num === x.number}
                   onClick={(e) => {
                     e.currentTarget.closest("details")!.open = false;
-                    N(x.number);
-                    S(undefined);
-                    requestAnimationFrame(() =>
-                      document
-                        .querySelector(".context h2")
-                        ?.scrollIntoView({ block: "center" }),
-                    );
+                    show(x.number);
                   }}
                 >
                   <b>{x.symbol}</b>
@@ -879,55 +1062,21 @@ export function Oracle({ tarot }: { tarot: boolean }) {
               ))}
             </div>
           </details>
-          {h && (
-            <>
-              <h2 data-summary>
-                {h.symbol} {h.number}. {h.name}
-              </h2>
-              <p>
-                Cung {h.palace.name} · hành {h.palace.element}
-              </p>
-              <Note
-                system="dich"
-                facts={{
-                  upper: h.upper.name + " (" + h.upper.image + ")",
-                  lower: h.lower.name + " (" + h.lower.image + ")",
-                  yang: String(h.lines.filter(Boolean).length),
-                  yin: String(h.lines.filter((x) => !x).length),
-                }}
-              />
-              <h3>Luận quẻ</h3>
-              <p data-summary>{advice[h.number - 1]}.</p>
-              {[...h.lines].reverse().map((x, i) => (
-                <div className="hex" key={i} data-summary>
-                  Hào {6 - i}
-                  <b>{x ? "━━━━━━" : "━━　━━"}</b>
-                  {x ? "Dương" : "Âm"}{" "}
-                  {h.world === 6 - i
-                    ? "· Thế"
-                    : h.response === 6 - i
-                      ? "· Ứng"
-                      : ""}{" "}
-                  {cast?.moving.includes(6 - i) ? "Động" : ""}
-                </div>
-              ))}
-              <p>
-                Hào Thế ở vị trí {h.world}, hào Ứng ở vị trí {h.response}.
-              </p>
-              <details>
-                <summary>Quẻ hỗ, đối và đảo</summary>
-                <p>Quẻ hỗ lấy các hào giữa · {book[h.raw.mutual - 1].name}</p>
-                <p>Đổi âm dương từng hào · {book[h.raw.opposite - 1].name}</p>
-                <p>Đọc ngược thứ tự hào · {book[h.raw.reverse - 1].name}</p>
-                <small>Nhật Nguyệt · I Ching 0.4.0</small>
-              </details>
-              {cast?.changed && cast.moving.length > 0 && (
-                <p data-summary>
-                  Quẻ biến · {cast.changed.name}.{" "}
-                  {advice[cast.changed.number - 1]}.
-                </p>
-              )}
-            </>
+          {result && (
+            <HexReading
+              result={result}
+              rolled={rolled}
+              topic={topic || detected}
+              setTopic={setTopic}
+              toggle={(i) => {
+                setRolled(false);
+                setMoving(
+                  moving.includes(i)
+                    ? moving.filter((n) => n !== i)
+                    : [...moving, i],
+                );
+              }}
+            />
           )}
         </>
       )}
