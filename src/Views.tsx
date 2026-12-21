@@ -1,3 +1,4 @@
+import { PalaceFloat } from "./PalaceFloat";
 import { PalaceReading } from "./PalaceReading";
 import { citation } from "./evidence";
 import { timeLayers, periodReading } from "./periods";
@@ -68,7 +69,9 @@ export function Palaces({ d }: { d: Data }) {
     if (el) {
       I(Number(el.getAttribute("data-cell")));
       requestAnimationFrame(() =>
-        document.querySelector(".cellRead")?.scrollIntoView({ block: "start" }),
+        document
+          .querySelector(".palaceLayout")
+          ?.scrollIntoView({ block: "start" }),
       );
     }
   }
@@ -91,39 +94,23 @@ export function Palaces({ d }: { d: Data }) {
           dangerouslySetInnerHTML={{ __html: svg }}
         />
       </div>
-      <div className="cellRead">
-        <svg
-          viewBox={
-            [
-              "640 1230",
-              "320 1230",
-              "0 1230",
-              "0 820",
-              "0 410",
-              "0 0",
-              "320 0",
-              "640 0",
-              "960 0",
-              "960 410",
-              "960 820",
-              "960 1230",
-            ][index] + " 320 410"
-          }
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{
-            __html: svg
-              .slice(svg.indexOf(">") + 1, -6)
-              .replaceAll('tabindex="0"', ""),
-          }}
+      <div className="palaceLayout">
+        <PalaceFloat
+          key={index}
+          svg={svg}
+          index={index}
+          name={d.z.palaces[index].name}
         />
+        <div className="palaceText">
+          <small>
+            Tháng hạn tính từ tiểu hạn, đếm nghịch tháng sinh rồi thuận giờ
+            sinh. Sao lưu an theo can chi năm xem. Màu sao theo ngũ hành tham
+            khảo. Chỉ ghi độ sáng khi có dữ liệu. Cân lượng theo bảng Việt,
+            tháng nhuận dùng cùng số tháng.
+          </small>
+          <PalaceReading d={d} index={index} />
+        </div>
       </div>
-      <small>
-        Tháng hạn tính từ tiểu hạn, đếm nghịch tháng sinh rồi thuận giờ sinh.
-        Sao lưu an theo can chi năm xem. Màu sao theo ngũ hành tham khảo. Chỉ
-        ghi độ sáng khi có dữ liệu. Cân lượng theo bảng Việt, tháng nhuận dùng
-        cùng số tháng.
-      </small>
-      <PalaceReading d={d} index={index} />
     </>
   );
 }

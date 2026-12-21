@@ -115,6 +115,16 @@ try {
     assert.equal(await cell.getAttribute("aria-pressed"), "true");
     const article = reading.locator("article");
     assert.equal(
+      await page.locator(".cellRead").getAttribute("aria-label"),
+      "Cung đang xem · " + title,
+    );
+    assert.ok(
+      (await page.locator(".cellRead > svg").textContent()).includes(
+        title.toUpperCase(),
+      ),
+    );
+    assert.equal(await page.locator(".followInfo").isVisible(), false);
+    assert.equal(
       await article.locator(":scope > details > summary > h3").count(),
       10,
     );
@@ -160,6 +170,47 @@ try {
   await reading
     .locator("article")
     .screenshot({ path: "test-results/palace-desktop.png" });
+  const float = page.locator(".cellRead");
+  const fifth = reading.locator("article > details").nth(4);
+  await fifth.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".followInfo strong")?.textContent ===
+      "Biểu hiện trong cuộc sống",
+  );
+  const pos = await float.boundingBox();
+  assert.ok(
+    pos.x >=
+      (await reading.boundingBox()).x + (await reading.boundingBox()).width - 1,
+  );
+  assert.ok(Math.abs(pos.y - 20) < 2);
+  assert.ok(
+    (await float.locator(".followInfo svg").first().boundingBox()).width <= 20,
+  );
+  await shot("palace-float");
+  await page.evaluate(() => window.scrollBy(0, 180));
+  assert.ok(Math.abs((await float.boundingBox()).y - 20) < 2);
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".followInfo strong")?.textContent ===
+      "Cơ sở luận giải",
+  );
+  const endPos = await float.boundingBox();
+  const bounds = await page.locator(".palaceLayout").boundingBox();
+  assert.ok(endPos.y + endPos.height <= bounds.y + bounds.height + 1);
+  await click("Về lá số");
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector(".board [aria-pressed=true]")
+        .getBoundingClientRect().top < innerHeight &&
+      document
+        .querySelector(".board [aria-pressed=true]")
+        .getBoundingClientRect().bottom > 0,
+  );
   await page.setViewportSize({ width: 390, height: 860 });
   console.log(
     "12 offline palace selections, ten sections and zero API requests passed",

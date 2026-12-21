@@ -1197,7 +1197,7 @@ button.telex {
   min-width: 0;
 }
 .astroBoard svg,
-.cellRead svg {
+.cellRead > svg {
   display: block;
   width: 100%;
   height: auto;
@@ -1216,14 +1216,27 @@ button.telex {
   margin: 16px auto;
   max-width: 410px;
 }
-.cellRead svg {
+.cellRead > svg {
   pointer-events: none;
 }
-@media (min-width: 900px) {
-  .cellRead svg {
-    display: none;
-  }
+.followInfo{display:none}
+.palaceLayout{scroll-margin-top:28px}
+@media (min-width:900px){
+ .palaceLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(268px,26vw,342px);gap:clamp(24px,4vw,64px);align-items:start;margin-top:24px}
+ .palaceText{grid-area:1/1;min-width:0}
+ .cellRead{grid-area:1/2;position:sticky;top:20px;margin:0 auto;width:min(100%,max(230px,calc((100dvh - 180px)*.78)));border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:0 12px 32px #0002}
+ .followInfo{display:block;padding:12px 16px 18px}
+ .followInfo>div{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+ .followInfo svg{flex:none}
+ .followInfo button{white-space:nowrap;margin-left:auto;min-height:32px;padding:3px 0 3px 8px;border:0;background:none;font-size:13px;gap:4px;color:var(--aqua)}
+ .followInfo button:hover{color:var(--gold)}
+ .followInfo button svg{width:15px;height:15px;pointer-events:auto}
+ .followInfo strong{display:block;font:500 18px/1.4 var(--display);color:var(--gold);margin:5px 0 14px}
+ .followInfo .chapterTrack{gap:4px}
+ .chapterTrack i{flex:1;height:4px;background:var(--line);border-radius:3px}
+ .chapterTrack i.here{background:var(--gold)}
 }
+@media(min-width:900px) and (max-height:450px){.cellRead{top:6px;max-height:calc(100dvh - 12px);overflow:auto}}
 .reading {
   margin: 1.5rem 0;
   line-height: 1.7;
