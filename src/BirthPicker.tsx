@@ -1,4 +1,4 @@
-import { useId, useState, useRef } from "react";
+import { useId, useState, useRef, useLayoutEffect } from "react";
 import {
   CalendarDays,
   ChevronLeft,
@@ -36,6 +36,61 @@ export function BirthPicker({
   const [leap, J] = useState(false);
   const field = useRef<HTMLInputElement>(null),
     id = useId();
+  const calendar = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const panel = calendar.current,
+      button = trigger.current,
+      anchor = button?.parentElement;
+    if (!open || !panel || !anchor || !button) return;
+    // The top layer avoids clipping by the illustrated hero. Never resize the form.
+    panel.showPopover?.();
+    function position() {
+      const box = anchor!.getBoundingClientRect();
+      const width = Math.min(388, window.innerWidth - 24);
+      const height = window.innerHeight;
+      panel!.style.width = width + "px";
+      const below = height - box.bottom - 18,
+        above = box.top - 18;
+      const up =
+        below < Math.min(350, panel!.scrollHeight + 2) && above > below;
+      const room = Math.max(above, below);
+      panel!.style.maxHeight =
+        Math.min(height - 24, Math.max(240, room)) + "px";
+      const top = up ? box.top - panel!.offsetHeight - 8 : box.bottom + 8;
+      panel!.style.top =
+        Math.max(12, Math.min(top, height - panel!.offsetHeight - 12)) + "px";
+      panel!.style.left =
+        Math.max(
+          12,
+          Math.min(box.right - width, window.innerWidth - width - 12),
+        ) + "px";
+    }
+    function dismiss(e: Event) {
+      if (
+        e.target instanceof Node &&
+        !panel!.contains(e.target) &&
+        !button!.contains(e.target)
+      )
+        O(false);
+    }
+    position();
+    const observer = new ResizeObserver(position);
+    observer.observe(panel);
+    observer.observe(anchor);
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", position, true);
+    document.addEventListener("pointerdown", dismiss, true);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", position);
+      window.removeEventListener("scroll", position, true);
+      document.removeEventListener("pointerdown", dismiss, true);
+      document.removeEventListener("focusin", dismiss);
+      if (panel.isConnected && panel.hidePopover) panel.hidePopover();
+    };
+  }, [open]);
   const end = today(),
     min = "1901-01-01",
     first = iso(view, 1, lunar),
@@ -87,7 +142,7 @@ export function BirthPicker({
     O(false);
     T(false);
     requestAnimationFrame(() => {
-      field.current?.focus();
+      field.current?.focus({ preventScroll: true });
       field.current?.setSelectionRange(11, 16);
     });
   }
@@ -101,7 +156,7 @@ export function BirthPicker({
         if (e.key === "Escape" && open) {
           e.preventDefault();
           O(false);
-          field.current?.focus();
+          field.current?.focus({ preventScroll: true });
         }
       }}
     >
@@ -152,18 +207,12 @@ export function BirthPicker({
         />
         <button
           className="openCal"
+          ref={trigger}
+          aria-controls={open ? id + "cal" : undefined}
           type="button"
           aria-label="Chọn ngày trên lịch"
           aria-expanded={open}
-          onClick={() => {
-            O(!open);
-            if (!open)
-              requestAnimationFrame(() =>
-                field.current
-                  ?.closest(".quickBirth")
-                  ?.scrollIntoView({ block: "nearest" }),
-              );
-          }}
+          onClick={() => O(!open)}
         >
           <CalendarDays />
         </button>
@@ -200,7 +249,14 @@ export function BirthPicker({
       )}
       {issue && touched && <small role="alert">{issue}</small>}
       {open && (
-        <div className="quickCal">
+        <div
+          className="quickCal"
+          ref={calendar}
+          id={id + "cal"}
+          popover="manual"
+          role="group"
+          aria-label="Lịch chọn ngày sinh"
+        >
           <div className="pickTop">
             <button
               type="button"

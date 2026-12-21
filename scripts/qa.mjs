@@ -343,9 +343,23 @@ try {
   await entry();
   await shot("entry1360");
   const quick = page.getByLabel("Ngày giờ sinh", { exact: true });
+  const heroSize = () =>
+    page.evaluate(() =>
+      [".hero", ".art", ".wheel", ".quickBirth"].map((selector) =>
+        document.querySelector(selector).getBoundingClientRect().toJSON(),
+      ),
+    );
   await quick.fill("150819950930");
+  const beforeCalendar = await heroSize();
   await click("Chọn ngày trên lịch");
   await shot("quickCalendar");
+  assert.deepEqual(await heroSize(), beforeCalendar);
+  await page.keyboard.press("Escape");
+  await page.locator(".quickCal").waitFor({ state: "detached" });
+  await click("Chọn ngày trên lịch");
+  await page.locator(".intro h1").click();
+  await page.locator(".quickCal").waitFor({ state: "detached" });
+  await click("Chọn ngày trên lịch");
   await page
     .locator(".dateGrid")
     .getByRole("button", { name: "16", exact: true })
@@ -366,9 +380,9 @@ try {
   );
   await click("Chọn ngày trên lịch");
   await click("Tháng sau");
+  await page.keyboard.press("Escape");
   await click("Dương lịch");
   assert.equal(await quick.inputValue(), "22/03/2023 09:30");
-  await click("Chọn ngày trên lịch");
   await quick.fill("");
   await page.keyboard.press("Control+k");
   await page.getByLabel("Tìm công cụ").fill("van han");

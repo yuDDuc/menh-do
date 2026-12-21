@@ -1302,7 +1302,7 @@ body:has(.toolPicker dialog[open]){overflow:hidden}
 .quickBirth .birthHint{gap:12px;flex-wrap:wrap;font-size:13px}
 .birthHint span{gap:6px}
 .birthHint svg{width:16px;height:16px}
-.quickCal{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px}
+.quickCal{position:fixed;inset:auto;margin:0;z-index:10;overflow:auto;overscroll-behavior:contain;color:var(--text);border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;box-shadow:0 14px 48px #0006}
 .quickCal .pickTop{justify-content:space-between;margin-bottom:10px}
 .quickCal select{width:auto;max-width:42%;height:38px;padding:4px 9px;color:var(--gold);font:500 17px var(--display);border:0}
 .dateGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
