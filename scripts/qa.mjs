@@ -170,6 +170,71 @@ try {
     console.log(id, w, await page.locator("h1").innerText());
     assert(w <= 390);
   }
+  const entry = async (target = "tuvi") => {
+    await page.locator(".hero .scene .intro .birth").waitFor();
+    assert.equal(await page.locator("form.birth").count(), 1);
+    assert.equal(await page.getByLabel("Chuyển công cụ").inputValue(), target);
+    assert(
+      await page.evaluate(() => document.body.scrollWidth <= window.innerWidth),
+    );
+  };
+  const board = async () => {
+    await page.locator(".sheet.detailed .astroBoard").waitFor();
+    assert.equal(await page.locator(".board [data-cell]").count(), 12);
+    assert.equal(
+      await page
+        .locator(".sheet>.chips button")
+        .allTextContents()
+        .then((x) => x.join("|")),
+      "Lưu|Hỏi AI|Copy hình ảnh",
+    );
+    assert.equal(
+      await page.locator(".sheet input[type=date], .cellRead select").count(),
+      0,
+    );
+    await page.locator(".context .reading").first().waitFor();
+  };
+  await page.reload();
+  await page.locator(".tile").filter({ hasText: "Lá số Tử Vi" }).click();
+  await entry();
+  await click("Xem lá số mẫu");
+  await board();
+  await click("Lưu");
+  await click("Sửa");
+  await entry();
+  assert(await page.getByLabel("Ngày sinh", { exact: true }).inputValue());
+  await click("Lập lá số");
+  await board();
+  await page.getByLabel("Chuyển công cụ").selectOption("sao");
+  await page.waitForURL("**/#sao");
+  await click("Sửa");
+  await entry("sao");
+  await click("Xem Bản đồ sao");
+  await page.waitForURL("**/#sao");
+  await page.locator(".sheet .context").waitFor();
+  await page.goto(url + "#hoso");
+  await click("Thêm hồ sơ");
+  await entry();
+  assert.equal(
+    await page.getByLabel("Ngày sinh", { exact: true }).inputValue(),
+    "",
+  );
+  await page.locator(".entryProfiles summary").click();
+  await page.locator(".entryProfiles button").first().click();
+  await board();
+  await page.goto(url + "#hoso");
+  await page.locator(".profile button").first().click();
+  await board();
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.reload();
+  await entry();
+  await shot("entry1360");
+  await page.getByLabel("Chuyển công cụ").selectOption("han");
+  await entry("han");
+  await click("Xem mẫu");
+  await page.waitForURL("**/#han");
+  await page.locator(".context h2").first().waitFor();
+  console.log("Chart entry paths, saved profiles and tool routing passed");
   assert.equal(errors.length, 0);
 } finally {
   await browser.close();

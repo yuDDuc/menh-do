@@ -67,7 +67,16 @@ const tools = [
   ["ai", "Hỏi AI", "Trò chuyện về lá số", Sparkles],
   ["hoso", "Hồ sơ", "Lưu và đồng bộ", UsersRound],
 ] as const;
-const routes = ["home", "khampha", "new", "privacy", ...tools.map((x) => x[0])];
+const needsProfile = (id: string) =>
+  !["lich", "tarot", "dich", "ai", "hoso"].includes(id);
+const routes = [
+  ...tools.filter(([id]) => needsProfile(id)).map(([id]) => "edit-" + id),
+  "home",
+  "khampha",
+  "new",
+  "privacy",
+  ...tools.map((x) => x[0]),
+];
 const route = () =>
   routes.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
 function read() {
@@ -88,8 +97,7 @@ function App() {
     [help, H] = useState<string | null>(null),
     [info, T] = useState("");
   const current = tools.find((x) => x[0] === page),
-    personal =
-      !!current && !["lich", "tarot", "dich", "ai", "hoso"].includes(page),
+    personal = !!current && needsProfile(page),
     d = useMemo(
       () => person && analyze(person, day < person.date ? today() : day),
       [person, day],
@@ -191,7 +199,24 @@ function App() {
   }
   const home = page === "home",
     catalog = page === "khampha",
-    newP = page === "new";
+    editing = page.startsWith("edit-"),
+    entry = home || editing || page === "new" || (personal && !d),
+    target = editing ? page.slice(5) : personal ? page : "tuvi",
+    destination = tools.find(([id]) => id === target)!;
+  const switcher = (
+    <select
+      aria-label="Chuyển công cụ"
+      value={entry ? target : page}
+      onChange={(e) => go(e.target.value)}
+    >
+      {tools.map(([id, t]) => (
+        <option key={id} value={id}>
+          {t}
+        </option>
+      ))}
+    </select>
+  );
+  const openProfile = (p: Person) => submit(p, target);
   const grid = (
     <div className="grid">
       {tools.map(([id, title, desc, Icon], i) => (
@@ -262,7 +287,7 @@ function App() {
           </div>
         </div>
       </header>
-      {home ? (
+      {entry ? (
         <main>
           <div className="hero">
             <div className="wrap scene">
@@ -276,23 +301,45 @@ function App() {
                   {l.leap ? " nhuận" : ""} năm {l.yearName} <span>·</span>{" "}
                   {vn(now)}
                 </button>
-                <h1>Lập lá số Tử Vi</h1>
-                <p>Khám phá 12 cung, bản mệnh và vận hạn của bạn.</p>
+                <h1>
+                  {target === "tuvi" ? "Lập lá số Tử Vi" : destination[1]}
+                </h1>
+                <p>
+                  {target === "tuvi"
+                    ? "Khám phá 12 cung, bản mệnh và vận hạn của bạn."
+                    : destination[2]}
+                </p>
+                {!home && <div className="entryTools">{switcher}</div>}
                 <Birth
                   key={JSON.stringify(person)}
                   start={person || initial}
-                  submit={(p) => submit(p)}
+                  submit={openProfile}
+                  label={
+                    target === "tuvi" ? "Lập lá số" : "Xem " + destination[1]
+                  }
                   extra={
                     <button
                       type="button"
                       className="sample"
-                      onClick={() => submit(sample)}
+                      onClick={() => openProfile(sample)}
                     >
                       <BookOpen />
-                      Xem lá số mẫu
+                      {target === "tuvi" ? "Xem lá số mẫu" : "Xem mẫu"}
                     </button>
                   }
                 />
+                {list.length > 0 && (
+                  <details className="entryProfiles" key={page}>
+                    <summary>Chọn hồ sơ đã lưu ({list.length})</summary>
+                    <div className="chips">
+                      {list.map((p, i) => (
+                        <button key={i} onClick={() => openProfile(p)}>
+                          {p.name || "Cá nhân"} · {vn(p.date)} · {p.time}
+                        </button>
+                      ))}
+                    </div>
+                  </details>
+                )}
               </div>
             </div>
           </div>
@@ -347,26 +394,9 @@ function App() {
               {catalog ? "Trang chủ" : "Khám phá"}
             </button>
             <h1>
-              {current?.[1] ||
-                (newP
-                  ? "Thông tin ngày sinh"
-                  : catalog
-                    ? "Tất cả công cụ"
-                    : "Quyền riêng tư")}
+              {current?.[1] || (catalog ? "Tất cả công cụ" : "Quyền riêng tư")}
             </h1>
-            {current && (
-              <select
-                aria-label="Chuyển công cụ"
-                value={page}
-                onChange={(e) => go(e.target.value)}
-              >
-                {tools.map(([id, t]) => (
-                  <option key={id} value={id}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            )}
+            {current && switcher}
             {catalog ? (
               grid
             ) : page === "privacy" ? (
@@ -432,30 +462,6 @@ function App() {
               </>
             ) : page === "ai" ? (
               <Assistant context={d ? facts(d) : ""} />
-            ) : newP || (personal && !d) ? (
-              <>
-                <p>
-                  Nhập thông tin để xem {newP ? "lá số" : current?.[1]} hoặc
-                  chọn một hồ sơ đã lưu.
-                </p>
-                <Birth
-                  start={person || initial}
-                  submit={(p) => submit(p, newP ? "tuvi" : page)}
-                />
-                <div className="chips">
-                  {list.map((p, i) => (
-                    <button
-                      key={i}
-                      onClick={() => submit(p, newP ? "tuvi" : page)}
-                    >
-                      {p.name} {vn(p.date)}
-                    </button>
-                  ))}
-                  <button onClick={() => submit(sample, newP ? "tuvi" : page)}>
-                    Xem mẫu
-                  </button>
-                </div>
-              </>
             ) : (
               <>
                 {personal && d && (
@@ -465,7 +471,10 @@ function App() {
                         {person?.name || "Cá nhân"} · {vn(d.p.date)} ·{" "}
                         {d.p.time}
                       </strong>
-                      <button className="plain" onClick={() => go("new")}>
+                      <button
+                        className="plain"
+                        onClick={() => go("edit-" + page)}
+                      >
                         Sửa
                       </button>
                     </div>
@@ -555,4 +564,6 @@ function App() {
 }
 createRoot(document.getElementById("root")!).render(<App />);
 if (import.meta.env.PROD && !native && "serviceWorker" in navigator)
-  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  navigator.serviceWorker
+    .register("/sw.js", { updateViaCache: "none" })
+    .catch(() => {});

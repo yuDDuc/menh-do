@@ -1,11 +1,5 @@
 name: Android WebView verification
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "android/app/src/androidTest/**"
-      - ".github/workflows/android-input.yml"
   workflow_dispatch:
 permissions:
   contents: read

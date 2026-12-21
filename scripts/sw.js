@@ -31,6 +31,31 @@ self.addEventListener("fetch", (e) => {
     url.search
   )
     return;
+  // Prefer the latest document. The offline copy stays paired with its own assets.
+  if (url.pathname === "/" || url.pathname === "/index.html") {
+    e.respondWith(
+      (async () => {
+        const fallback = async () =>
+          (await caches.open(id)).match("/", { ignoreVary: true });
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch(e.request, {
+            cache: "no-store",
+            signal: controller.signal,
+          });
+          return response.status >= 500
+            ? (await fallback()) || response
+            : response;
+        } catch {
+          return (await fallback()) || Response.error();
+        } finally {
+          clearTimeout(timer);
+        }
+      })(),
+    );
+    return;
+  }
   e.respondWith(
     caches
       .open(id)

@@ -329,6 +329,15 @@ input[type="checkbox"] {
   margin: 0;
   flex-shrink: 0;
 }
+.entryTools {
+  margin-bottom: 17px;
+}
+.entryProfiles {
+  margin: 12px 0 0;
+}
+.entryProfiles summary {
+  text-align: center;
+}
 .birth {
   display: grid;
   gap: 17px;
