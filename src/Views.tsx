@@ -63,9 +63,12 @@ export function Palaces({ d }: { d: Data }) {
     name: "",
     serial: 0,
   });
-  function jump(next: number, star = "") {
+  function selectPalace(next: number, star = "") {
     I(next);
     setFocusStar((prev) => ({ name: star, serial: prev.serial + 1 }));
+  }
+  function jump(next: number, star = "") {
+    selectPalace(next, star);
     requestAnimationFrame(() => {
       const target = document.querySelector<HTMLElement>(
         star ? ".starReader" : ".palaceLayout",
@@ -79,13 +82,13 @@ export function Palaces({ d }: { d: Data }) {
   }
   function select(t: EventTarget) {
     const el = (t as Element).closest("[data-cell]");
-    if (el) jump(Number(el.getAttribute("data-cell")));
+    if (el) selectPalace(Number(el.getAttribute("data-cell")));
   }
   return (
     <>
       <p>
-        Chạm vào cung để xem chi tiết. Đường tím nối tam hợp, đường cam nối cung
-        đối diện.
+        Chọn cung rồi cuộn xuống để đọc lời luận. Đường tím nối tam hợp, đường
+        cam nối cung đối diện.
       </p>
       <div className="scroll paper">
         <div

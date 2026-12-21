@@ -103,11 +103,29 @@ try {
   const reading = page.getByRole("region", {
     name: "Luận giải cung đang chọn",
   });
+  async function selectInPlace(cell, key) {
+    await cell.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    const before = await page.evaluate(() => scrollY);
+    if (key) await cell.press(key);
+    else await cell.click();
+    const after = await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => resolve(scrollY)),
+          ),
+        ),
+    );
+    assert.equal(after, before, "Chọn cung phải giữ vị trí cuộn");
+    assert.equal(await cell.getAttribute("aria-pressed"), "true");
+  }
   const seenNames = new Set();
   for (let i = 0; i < 12; i++) {
     const cell = page.locator('.board [data-cell="' + i + '"]');
     const title = (await cell.getAttribute("aria-label")).split(" · ")[0];
-    await cell.click();
+    await selectInPlace(cell);
     await page.waitForFunction(
       (t) => document.querySelector(".reading>h2")?.textContent.startsWith(t),
       title,
@@ -163,7 +181,15 @@ try {
   page.off("request", observe);
   assert.deepEqual(calls, []);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.locator(".board [aria-label^='Mệnh ·']").click();
+  await selectInPlace(
+    page.locator(".board [aria-label^='Phụ Mẫu ·']"),
+    "Enter",
+  );
+  await selectInPlace(
+    page.locator(".board [aria-label^='Điền Trạch ·']"),
+    "Space",
+  );
+  await selectInPlace(page.locator(".board [aria-label^='Mệnh ·']"));
   const picker = reading.locator(".starReader");
   await picker.locator("button").first().click();
   await picker.screenshot({ path: "test-results/star-picker.png" });
@@ -199,7 +225,10 @@ try {
     ),
   );
   await click("Tứ Hóa");
-  await page.screenshot({path:"test-results/tu-hoa.png",animations:"disabled"});
+  await page.screenshot({
+    path: "test-results/tu-hoa.png",
+    animations: "disabled",
+  });
   await click("12 cung");
   await float.locator(".houseJump button").filter({ hasText: "Mệnh" }).click();
   await page.locator(".reading > h2").filter({ hasText: "Mệnh" }).waitFor();
